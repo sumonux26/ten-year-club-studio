@@ -1,0 +1,272 @@
+[
+ {
+  "id": "same-salary-spend-every-paycheck-vs-invest-20",
+  "kind": "money",
+  "template": "split",
+  "topic": "Same salary: spend every paycheck vs invest 20%"
+ },
+ {
+  "id": "same-salary-new-car-loan-vs-used-car-and-invest-",
+  "kind": "money",
+  "template": "split",
+  "topic": "Same salary: new car loan vs used car and invest the difference"
+ },
+ {
+  "id": "same-salary-credit-card-lifestyle-vs-paying-cash",
+  "kind": "money",
+  "template": "split",
+  "topic": "Same salary: credit card lifestyle vs paying cash"
+ },
+ {
+  "id": "pay-raise-upgrade-your-life-vs-invest-the-raise",
+  "kind": "money",
+  "template": "split",
+  "topic": "Pay raise: upgrade your life vs invest the raise"
+ },
+ {
+  "id": "same-savings-big-wedding-party-vs-house-down-pay",
+  "kind": "money",
+  "template": "split",
+  "topic": "Same savings: big wedding party vs house down payment"
+ },
+ {
+  "id": "same-salary-a-trip-every-year-vs-saving-for-a-ho",
+  "kind": "money",
+  "template": "split",
+  "topic": "Same salary: a trip every year vs saving for a home"
+ },
+ {
+  "id": "daily-coffee-out-vs-investing-the-coffee-money",
+  "kind": "money",
+  "template": "split",
+  "topic": "Daily coffee out vs investing the coffee money"
+ },
+ {
+  "id": "lottery-tickets-every-week-vs-a-monthly-investme",
+  "kind": "money",
+  "template": "split",
+  "topic": "Lottery tickets every week vs a monthly investment"
+ },
+ {
+  "id": "emergency-fund-vs-no-emergency-fund-then-a-hospi",
+  "kind": "money",
+  "template": "split",
+  "topic": "Emergency fund vs no emergency fund (then a hospital bill)"
+ },
+ {
+  "id": "new-phone-every-year-vs-every-four-years",
+  "kind": "money",
+  "template": "split",
+  "topic": "New phone every year vs every four years"
+ },
+ {
+  "id": "buy-now-pay-later-vs-waiting-three-months",
+  "kind": "money",
+  "template": "split",
+  "topic": "Buy now pay later vs waiting three months"
+ },
+ {
+  "id": "tiny-daily-money-leaks-vs-tracking-every-expense",
+  "kind": "money",
+  "template": "split",
+  "topic": "Tiny daily money leaks vs tracking every expense"
+ },
+ {
+  "id": "same-pocket-money-spend-it-all-vs-save-half-teen",
+  "kind": "money",
+  "template": "split",
+  "topic": "Same pocket money: spend it all vs save half (teen version)"
+ },
+ {
+  "id": "eating-out-every-day-vs-cooking-at-home",
+  "kind": "money",
+  "template": "split",
+  "topic": "Eating out every day vs cooking at home"
+ },
+ {
+  "id": "renting-a-bigger-flat-vs-a-smaller-flat-and-inve",
+  "kind": "money",
+  "template": "split",
+  "topic": "Renting a bigger flat vs a smaller flat and investing the difference"
+ },
+ {
+  "id": "same-bonus-shopping-spree-vs-paying-off-debt",
+  "kind": "money",
+  "template": "split",
+  "topic": "Same bonus: shopping spree vs paying off debt"
+ },
+ {
+  "id": "two-free-hours-a-night-scrolling-vs-reading",
+  "kind": "habit",
+  "template": "split",
+  "topic": "Two free hours a night: scrolling vs reading"
+ },
+ {
+  "id": "two-free-hours-a-night-scrolling-vs-learning-a-s",
+  "kind": "habit",
+  "template": "split",
+  "topic": "Two free hours a night: scrolling vs learning a skill"
+ },
+ {
+  "id": "saying-later-vs-practicing-20-minutes-a-day",
+  "kind": "habit",
+  "template": "split",
+  "topic": "Saying 'later' vs practicing 20 minutes a day"
+ },
+ {
+  "id": "too-busy-to-get-better-vs-1-better-every-day",
+  "kind": "habit",
+  "template": "split",
+  "topic": "Too busy to get better vs 1% better every day"
+ },
+ {
+  "id": "the-last-scroll-at-1am-vs-sleeping-early",
+  "kind": "habit",
+  "template": "split",
+  "topic": "The last scroll at 1am vs sleeping early"
+ },
+ {
+  "id": "watching-other-people-succeed-vs-building-your-o",
+  "kind": "habit",
+  "template": "split",
+  "topic": "Watching other people succeed vs building your own thing"
+ },
+ {
+  "id": "waiting-for-the-perfect-time-vs-starting-small-t",
+  "kind": "habit",
+  "template": "split",
+  "topic": "Waiting for the perfect time vs starting small today"
+ },
+ {
+  "id": "gaming-all-night-vs-practicing-a-side-skill",
+  "kind": "habit",
+  "template": "split",
+  "topic": "Gaming all night vs practicing a side skill"
+ },
+ {
+  "id": "overthinking-the-plan-vs-doing-the-first-step",
+  "kind": "habit",
+  "template": "split",
+  "topic": "Overthinking the plan vs doing the first step"
+ },
+ {
+  "id": "junk-food-on-the-couch-vs-a-daily-walk",
+  "kind": "health",
+  "template": "split",
+  "topic": "Junk food on the couch vs a daily walk"
+ },
+ {
+  "id": "snacking-every-night-vs-lifting-every-night",
+  "kind": "health",
+  "template": "split",
+  "topic": "Snacking every night vs lifting every night"
+ },
+ {
+  "id": "soda-every-day-vs-water-every-day",
+  "kind": "health",
+  "template": "split",
+  "topic": "Soda every day vs water every day"
+ },
+ {
+  "id": "sitting-all-day-vs-10-minutes-of-exercise",
+  "kind": "health",
+  "template": "split",
+  "topic": "Sitting all day vs 10 minutes of exercise"
+ },
+ {
+  "id": "late-night-snacks-vs-early-dinner",
+  "kind": "health",
+  "template": "split",
+  "topic": "Late-night snacks vs early dinner"
+ },
+ {
+  "id": "talent-vs-hard-work",
+  "kind": "mindset",
+  "template": "stairs",
+  "topic": "Talent vs hard work"
+ },
+ {
+  "id": "ego-vs-learning",
+  "kind": "mindset",
+  "template": "stairs",
+  "topic": "Ego vs learning"
+ },
+ {
+  "id": "comfort-vs-growth",
+  "kind": "mindset",
+  "template": "stairs",
+  "topic": "Comfort vs growth"
+ },
+ {
+  "id": "fear-vs-action",
+  "kind": "mindset",
+  "template": "stairs",
+  "topic": "Fear vs action"
+ },
+ {
+  "id": "overthinking-vs-doing",
+  "kind": "mindset",
+  "template": "stairs",
+  "topic": "Overthinking vs doing"
+ },
+ {
+  "id": "phone-vs-book-vs-gym",
+  "kind": "mindset",
+  "template": "stairs",
+  "topic": "Phone vs book vs gym"
+ },
+ {
+  "id": "approval-vs-self-respect",
+  "kind": "mindset",
+  "template": "stairs",
+  "topic": "Approval vs self-respect"
+ },
+ {
+  "id": "excuses-vs-results",
+  "kind": "mindset",
+  "template": "stairs",
+  "topic": "Excuses vs results"
+ },
+ {
+  "id": "busy-vs-productive",
+  "kind": "mindset",
+  "template": "stairs",
+  "topic": "Busy vs productive"
+ },
+ {
+  "id": "copying-vs-creating",
+  "kind": "mindset",
+  "template": "stairs",
+  "topic": "Copying vs creating"
+ },
+ {
+  "id": "anger-vs-patience",
+  "kind": "mindset",
+  "template": "stairs",
+  "topic": "Anger vs patience"
+ },
+ {
+  "id": "starting-late-vs-never-starting",
+  "kind": "mindset",
+  "template": "stairs",
+  "topic": "Starting late vs never starting"
+ },
+ {
+  "id": "shortcuts-vs-fundamentals",
+  "kind": "mindset",
+  "template": "stairs",
+  "topic": "Shortcuts vs fundamentals"
+ },
+ {
+  "id": "complaining-vs-adapting",
+  "kind": "mindset",
+  "template": "stairs",
+  "topic": "Complaining vs adapting"
+ },
+ {
+  "id": "hype-vs-consistency",
+  "kind": "mindset",
+  "template": "stairs",
+  "topic": "Hype vs consistency"
+ }
+]

@@ -1,0 +1,24 @@
+{
+ "slots_utc": [
+  13,
+  17,
+  0
+ ],
+ "slot_hours": 4,
+ "queue": 3,
+ "voice": "af_heart",
+ "voice_speed": 0.96,
+ "max_speech": 26,
+ "rotation": [
+  "money",
+  "mindset",
+  "habit",
+  "money",
+  "health",
+  "mindset",
+  "money",
+  "habit",
+  "mindset",
+  "health"
+ ]
+}
