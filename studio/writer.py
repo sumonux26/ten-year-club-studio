@@ -1,0 +1,152 @@
+"""Writes one Two Lives episode (a scene plan + narration) with Gemini and checks it against what the engine can draw."""
+import json, re
+import gemini
+from acts import ACTS
+
+ACTIVITIES = {
+    'spend': 'spends every paycheck on new stuff (gadgets appear, later a DEBT bag grows)',
+    'invest': 'invests part of every paycheck (coin piles grow, compounding, a money tree after the twist)',
+    'save': 'saves coins in a jar (slow, steady)',
+    'scroll': 'sits on the couch scrolling the phone (later tired, a grey cloud)',
+    'read': 'reads books every night (book stack grows, a light bulb turns on after the twist)',
+    'train': 'lifts weights / exercises (power bar grows, a trophy after the twist)',
+    'junk': 'eats junk food on the couch (food boxes pile up, energy bar drains, belly grows)',
+    'healthy': 'walks and eats healthy (energy bar rises, a heart after the twist)',
+    'procrastinate': 'lies on the couch, says "later" (LATER sticky notes pile on the wall, fall down at the end)',
+    'practice': 'practices a skill at a desk with a laptop (level badge LV 1..10, trophy after the twist)',
+}
+BEHAVIORS = {
+    'steady': 'climbs one step at a time, never stops, reaches the top (the winner)',
+    'sprint_stop': 'runs up half the stairs fast, then gets tired and stops',
+    'rush_fall': 'rushes up fast, then slips back down near the bottom at the twist',
+    'late_start': 'starts late (at the twist) but climbs steadily, almost reaches the top',
+    'slow': 'climbs slowly and only gets halfway',
+    'never_start': 'never starts: sits on the floor scrolling the phone',
+}
+COLORS = ('gold', 'red', 'orange', 'grey', 'blue', 'green', 'white')
+
+RULES = """You write one episode of TWO LIVES: a 20-30 second animated YouTube Short / Facebook Reel with white stick figures in a dark room under spotlights.
+Every episode compares choices over time and ends with a reveal the viewer could not guess at the start. Audience: international, English, phone viewers 16-40.
+
+Topic: {topic}
+Kind: {kind}
+{notes}
+Rules:
+- Curiosity first: the first line asks one clear question ("Who's richer in 10 years?"). The answer stays hidden until the reveal line.
+- A twist: before the twist the LOSER looks happy and winning; after it, the truth shows. Make the viewer think "wait, what?".
+- Honest numbers: results must be realistic and explainable (e.g. money with plain compound interest). If the result is a number, put the assumption in "note" (max 90 chars, e.g. "illustration: $500/month at 7%/yr vs card debt at 22%/yr"). Never promise returns, never name stocks, coins or real companies.
+- Kind and simple: no shaming groups, no stereotypes, no medical claims, no politics, no brands, family-friendly. Simple English a 12-year-old understands.
+- Exactly 7 narration lines in "lines" (said by a calm narrator), together 55-75 words:
+  1 hook question, 2 what #1 does, 3 what #2 does (and why it looks worse), 4 the twist ("But in year 6, something flips."), 5 what happens after the twist, 6 the reveal, 7 the call to comment ("Which one are you? Comment one, or two.").
+- "banners": 7 big on-screen texts for the silent version, one per line, max 32 characters each, UPPERCASE. The first may be "".
+  Use #1 and #2 for the two people. Numbers and % are highlighted automatically.
+- No emojis anywhere.
+"""
+
+FORMAT_SPLIT = """Return ONLY one JSON object (no markdown):
+{
+ "template": "split",
+ "chip": "2-3 words, e.g. MONEY TEST / HABIT TEST / HEALTH TEST",
+ "title": "on-screen title, max 18 chars, e.g. SAME SALARY.",
+ "question": "on-screen question, max 30 chars, e.g. WHO'S RICHER IN 10 YEARS?",
+ "unit": "YEAR" | "MONTH" | "WEEK" | "DAY",
+ "steps": 6-12 (how many units the story runs),
+ "twist_at": the step where the twist happens (about 60% of steps),
+ "a": {"label": "#1's role, 1 word, max 11 chars, e.g. SPENDER", "activity": ACTIVITY, "color": "red", "meter": "what we measure, max 14 chars", "result": "final value, max 10 chars, e.g. -$35,525", "wins": false},
+ "b": {"label": "#2's role, 1 word, max 11 chars", "activity": ACTIVITY, "color": "gold", "meter": "max 14 chars", "result": "max 10 chars", "wins": true},
+ "lines": [7 strings], "banners": [7 strings], "note": "assumption for the numbers or \\"\\"",
+ "yt_title": "YouTube title, max 70 chars, a question or contrast, no hashtags",
+ "description": "2 short sentences + the assumption",
+ "tags": ["8-12 lowercase tags"]
+}
+ACTIVITY must be one of:
+""" + '\n'.join(f'- {k}: {v}' for k, v in ACTIVITIES.items()) + """
+#1 is always the one who loses in the end (wins false) and looks happy before the twist. Pick activities that show the topic clearly."""
+
+FORMAT_STAIRS = """Return ONLY one JSON object (no markdown):
+{
+ "template": "stairs",
+ "chip": "MINDSET",
+ "title": "on-screen title, max 22 chars, e.g. TALENT VS HARD WORK",
+ "question": "max 30 chars, e.g. WHO REACHES THE TOP?",
+ "stairs": {"steps": 8, "figures": [ 2 or 3 of {"label": "1-2 words, max 12 chars, UPPERCASE", "behavior": BEHAVIOR, "color": COLOR} ]},
+ "lines": [7 strings], "banners": [7 strings],
+ "yt_title": "max 70 chars", "description": "2 short sentences", "tags": ["8-12 lowercase tags"]
+}
+Exactly one figure is "steady" (the winner, color gold). Optionally one "never_start" (color grey).
+BEHAVIOR: """ + '; '.join(f'{k} = {v}' for k, v in BEHAVIORS.items()) + """
+COLOR: """ + ', '.join(COLORS) + """
+Lines: 1 hook question, 2-3 what each figure does, 4 the turning point, 5 what happens next, 6 who reaches the top, 7 "Which one are you?"."""
+
+def _words(s): return len(re.findall(r"[\w'$%]+", s or ''))
+
+def problems(ep, tpl):
+    p = []
+    try:
+        if ep.get('template') != tpl: p.append(f'template must be "{tpl}"')
+        lines = ep.get('lines') or []
+        if len(lines) != 7: p.append('"lines" must have exactly 7 strings')
+        wc = sum(_words(l) for l in lines)
+        if not 45 <= wc <= 85: p.append(f'lines total {wc} words; need 55-75')
+        if len(ep.get('banners') or []) != 7: p.append('"banners" must have exactly 7 strings')
+        for b in ep.get('banners') or []:
+            if len(b) > 34: p.append(f'banner too long: {b}')
+        for k, n in (('title', 22), ('question', 32), ('yt_title', 72)):
+            if not ep.get(k) or len(ep[k]) > n: p.append(f'"{k}" missing or longer than {n}')
+        if tpl == 'split':
+            for side in ('a', 'b'):
+                s = ep.get(side) or {}
+                if s.get('activity') not in ACTS: p.append(f'{side}.activity must be one of {list(ACTS)}')
+                if not s.get('label') or len(s['label']) > 12: p.append(f'{side}.label missing or too long')
+                if not s.get('result') or len(s['result']) > 11: p.append(f'{side}.result missing or longer than 10')
+            if (ep.get('a') or {}).get('wins') is not False or (ep.get('b') or {}).get('wins') is not True: p.append('a.wins must be false and b.wins true')
+            st = int(ep.get('steps', 0)); tw = int(ep.get('twist_at', 0))
+            if not 4 <= st <= 14: p.append('steps must be 6-12')
+            if not 2 <= tw < st: p.append('twist_at must be between 2 and steps-1')
+        else:
+            figs = (ep.get('stairs') or {}).get('figures') or []
+            if not 2 <= len(figs) <= 3: p.append('stairs.figures must have 2 or 3 figures')
+            if sum(f.get('behavior') == 'steady' for f in figs) != 1: p.append('exactly one figure must be "steady"')
+            for f in figs:
+                if f.get('behavior') not in BEHAVIORS: p.append(f"behavior must be one of {list(BEHAVIORS)}")
+                if len(f.get('label', '')) > 12: p.append('figure label too long')
+    except Exception as e:
+        p.append(f'bad structure: {e}')
+    return p
+
+def write(topic, kind, template, notes=None, previous=None):
+    nt = ''
+    if notes: nt = f"Owner's change request (follow it): {notes}\nPrevious version: {json.dumps(previous, ensure_ascii=False)[:2500] if previous else ''}\n"
+    base = RULES.format(topic=topic, kind=kind, notes=nt) + '\n' + (FORMAT_SPLIT if template == 'split' else FORMAT_STAIRS)
+    fix = []
+    for attempt in range(3):
+        prompt = base + ("\n\nYour last answer had these problems, fix them all:\n- " + '\n- '.join(fix) if fix else '')
+        try:
+            txt, model = gemini.generate(prompt, json_out=True, temperature=0.85)
+            ep = gemini.parse_json(txt)
+        except gemini.QuotaExhausted: raise
+        except Exception as e: fix = [f'answer was not valid JSON ({str(e)[:80]})']; continue
+        fix = problems(ep, template)
+        if not fix:
+            ep['topic'] = topic; ep['kind'] = kind
+            for b in ('banners',): ep[b] = [x.upper() for x in ep[b]]
+            return ep, model
+    raise ValueError('episode failed checks: ' + '; '.join(fix))
+
+def topic_ideas(kind, avoid, n=6):
+    txt, _ = gemini.generate(
+        f"Give {n} new episode ideas for TWO LIVES (stick-figure Shorts comparing two choices over time, with a twist and a reveal). Kind: {kind}.\n"
+        "Each idea is one short line like 'Same salary: spend vs invest'. Family-friendly, no brands, no politics.\n"
+        f"Do NOT repeat these: {json.dumps(avoid[-80:])}\nReturn ONLY a JSON array of strings.", json_out=True, temperature=1.0)
+    return [str(x) for x in gemini.parse_json(txt)][:n]
+
+def as_text(ep):
+    out = [ep.get('yt_title', ''), '']
+    if ep.get('template') == 'split':
+        out.append(f"#1 {ep['a']['label']} ({ep['a']['activity']}) -> {ep['a']['result']}   |   #2 {ep['b']['label']} ({ep['b']['activity']}) -> {ep['b']['result']}")
+        out.append(f"{ep.get('steps')} {ep.get('unit', 'YEAR').lower()}s, twist at {ep.get('twist_at')}" + (f" · {ep['note']}" if ep.get('note') else ''))
+    else:
+        out.append(' · '.join(f"{f['label']} ({f['behavior']})" for f in ep['stairs']['figures']))
+    out.append('')
+    out += [f'{i + 1}. {l}' for i, l in enumerate(ep['lines'])]
+    return '\n'.join(out)
