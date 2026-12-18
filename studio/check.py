@@ -17,7 +17,7 @@ if upload.yt_enabled():
     except Exception as e: print('YouTube check failed:', str(e)[:200])
 else: print('YouTube: not set')
 if upload.fb_enabled():
-    r = requests.get(f"{upload.GRAPH}/{os.environ['FB_PAGE_ID']}", params={'fields': 'name,username', 'access_token': os.environ['FB_PAGE_TOKEN']}, timeout=30).json()
+    r = requests.get(f"{upload.GRAPH}/{upload.page_id()}", params={'fields': 'name,username', 'access_token': os.environ['FB_PAGE_TOKEN']}, timeout=30).json()
     print('Facebook page:', r.get('name'), r.get('username'), r.get('error', {}).get('message', '')[:120])
     me = requests.get(f"{upload.GRAPH}/me", params={'fields': 'id,name', 'access_token': os.environ['FB_PAGE_TOKEN']}, timeout=30).json()
     print('Facebook token belongs to:', me.get('name'), '| id matches FB_PAGE_ID:', me.get('id') == os.environ['FB_PAGE_ID'].strip(),

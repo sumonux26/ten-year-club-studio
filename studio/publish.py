@@ -49,6 +49,17 @@ def yt_upload(path, title, description, tags, thumb=None, privacy='public'):
 GRAPH = 'https://graph.facebook.com/v21.0'
 GRAPHV = 'https://graph-video.facebook.com/v21.0'
 
+_PID = None
+def page_id():
+    """the Page the token belongs to (the token is a Page token, so /me is the Page); FB_PAGE_ID is only a fallback"""
+    global _PID
+    if _PID is None:
+        try:
+            js = requests.get(f'{GRAPH}/me', params={'fields': 'id', 'access_token': os.environ['FB_PAGE_TOKEN']}, timeout=30).json()
+            _PID = js.get('id') or os.environ.get('FB_PAGE_ID', '').strip()
+        except Exception: _PID = os.environ.get('FB_PAGE_ID', '').strip()
+    return _PID
+
 def fb_enabled():
     return all(os.environ.get(k) for k in ('FB_PAGE_ID', 'FB_PAGE_TOKEN'))
 
@@ -82,7 +93,7 @@ def public_url(path, name=None):
 
 def fb_video(path, title, description, url=None):
     """Facebook fetches the file from our public GitHub release (direct upload from the runner is far too slow)"""
-    pid, tok = os.environ['FB_PAGE_ID'], os.environ['FB_PAGE_TOKEN']
+    pid, tok = page_id(), os.environ['FB_PAGE_TOKEN']
     meta = {'access_token': tok, 'title': title[:250], 'description': description[:5000], 'published': 'true'}
     url = url or public_url(path); last = ''
     for k in range(3):
@@ -96,7 +107,7 @@ def fb_video(path, title, description, url=None):
 
 def fb_link(message, link):
     """fallback when Facebook's video upload service refuses: a normal Page post with the YouTube link"""
-    pid, tok = os.environ['FB_PAGE_ID'], os.environ['FB_PAGE_TOKEN']
+    pid, tok = page_id(), os.environ['FB_PAGE_TOKEN']
     r = requests.post(f'{GRAPH}/{pid}/feed', data={'access_token': tok, 'message': message[:5000], 'link': link}, timeout=60)
     if r.status_code != 200: raise RuntimeError(f'FB link post {r.status_code}: ' + r.text[:300])
     return 'link:' + r.json().get('id', '')
@@ -110,7 +121,7 @@ def fb_reel_status(vid):
 
 def fb_reel(path, description, memo=None):
     """memo (a dict kept in state) remembers the started reel, so a retry never posts the same video twice"""
-    pid, tok = os.environ['FB_PAGE_ID'], os.environ['FB_PAGE_TOKEN']
+    pid, tok = page_id(), os.environ['FB_PAGE_TOKEN']
     if memo is not None and memo.get('fb_vid'):
         s = fb_reel_status(memo['fb_vid'])
         print('FB earlier reel', memo['fb_vid'], 'status', s, flush=True)
