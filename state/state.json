@@ -156,7 +156,7 @@
    "fb_vid": "1786590292432815"
   },
   "20261218094850": {
-   "stage": "approved",
+   "stage": "done",
    "topic": "The last scroll at 1am vs sleeping early",
    "kind": "habit",
    "template": "split",
@@ -227,7 +227,12 @@
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218094850_v.mp4",
    "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218094850_c.mp4",
    "approved_at": "2026-12-18T10:04:50.572854+00:00",
-   "tg_msg": 12
+   "tg_msg": 12,
+   "posted": {
+    "youtube": "iJrc77iVJYs",
+    "facebook": "2245105689378022"
+   },
+   "fb_vid": "2245105689378022"
   },
   "20261218101346": {
    "stage": "preview",
@@ -374,6 +379,74 @@
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218131001_v.mp4",
    "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218131001_c.mp4",
    "tg_msg": 22
+  },
+  "20261218170917": {
+   "stage": "preview",
+   "topic": "Comfort vs growth",
+   "kind": "mindset",
+   "template": "stairs",
+   "created": "2026-12-18T17:09:17.334839+00:00",
+   "script": {
+    "template": "stairs",
+    "chip": "MINDSET",
+    "title": "COMFORT VS GROWTH",
+    "question": "WHO REACHES THE TOP?",
+    "stairs": {
+     "steps": 8,
+     "figures": [
+      {
+       "label": "COMFORT",
+       "behavior": "rush_fall",
+       "color": "blue"
+      },
+      {
+       "label": "GROWTH",
+       "behavior": "steady",
+       "color": "gold"
+      }
+     ]
+    },
+    "lines": [
+     "Who is more successful after ten years?",
+     "Number one stays comfortable, repeating easy wins to rush ahead fast.",
+     "Number two chooses awkward discomfort, failing often and moving painfully slow.",
+     "But in year six, something flips.",
+     "Sudden changes hit, and comfortable routines stop working completely.",
+     "Number two built real resilience and easily reaches the top.",
+     "Which one are you? Comment one, or two."
+    ],
+    "banners": [
+     "WHO REACHES THE TOP?",
+     "#1 RUSHES THROUGH EASY WINS",
+     "#2 STRUGGLES THROUGH HARD DAYS",
+     "BUT IN YEAR 6, SOMETHING FLIPS",
+     "COMFORT FAILS UNDER PRESSURE",
+     "#2 REACHES THE VERY TOP",
+     "WHICH ONE ARE YOU? #1 OR #2?"
+    ],
+    "yt_title": "Comfort vs Growth: Who Wins in 10 Years?",
+    "description": "One took the easy route while the other chose daily discomfort. See who actually reaches the top after ten years.",
+    "tags": [
+     "mindset",
+     "comfort zone",
+     "personal growth",
+     "success habits",
+     "discipline",
+     "self improvement",
+     "motivation",
+     "ten year club",
+     "growth mindset"
+    ],
+    "topic": "Comfort vs growth",
+    "kind": "mindset"
+   },
+   "script_model": "gemini-3.8-flash",
+   "video": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261218170917/video_voice.mp4",
+   "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261218170917/video_clean.mp4",
+   "duration": 25.5,
+   "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218170917_v.mp4",
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218170917_c.mp4",
+   "tg_msg": 25
   }
  },
  "used_topics": [
@@ -381,7 +454,8 @@
   "hype-vs-consistency",
   "the-last-scroll-at-1am-vs-sleeping-early",
   "tiny-daily-money-leaks-vs-tracking-every-expense",
-  "sitting-all-day-vs-10-minutes-of-exercise"
+  "sitting-all-day-vs-10-minutes-of-exercise",
+  "comfort-vs-growth"
  ],
  "posted": [
   {
@@ -401,12 +475,22 @@
    "at": "2026-12-18T13:10:00.547258+00:00",
    "youtube": "DsFXmrmpj-g",
    "facebook": "1786590292432815"
+  },
+  {
+   "id": "20261218094850",
+   "topic": "The last scroll at 1am vs sleeping early",
+   "kind": "habit",
+   "title": "1 AM Scrolling vs 10 PM Sleep: Who Wins in 10 Years?",
+   "at": "2026-12-18T17:09:15.742421+00:00",
+   "youtube": "iJrc77iVJYs",
+   "facebook": "2245105689378022"
   }
  ],
  "paused": false,
- "turn": 5,
- "last_post_at": "2026-12-18T13:09:59.615620+00:00",
+ "turn": 6,
+ "last_post_at": "2026-12-18T17:09:14.914090+00:00",
  "slots_done": [
-  "2026-12-18T13"
+  "2026-12-18T13",
+  "2026-12-18T17"
  ]
 }
