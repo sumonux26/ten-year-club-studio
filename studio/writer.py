@@ -1,4 +1,4 @@
-"""Writes one Two Lives episode (a scene plan + narration) with Gemini and checks it against what the engine can draw."""
+"""Writes one Ten Year Club episode (a scene plan + narration) with Gemini and checks it against what the engine can draw."""
 import json, re
 import gemini
 from acts import ACTS
@@ -25,7 +25,7 @@ BEHAVIORS = {
 }
 COLORS = ('gold', 'red', 'orange', 'grey', 'blue', 'green', 'white')
 
-RULES = """You write one episode of TWO LIVES: a 20-30 second animated YouTube Short / Facebook Reel with white stick figures in a dark room under spotlights.
+RULES = """You write one episode of TEN YEAR CLUB: a 20-30 second animated YouTube Short / Facebook Reel with white stick figures in a dark room under spotlights.
 Every episode compares choices over time and ends with a reveal the viewer could not guess at the start. Audience: international, English, phone viewers 16-40.
 
 Topic: {topic}
@@ -135,7 +135,7 @@ def write(topic, kind, template, notes=None, previous=None):
 
 def topic_ideas(kind, avoid, n=6):
     txt, _ = gemini.generate(
-        f"Give {n} new episode ideas for TWO LIVES (stick-figure Shorts comparing two choices over time, with a twist and a reveal). Kind: {kind}.\n"
+        f"Give {n} new episode ideas for TEN YEAR CLUB (stick-figure Shorts comparing two choices over time, with a twist and a reveal). Kind: {kind}.\n"
         "Each idea is one short line like 'Same salary: spend vs invest'. Family-friendly, no brands, no politics.\n"
         f"Do NOT repeat these: {json.dumps(avoid[-80:])}\nReturn ONLY a JSON array of strings.", json_out=True, temperature=1.0)
     return [str(x) for x in gemini.parse_json(txt)][:n]

@@ -1,4 +1,4 @@
-"""Two Lives studio: topic -> scene plan + narration (Gemini) -> two videos (voice / no voice) -> owner approves in Telegram -> posted at the next slot
+"""Ten Year Club studio: topic -> scene plan + narration (Gemini) -> two videos (voice / no voice) -> owner approves in Telegram -> posted at the next slot
 (YouTube gets the voice version, Facebook the silent one). Runs on GitHub Actions; every run moves the work forward, saves state/ and exits."""
 import datetime as dt, json, os, random, re, shutil, sys, traceback
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -128,7 +128,7 @@ def publish_item(st, iid):
     dur, nf = engine.probe(it['video'])
     if dur < 10: log('stored video looks cut off, re-render'); it['stage'] = 'make'; return
     title = ep.get('yt_title', it['topic'])[:88] + ' #shorts'
-    desc = ep.get('description', '') + '\n\n#twolives #money #mindset #habits #shorts'
+    desc = ep.get('description', '') + '\n\n#tenyearclub #money #mindset #habits #shorts'
     if publish.yt_enabled() and 'youtube' not in res:
         try: res['youtube'] = publish.yt_upload(it['video'], title, desc, ep.get('tags', [])); log('youtube', res['youtube'])
         except Exception as e: log('youtube failed:', str(e)[:300])
@@ -156,7 +156,7 @@ def handle(st, ev):
     if st.get('tg_chat') is None:
         if ev['kind'] == 'text' and ev['text'].strip().startswith('/start'):
             st['tg_chat'] = ev['chat']; save(st)
-            say(st, "👋 Two Lives studio connected. Every finished video comes here for your OK.\n" + HELP)
+            say(st, "👋 Ten Year Club studio connected. Every finished video comes here for your OK.\n" + HELP)
         return
     if ev['chat'] != st['tg_chat']: return
     if ev['kind'] == 'button':

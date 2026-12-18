@@ -1,4 +1,4 @@
-"""Two Lives activities: what each person does every step, what piles up, and how it looks after the twist.
+"""Ten Year Club activities: what each person does every step, what piles up, and how it looks after the twist.
 Every activity draws inside a panel P (dict) and returns the figure pose."""
 import math
 import cairocffi as cairo

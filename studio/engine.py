@@ -1,4 +1,4 @@
-"""Two Lives video engine. ep (from writer.py) -> two vertical Shorts: with narration + captions, and without voice (big banners).
+"""Ten Year Club video engine. ep (from writer.py) -> two vertical Shorts: with narration + captions, and without voice (big banners).
 Templates: 'split' (two lives, top and bottom, over the years; twist; reveal) and 'stairs' (labelled figures race up a staircase)."""
 import json, math, os, re, subprocess, sys, wave
 import numpy as np, soundfile as sf
