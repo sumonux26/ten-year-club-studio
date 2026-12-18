@@ -1,9 +1,85 @@
 {
- "tg_chat": null,
- "tg_offset": 0,
- "items": {},
- "used_topics": [],
+ "tg_chat": 1627057008,
+ "tg_offset": 263972668,
+ "items": {
+  "20261218090716": {
+   "stage": "preview",
+   "topic": "New phone every year vs every four years",
+   "kind": "money",
+   "template": "split",
+   "created": "2026-12-18T09:07:16.713314+00:00",
+   "script": {
+    "template": "split",
+    "chip": "MONEY TEST",
+    "title": "PHONE UPGRADES",
+    "question": "WHO'S RICHER IN 10 YEARS?",
+    "unit": "YEAR",
+    "steps": 10,
+    "twist_at": 6,
+    "a": {
+     "label": "UPGRADER",
+     "activity": "spend",
+     "color": "red",
+     "meter": "SAVINGS",
+     "result": "$0",
+     "wins": false
+    },
+    "b": {
+     "label": "KEEPER",
+     "activity": "invest",
+     "color": "gold",
+     "meter": "SAVINGS",
+     "result": "$13,700",
+     "wins": true
+    },
+    "lines": [
+     "Who has more wealth after ten years?",
+     "Number one buys the newest smartphone every single year.",
+     "Number two keeps the same phone for four years, looking outdated.",
+     "But in year six, something flips.",
+     "The spare cash number two invested starts earning serious compound gains.",
+     "Number one has zero, while number two built over thirteen thousand dollars.",
+     "Which one are you? Comment one, or two."
+    ],
+    "banners": [
+     "WHO HAS MORE IN 10 YEARS?",
+     "#1 BUYS A NEW PHONE EVERY YEAR",
+     "#2 KEEPS THE SAME PHONE 4 YEARS",
+     "BUT IN YEAR 6, SOMETHING FLIPS",
+     "INVESTED SAVINGS COMPOUND FAST",
+     "#1 HAS $0. #2 HAS $13,700",
+     "WHICH ARE YOU? COMMENT 1 OR 2"
+    ],
+    "note": "illustration: saving $75/mo by skipping yearly upgrades, invested at 8%/yr",
+    "yt_title": "New Phone Every Year vs Every 4 Years: Who Wins?",
+    "description": "Upgrading your phone every year feels great until you see the 10-year math. Here is how much keeping your tech longer actually saves you. Illustration: saving $75/mo by skipping yearly upgrades, invested at 8%/yr.",
+    "tags": [
+     "money",
+     "personal finance",
+     "investing",
+     "compound interest",
+     "smartphones",
+     "saving money",
+     "financial freedom",
+     "habits",
+     "wealth",
+     "tech"
+    ],
+    "topic": "New phone every year vs every four years",
+    "kind": "money"
+   },
+   "script_model": "gemini-3.8-flash",
+   "video": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261218090716/video_voice.mp4",
+   "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261218090716/video_clean.mp4",
+   "duration": 24.0,
+   "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218090716_v.mp4",
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218090716_c.mp4"
+  }
+ },
+ "used_topics": [
+  "new-phone-every-year-vs-every-four-years"
+ ],
  "posted": [],
  "paused": false,
- "turn": 0
+ "turn": 1
 }
