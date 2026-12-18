@@ -1,9 +1,9 @@
 {
  "tg_chat": 1627057008,
- "tg_offset": 263972668,
+ "tg_offset": 263972670,
  "items": {
   "20261218090716": {
-   "stage": "preview",
+   "stage": "approved",
    "topic": "New phone every year vs every four years",
    "kind": "money",
    "template": "split",
@@ -73,7 +73,8 @@
    "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261218090716/video_clean.mp4",
    "duration": 24.0,
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218090716_v.mp4",
-   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218090716_c.mp4"
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218090716_c.mp4",
+   "approved_at": "2026-12-18T09:32:22.481186+00:00"
   },
   "20261218092246": {
    "stage": "need_script",
@@ -82,7 +83,7 @@
    "template": "stairs",
    "created": "2026-12-18T09:22:46.193972+00:00",
    "script_model": "gemini-3.8-flash",
-   "render_fail": 2
+   "render_fail": 3
   }
  },
  "used_topics": [
