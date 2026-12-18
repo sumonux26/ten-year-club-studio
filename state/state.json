@@ -1,9 +1,9 @@
 {
  "tg_chat": 1627057008,
- "tg_offset": 263972675,
+ "tg_offset": 263972676,
  "items": {
   "20261218090716": {
-   "stage": "approved",
+   "stage": "done",
    "topic": "New phone every year vs every four years",
    "kind": "money",
    "template": "split",
@@ -74,7 +74,12 @@
    "duration": 24.0,
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218090716_v.mp4",
    "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218090716_c.mp4",
-   "approved_at": "2026-12-18T09:32:22.481186+00:00"
+   "approved_at": "2026-12-18T09:32:22.481186+00:00",
+   "posted": {
+    "youtube": "_i-llrgB8Po",
+    "facebook": "1980124576702474"
+   },
+   "fb_vid": "1980124576702474"
   },
   "20261218092246": {
    "stage": "approved",
@@ -218,14 +223,100 @@
    "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218094850_c.mp4",
    "approved_at": "2026-12-18T10:04:50.572854+00:00",
    "tg_msg": 12
+  },
+  "20261218101346": {
+   "stage": "preview",
+   "topic": "Tiny daily money leaks vs tracking every expense",
+   "kind": "money",
+   "template": "split",
+   "created": "2026-12-18T10:13:46.788498+00:00",
+   "script": {
+    "template": "split",
+    "chip": "MONEY TEST",
+    "title": "DAILY HABITS.",
+    "question": "WHO'S RICHER IN 10 YEARS?",
+    "unit": "YEAR",
+    "steps": 10,
+    "twist_at": 6,
+    "a": {
+     "label": "LEAKER",
+     "activity": "spend",
+     "color": "red",
+     "meter": "EXTRA SAVINGS",
+     "result": "$0",
+     "wins": false
+    },
+    "b": {
+     "label": "TRACKER",
+     "activity": "invest",
+     "color": "gold",
+     "meter": "EXTRA SAVINGS",
+     "result": "$78,000",
+     "wins": true
+    },
+    "lines": [
+     "Who has more money in 10 years?",
+     "Number one never budgets, buying small snacks and coffees every day.",
+     "Number two logs every dollar and invests those small daily savings.",
+     "But in year six, something flips.",
+     "Tiny unseen leaks quietly drained fifty thousand dollars from number one.",
+     "Meanwhile, number two's tracked pocket change grew into a fortune.",
+     "Which one are you? Comment one, or two."
+    ],
+    "banners": [
+     "WHO HAS MORE IN 10 YEARS?",
+     "#1 IGNORES TINY DAILY SPENDS",
+     "#2 TRACKS AND INVESTS EVERY $1",
+     "BUT IN YEAR 6, SOMETHING FLIPS",
+     "TINY LEAKS DRAINED $54,000",
+     "#2 BUILT $78,000 FROM CHANGE",
+     "COMMENT 1 OR 2"
+    ],
+    "note": "illustration: $15/day invested at 7%/yr vs spent on daily leaks",
+    "yt_title": "Small Daily Purchases vs Tracking Every Dollar: 10-Year Test",
+    "description": "Tiny daily purchases add up faster than you think. See what happens when small leaks get invested instead over ten years. Illustration: $15/day invested at 7%/yr vs spent on daily leaks.",
+    "tags": [
+     "money",
+     "budgeting",
+     "personal finance",
+     "saving money",
+     "investing",
+     "wealth",
+     "compound interest",
+     "financial freedom",
+     "habits",
+     "finance tips"
+    ],
+    "topic": "Tiny daily money leaks vs tracking every expense",
+    "kind": "money"
+   },
+   "script_model": "gemini-3.8-flash",
+   "video": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261218101346/video_voice.mp4",
+   "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261218101346/video_clean.mp4",
+   "duration": 25.2,
+   "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218101346_v.mp4",
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218101346_c.mp4",
+   "tg_msg": 19
   }
  },
  "used_topics": [
   "new-phone-every-year-vs-every-four-years",
   "hype-vs-consistency",
-  "the-last-scroll-at-1am-vs-sleeping-early"
+  "the-last-scroll-at-1am-vs-sleeping-early",
+  "tiny-daily-money-leaks-vs-tracking-every-expense"
  ],
- "posted": [],
+ "posted": [
+  {
+   "id": "20261218090716",
+   "topic": "New phone every year vs every four years",
+   "kind": "money",
+   "title": "New Phone Every Year vs Every 4 Years: Who Wins?",
+   "at": "2026-12-18T10:13:46.198282+00:00",
+   "youtube": "_i-llrgB8Po",
+   "facebook": "1980124576702474"
+  }
+ ],
  "paused": false,
- "turn": 3
+ "turn": 4,
+ "last_post_at": "2026-12-18T10:13:46.198264+00:00"
 }
