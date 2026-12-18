@@ -67,4 +67,4 @@ jobs:
           git config user.name "ten-year-club-studio"
           git config user.email "tenyearclub@users.noreply.github.com"
           git add state
-          git diff --cached --quiet || (git commit -q -m "progress" && (git push -q || (git pull -q --rebase && git push -q)))
+          git diff --cached --quiet || (git commit -q -m "progress" && (git push -q || (git pull -q --rebase -X theirs && git push -q) || (sleep 5 && git pull -q --rebase -X theirs && git push -q)))
