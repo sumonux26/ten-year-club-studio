@@ -177,14 +177,14 @@ class Show:
                                           {'label': 'EXCUSES', 'behavior': 'never_start', 'color': 'grey'}]
         self.figs = self.figs[:3]
         R = 98 if self.NS <= 8 else int(98 * 8 / self.NS); U = 104 if self.NS <= 8 else int(104 * 8 / self.NS)
-        self.B0, self.R, self.U, self.D = (215, 1600), R, U, (-150, -62)
+        self.B0, self.R, self.U, self.DEP = (215, 1600), R, U, (-150, -62)
         depths = [0.18, 0.5, 0.82]
         climbers = [f for f in self.figs if f.get('behavior') != 'never_start']
         for i, f in enumerate(climbers): f['d'] = depths[i] if len(climbers) == 3 else (0.28, 0.68)[min(i, 1)]
 
     def spot_on(self, i, d):
-        B, R, U, D = self.B0, self.R, self.U, self.D
-        if i <= 0: return (B[0] - 20 - 200 * d, B[1] + D[1] * d * 0.6)
+        B, R, U, D = self.B0, self.R, self.U, self.DEP
+        if i <= 0: return (B[0] - 25 - 140 * d, B[1] + D[1] * d * 1.5)
         return (B[0] + (i - 0.5) * R + D[0] * d, B[1] - i * U + D[1] * d)
 
     def plan(self, f):
@@ -213,7 +213,7 @@ class Show:
         return (*self.spot_on(step, d), None, step)
 
     def stairs_draw(self, c, glow):
-        B, R, U, D, NS = self.B0, self.R, self.U, self.D, self.NS
+        B, R, U, D, NS = self.B0, self.R, self.U, self.DEP, self.NS
         def quad(pts, cc):
             c.move_to(*pts[0]); [c.line_to(*p) for p in pts[1:]]; c.close_path(); c.set_source_rgb(*cc); c.fill()
         for i in range(1, NS + 1):
@@ -234,8 +234,8 @@ class Show:
     def stairs_frame(self, c, t):
         S = self.S; top = (self.B0[0] + self.NS * self.R, self.B0[1] - self.NS * self.U)
         win = ease(seg(t, S[5] - 0.3, S[5] + 0.4))
-        lx = top[0] - 40 + self.D[0] * 0.5
-        spotlight(c, lx, 520, top[1] + self.D[1] * 0.5, 120, a=0.05 + 0.2 * win, col=(1, 0.88, 0.6))
+        lx = top[0] - 40 + self.DEP[0] * 0.5
+        spotlight(c, lx, 520, top[1] + self.DEP[1] * 0.5, 120, a=0.05 + 0.2 * win, col=(1, 0.88, 0.6))
         glow = {}; info = []
         for f in self.figs:
             if f.get('behavior') == 'never_start': info.append((f, None)); continue
