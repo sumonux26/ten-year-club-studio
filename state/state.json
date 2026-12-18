@@ -82,7 +82,7 @@
    "fb_vid": "1980124576702474"
   },
   "20261218092246": {
-   "stage": "approved",
+   "stage": "done",
    "topic": "Hype vs consistency",
    "kind": "mindset",
    "template": "stairs",
@@ -148,7 +148,12 @@
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218092246_v.mp4",
    "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218092246_c.mp4",
    "approved_at": "2026-12-18T10:04:52.759867+00:00",
-   "tg_msg": 10
+   "tg_msg": 10,
+   "posted": {
+    "youtube": "DsFXmrmpj-g",
+    "facebook": "1786590292432815"
+   },
+   "fb_vid": "1786590292432815"
   },
   "20261218094850": {
    "stage": "approved",
@@ -297,13 +302,86 @@
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218101346_v.mp4",
    "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218101346_c.mp4",
    "tg_msg": 19
+  },
+  "20261218131001": {
+   "stage": "preview",
+   "topic": "Sitting all day vs 10 minutes of exercise",
+   "kind": "health",
+   "template": "split",
+   "created": "2026-12-18T13:10:01.266304+00:00",
+   "script": {
+    "template": "split",
+    "chip": "HEALTH TEST",
+    "title": "JUST 10 MINUTES.",
+    "question": "WHO STAYS HEALTHY IN 10 YEARS?",
+    "unit": "YEAR",
+    "steps": 10,
+    "twist_at": 6,
+    "a": {
+     "label": "SITTER",
+     "activity": "scroll",
+     "color": "red",
+     "meter": "ACTIVE TIME",
+     "result": "0 HOURS",
+     "wins": false
+    },
+    "b": {
+     "label": "MOVER",
+     "activity": "train",
+     "color": "gold",
+     "meter": "ACTIVE TIME",
+     "result": "608 HOURS",
+     "wins": true
+    },
+    "lines": [
+     "Who stays healthier in ten years?",
+     "Number one sits comfortably all day, resting his body.",
+     "Number two exercises just ten minutes a day, which feels too short to matter.",
+     "But in year six, something flips.",
+     "Number one develops stiff joints and daily fatigue from zero movement.",
+     "Number two accumulated six hundred hours of training and feels effortless energy.",
+     "Which one are you? Comment one, or two."
+    ],
+    "banners": [
+     "WHO WINS IN 10 YEARS?",
+     "#1 SITS ALL DAY TO RELAX",
+     "#2 DOES ONLY 10 MIN A DAY",
+     "BUT IN YEAR 6, SOMETHING FLIPS",
+     "#1 LOSES ENERGY AND STRENGTH",
+     "#2 GAINED 608 ACTIVE HOURS",
+     "WHICH ARE YOU? COMMENT 1 OR 2"
+    ],
+    "note": "illustration: 10 min/day * 365 days * 10 years = 608.3 hours",
+    "yt_title": "Sitting All Day vs 10 Minutes of Exercise for 10 Years",
+    "description": "See what happens when you sit all day versus exercising just ten minutes daily. Illustration assumes 10 minutes every day for 10 years.",
+    "tags": [
+     "health test",
+     "fitness habit",
+     "ten year club",
+     "10 minute workout",
+     "healthy habits",
+     "compound effect",
+     "sitting vs moving",
+     "daily routine"
+    ],
+    "topic": "Sitting all day vs 10 minutes of exercise",
+    "kind": "health"
+   },
+   "script_model": "gemini-3.8-flash",
+   "video": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261218131001/video_voice.mp4",
+   "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261218131001/video_clean.mp4",
+   "duration": 25.6,
+   "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218131001_v.mp4",
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218131001_c.mp4",
+   "tg_msg": 22
   }
  },
  "used_topics": [
   "new-phone-every-year-vs-every-four-years",
   "hype-vs-consistency",
   "the-last-scroll-at-1am-vs-sleeping-early",
-  "tiny-daily-money-leaks-vs-tracking-every-expense"
+  "tiny-daily-money-leaks-vs-tracking-every-expense",
+  "sitting-all-day-vs-10-minutes-of-exercise"
  ],
  "posted": [
   {
@@ -314,9 +392,21 @@
    "at": "2026-12-18T10:13:46.198282+00:00",
    "youtube": "_i-llrgB8Po",
    "facebook": "1980124576702474"
+  },
+  {
+   "id": "20261218092246",
+   "topic": "Hype vs consistency",
+   "kind": "mindset",
+   "title": "Hype vs Consistency: Who Wins in 10 Years?",
+   "at": "2026-12-18T13:10:00.547258+00:00",
+   "youtube": "DsFXmrmpj-g",
+   "facebook": "1786590292432815"
   }
  ],
  "paused": false,
- "turn": 4,
- "last_post_at": "2026-12-18T10:13:46.198264+00:00"
+ "turn": 5,
+ "last_post_at": "2026-12-18T13:09:59.615620+00:00",
+ "slots_done": [
+  "2026-12-18T13"
+ ]
 }
