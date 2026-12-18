@@ -76,68 +76,13 @@
    "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218090716_c.mp4"
   },
   "20261218092246": {
-   "stage": "make",
+   "stage": "need_script",
    "topic": "Hype vs consistency",
    "kind": "mindset",
    "template": "stairs",
    "created": "2026-12-18T09:22:46.193972+00:00",
-   "script": {
-    "template": "stairs",
-    "chip": "MINDSET",
-    "title": "HYPE VS CONSISTENCY",
-    "question": "WHO REACHES THE TOP?",
-    "stairs": {
-     "steps": 8,
-     "figures": [
-      {
-       "label": "HYPE",
-       "behavior": "rush_fall",
-       "color": "orange"
-      },
-      {
-       "label": "CONSISTENT",
-       "behavior": "steady",
-       "color": "gold"
-      }
-     ]
-    },
-    "lines": [
-     "Who reaches the top in ten years?",
-     "Number one chases every hot trend, sprinting ahead with crazy energy.",
-     "Number two just takes one quiet, boring step every single day.",
-     "But in year six, the hype burns out.",
-     "Number one crashes all the way down, exhausted and starting over.",
-     "Number two never rushed, but stands at the very top alone.",
-     "Which one are you? Comment one, or two."
-    ],
-    "banners": [
-     "WHO REACHES THE TOP?",
-     "#1 SPRINTS ON PURE HYPE",
-     "#2 TAKES ONE BORING STEP",
-     "YEAR 6: BURNOUT HITS",
-     "#1 SLIPS ALL THE WAY DOWN",
-     "#2 REACHES THE VERY TOP",
-     "WHICH ONE ARE YOU? 1 OR 2"
-    ],
-    "yt_title": "Hype vs Consistency: Who Wins After 10 Years?",
-    "description": "One person chases every trend while the other stays consistent. Watch what happens after ten years.",
-    "tags": [
-     "tenyearclub",
-     "mindset",
-     "consistency",
-     "discipline",
-     "habits",
-     "motivation",
-     "success",
-     "focus",
-     "growth",
-     "burnout"
-    ],
-    "topic": "Hype vs consistency",
-    "kind": "mindset"
-   },
    "script_model": "gemini-3.8-flash",
-   "render_fail": 1
+   "render_fail": 2
   }
  },
  "used_topics": [
