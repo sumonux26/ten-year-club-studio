@@ -1,6 +1,6 @@
 {
  "tg_chat": 1627057008,
- "tg_offset": 263972670,
+ "tg_offset": 263972675,
  "items": {
   "20261218090716": {
    "stage": "approved",
@@ -77,7 +77,7 @@
    "approved_at": "2026-12-18T09:32:22.481186+00:00"
   },
   "20261218092246": {
-   "stage": "preview",
+   "stage": "approved",
    "topic": "Hype vs consistency",
    "kind": "mindset",
    "template": "stairs",
@@ -141,10 +141,12 @@
    "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261218092246/video_clean.mp4",
    "duration": 24.6,
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218092246_v.mp4",
-   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218092246_c.mp4"
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218092246_c.mp4",
+   "approved_at": "2026-12-18T10:04:52.759867+00:00",
+   "tg_msg": 10
   },
   "20261218094850": {
-   "stage": "preview",
+   "stage": "approved",
    "topic": "The last scroll at 1am vs sleeping early",
    "kind": "habit",
    "template": "split",
@@ -213,7 +215,9 @@
    "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261218094850/video_clean.mp4",
    "duration": 25.4,
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218094850_v.mp4",
-   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218094850_c.mp4"
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218094850_c.mp4",
+   "approved_at": "2026-12-18T10:04:50.572854+00:00",
+   "tg_msg": 12
   }
  },
  "used_topics": [
