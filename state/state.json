@@ -1,6 +1,6 @@
 {
  "tg_chat": 1627057008,
- "tg_offset": 263972676,
+ "tg_offset": 263972679,
  "items": {
   "20261218090716": {
    "stage": "done",
@@ -381,7 +381,7 @@
    "tg_msg": 22
   },
   "20261218170917": {
-   "stage": "preview",
+   "stage": "approved",
    "topic": "Comfort vs growth",
    "kind": "mindset",
    "template": "stairs",
@@ -446,7 +446,8 @@
    "duration": 25.5,
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218170917_v.mp4",
    "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218170917_c.mp4",
-   "tg_msg": 25
+   "tg_msg": 25,
+   "approved_at": "2026-12-18T18:58:58.814971+00:00"
   }
  },
  "used_topics": [
