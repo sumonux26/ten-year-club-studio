@@ -87,8 +87,9 @@ class Show:
                 parts = []
                 for w in b.upper().split():
                     cc = WHITE
-                    if w.startswith('#1') or (self.tpl == 'split' and w.strip('.,!?:') == self.A['label'].upper()): cc = self.A['col']
-                    elif w.startswith('#2') or (self.tpl == 'split' and w.strip('.,!?:') == self.B['label'].upper()): cc = self.B['col']
+                    sp = self.tpl == 'split'
+                    if sp and (w.startswith('#1') or w.strip('.,!?:') == self.A['label'].upper()): cc = self.A['col']
+                    elif sp and (w.startswith('#2') or w.strip('.,!?:') == self.B['label'].upper()): cc = self.B['col']
                     elif re.search(r'[\d$%]', w): cc = GOLD
                     parts.append((w, cc))
                 font(c, 'Anton', 64); tw = sum(c.text_extents(p)[4] for p, _ in parts) + 14 * (len(parts) - 1)
