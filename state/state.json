@@ -95,52 +95,51 @@
       {
        "label": "HYPE",
        "behavior": "rush_fall",
-       "color": "red"
+       "color": "orange"
       },
       {
-       "label": "ROUTINE",
+       "label": "CONSISTENT",
        "behavior": "steady",
        "color": "gold"
       }
      ]
     },
     "lines": [
-     "Who actually builds real success in ten years?",
-     "Number one chases every trend, working eighty hours a week with huge excitement.",
-     "Number two picks one boring skill and only practices thirty minutes a day.",
-     "But in year six, something flips.",
-     "Number one burns out completely and abandons everything they built.",
-     "Number two never stopped, quietly mastering the craft and reaching the summit.",
+     "Who reaches the top in ten years?",
+     "Number one starts with pure hype, working sixteen hours every day.",
+     "Number two only works one quiet hour, looking hopelessly far behind.",
+     "Then in year four, burnout hits hard.",
+     "The sprinter crashes back down, while the daily habit keeps climbing.",
+     "Ten years later, consistency quietly reaches the very top.",
      "Which one are you? Comment one, or two."
     ],
     "banners": [
      "WHO WINS IN 10 YEARS?",
-     "#1: 80 HOURS A WEEK ON HYPE",
-     "#2: 30 MINUTES EVERY DAY",
-     "YEAR 6: EVERYTHING FLIPS",
-     "#1 BURNS OUT AND CRASHES",
-     "#2 REACHES MASTERY AT THE TOP",
+     "#1 STARTS WITH 100% HYPE",
+     "#2 DOES JUST 1 HOUR DAILY",
+     "THEN BURNOUT HITS HARD",
+     "#1 FALLS, #2 KEEPS GOING",
+     "CONSISTENCY WINS EVERY TIME",
      "WHICH ONE ARE YOU? 1 OR 2?"
     ],
-    "yt_title": "Hype vs Consistency: Who Reaches the Top in 10 Years?",
-    "description": "Chasing trends feels exciting while daily routine feels slow. Here is how consistency quietly wins the long game.",
+    "yt_title": "Hype vs Consistency: Who Wins in 10 Years?",
+    "description": "Comparing intense hype with quiet daily consistency over ten years. The finish line shows why pace matters most.",
     "tags": [
      "mindset",
      "consistency",
-     "habits",
-     "success",
-     "burnout",
      "discipline",
-     "ten year club",
-     "growth",
-     "productivity"
+     "daily habits",
+     "motivation",
+     "burnout",
+     "productivity",
+     "self improvement"
     ],
     "topic": "Hype vs consistency",
     "kind": "mindset"
    },
    "video": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261218092246/video_voice.mp4",
    "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261218092246/video_clean.mp4",
-   "duration": 26.6,
+   "duration": 24.6,
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218092246_v.mp4",
    "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218092246_c.mp4"
   }
