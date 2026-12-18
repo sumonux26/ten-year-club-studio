@@ -142,13 +142,86 @@
    "duration": 24.6,
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218092246_v.mp4",
    "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218092246_c.mp4"
+  },
+  "20261218094850": {
+   "stage": "preview",
+   "topic": "The last scroll at 1am vs sleeping early",
+   "kind": "habit",
+   "template": "split",
+   "created": "2026-12-18T09:48:50.258248+00:00",
+   "script": {
+    "template": "split",
+    "chip": "HABIT TEST",
+    "title": "1 AM SCROLLING.",
+    "question": "WHO GETS AHEAD IN 10 YEARS?",
+    "unit": "YEAR",
+    "steps": 10,
+    "twist_at": 6,
+    "a": {
+     "label": "SCROLLER",
+     "activity": "scroll",
+     "color": "red",
+     "meter": "LOST SLEEP",
+     "result": "-3,650 HRS",
+     "wins": false
+    },
+    "b": {
+     "label": "SLEEPER",
+     "activity": "healthy",
+     "color": "gold",
+     "meter": "FOCUS TIME",
+     "result": "+3,650 HRS",
+     "wins": true
+    },
+    "lines": [
+     "Who achieves more over ten years?",
+     "Number one stays up until one, catching every meme and laughing with friends.",
+     "Number two sleeps by ten, missing every trend and looking boring.",
+     "But in year six, something flips.",
+     "Number one is burned out, while number two wakes up sharp every morning.",
+     "That one extra hour gave number two thousands of rested, productive days.",
+     "Which one are you? Comment one, or two."
+    ],
+    "banners": [
+     "WHO WINS IN 10 YEARS?",
+     "#1 SCROLLS TILL 1 AM",
+     "#2 SLEEPS AT 10 PM",
+     "IN YEAR 6, SOMETHING FLIPS",
+     "#1 BURNS OUT DAILY",
+     "#2 GAINS 3,650 HOURS",
+     "COMMENT 1 OR 2"
+    ],
+    "note": "illustration: 1 hour of late scrolling every night equals 3,650 lost hours in 10 years",
+    "yt_title": "1 AM Scrolling vs 10 PM Sleep: Who Wins in 10 Years?",
+    "description": "One stays up scrolling while the other sleeps early every night. See how that one daily hour compounds after a decade. Based on 1 hour of missed rest each night.",
+    "tags": [
+     "sleep habits",
+     "night routine",
+     "screen time",
+     "productivity",
+     "self improvement",
+     "sleep schedule",
+     "habit test",
+     "ten year club",
+     "burnout"
+    ],
+    "topic": "The last scroll at 1am vs sleeping early",
+    "kind": "habit"
+   },
+   "script_model": "gemini-3.8-flash",
+   "video": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261218094850/video_voice.mp4",
+   "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261218094850/video_clean.mp4",
+   "duration": 25.4,
+   "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218094850_v.mp4",
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218094850_c.mp4"
   }
  },
  "used_topics": [
   "new-phone-every-year-vs-every-four-years",
-  "hype-vs-consistency"
+  "hype-vs-consistency",
+  "the-last-scroll-at-1am-vs-sleeping-early"
  ],
  "posted": [],
  "paused": false,
- "turn": 2
+ "turn": 3
 }
