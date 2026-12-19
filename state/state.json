@@ -771,7 +771,7 @@
    "last_error": "tiktok: tiktok init: spam_risk_too_many_pending_share spam_risk_too_many_pending_share"
   },
   "20261219181923": {
-   "stage": "approved",
+   "stage": "done",
    "topic": "Daily coffee out vs investing the coffee money",
    "kind": "money",
    "template": "race",
@@ -847,7 +847,83 @@
    "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261219181923/video_clean.mp4",
    "duration": 27.6,
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261219181923_v.mp4",
-   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261219181923_c.mp4"
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261219181923_c.mp4",
+   "posted": {
+    "youtube": "XVZiPCAES0Q",
+    "facebook": "1614137037153783"
+   },
+   "fb_vid": "1614137037153783",
+   "tt_tries": 1,
+   "last_error": "tiktok: tiktok init: spam_risk_too_many_pending_share spam_risk_too_many_pending_share"
+  },
+  "20261219182912": {
+   "stage": "approved",
+   "topic": "Excuses vs results",
+   "kind": "mindset",
+   "template": "valley",
+   "created": "2026-12-19T18:29:12.003340+00:00",
+   "script": {
+    "template": "valley",
+    "chip": "MINDSET TEST",
+    "title": "EXCUSES VS RESULTS",
+    "question": "WHO REACHES THE GOAL?",
+    "unit": "YEAR",
+    "steps": 10,
+    "twist_at": 6,
+    "a": {
+     "label": "EXCUSES",
+     "pit": "DEEP REGRET",
+     "result": "TRAPPED",
+     "wins": false
+    },
+    "b": {
+     "label": "ACTION",
+     "pit": "DAILY EFFORT",
+     "result": "ACHIEVED GOAL",
+     "wins": true
+    },
+    "lines": [
+     "Who builds a better life in ten years?",
+     "Number one protects their comfort and always finds an excuse to wait.",
+     "Number two takes messy action and fails publicly every single week.",
+     "But in year six, something flips.",
+     "Number one gets trapped when life changes and their excuses run out.",
+     "Number two already mastered the hard skills and reaches total freedom.",
+     "Which one are you? Comment one, or two."
+    ],
+    "banners": [
+     "",
+     "#1 WAITS FOR PERFECT TIMING",
+     "#2 FAILS WEEKLY BUT LEARNS",
+     "IN YEAR 6, SOMETHING FLIPS",
+     "#1 FALLS INTO DEEP REGRET",
+     "#2 OWNS REAL FREEDOM",
+     "WHICH ARE YOU? 1 OR 2?"
+    ],
+    "note": "illustration: continuous action over 10 years builds compounding real-world skill",
+    "yt_title": "Excuses or Results: Who Wins in 10 Years?",
+    "description": "Taking action feels uncomfortable today, but excuses hurt far worse later. See how small steps compound into freedom over a decade.",
+    "tags": [
+     "mindset",
+     "discipline",
+     "habits",
+     "ten year club",
+     "motivation",
+     "growth",
+     "consistency",
+     "personal growth",
+     "success",
+     "self improvement"
+    ],
+    "topic": "Excuses vs results",
+    "kind": "mindset"
+   },
+   "script_model": "gemini-3.8-flash",
+   "video": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261219182912/video_voice.mp4",
+   "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261219182912/video_clean.mp4",
+   "duration": 24.9,
+   "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261219182912_v.mp4",
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261219182912_c.mp4"
   }
  },
  "used_topics": [
@@ -861,7 +937,8 @@
   "saying-later-vs-practicing-20-minutes-a-day",
   "talent-vs-hard-work",
   "soda-every-day-vs-water-every-day",
-  "daily-coffee-out-vs-investing-the-coffee-money"
+  "daily-coffee-out-vs-investing-the-coffee-money",
+  "excuses-vs-results"
  ],
  "posted": [
   {
@@ -958,18 +1035,27 @@
    "at": "2026-12-19T18:19:16.215363+00:00",
    "youtube": "BwxWzOs2Q0g",
    "facebook": "1905830030637666"
+  },
+  {
+   "id": "20261219181923",
+   "topic": "Daily coffee out vs investing the coffee money",
+   "kind": "money",
+   "title": "Daily Cafe Coffee vs Investing for 10 Years",
+   "at": "2026-12-19T18:29:11.286394+00:00",
+   "youtube": "XVZiPCAES0Q",
+   "facebook": "1614137037153783"
   }
  ],
  "paused": false,
- "turn": 11,
- "last_post_at": "2026-12-19T18:19:16.215347+00:00",
+ "turn": 12,
+ "last_post_at": "2026-12-19T18:29:11.286378+00:00",
  "slots_done": [
   "2026-12-18T13",
   "2026-12-18T17",
   "2026-12-19T00"
  ],
- "tt_rt": "WKbDY8mD4lzCSK4AQhs3rkgcXfTCJJQ2Qhaji2hgaErwAOxe2lVxzAbsAzOjvhl6QaaFQmJUatCCVS1taBKuq_zuqJDwReCiTSHPnWk4eEbLOd_DuE22ifHMtlgOwO89rZ7v10Y6fjiVzvx9kc59Jkz3bCGoSC82",
+ "tt_rt": "mFK6lO9oaYPYlUAwyO4LB9AWkLEi8SY9RnbCEbZ_XAGWdkspV3ci68bNpCmQHhII9tKWQGPmZCeMP4QCxZkLiVq5TXD7n7jGHkPcvOAAeBPWdS2rBBMhv24s7R2xWETxCrIuv9wa2qjpHVpPO7G5m8V7LQIhjjeM",
  "tt_open_id": "-000-4V78CNQxVzWWjNH5Z2oMTFphYAJIUmF",
- "last_tpl": "race",
+ "last_tpl": "valley",
  "fb_resched_done": true
 }
