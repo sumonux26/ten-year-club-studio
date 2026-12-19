@@ -694,6 +694,74 @@
     "tiktok": "v_inbox_file~v2.7720980664148854836"
    },
    "fb_vid": "1672259244649632"
+  },
+  "20261219180853": {
+   "stage": "approved",
+   "topic": "Soda every day vs water every day",
+   "kind": "health",
+   "template": "valley",
+   "created": "2026-12-19T18:08:53.770775+00:00",
+   "script": {
+    "template": "valley",
+    "chip": "HABIT TEST",
+    "title": "SODA VS WATER",
+    "question": "WHO WINS IN 10 YEARS?",
+    "unit": "YEAR",
+    "steps": 10,
+    "twist_at": 6,
+    "a": {
+     "label": "SODA",
+     "pit": "ENERGY CRASH",
+     "result": "BURNT OUT",
+     "wins": false
+    },
+    "b": {
+     "label": "WATER",
+     "pit": "SWEET CRAVINGS",
+     "result": "PEAK ENERGY",
+     "wins": true
+    },
+    "lines": [
+     "Who feels better in ten years?",
+     "Number one drinks cold, sweet soda every day and enjoys every sip.",
+     "Number two drinks only plain water, constantly fighting sweet cravings.",
+     "But in year six, something flips.",
+     "Number one faces chronic fatigue, tooth decay, and daily energy crashes.",
+     "Number two eliminated one hundred fifty kilograms of pure sugar.",
+     "Which one are you? Comment one, or two."
+    ],
+    "banners": [
+     "WHO WINS IN 10 YEARS?",
+     "#1: SODA EVERY SINGLE DAY",
+     "#2: FIGHTS THE SWEET CRAVINGS",
+     "IN YEAR 6, SOMETHING FLIPS",
+     "#1 FACES TIREDNESS AND CRASHES",
+     "#2 CUT 150 KG OF PURE SUGAR",
+     "WHICH ARE YOU? COMMENT 1 OR 2"
+    ],
+    "note": "1 can of soda daily adds 31 pounds of sugar and 50,000 extra calories every year.",
+    "yt_title": "Soda Daily vs Water Daily for 10 Years",
+    "description": "What happens when you swap daily soda for plain water over a decade? The long-term difference might surprise you.",
+    "tags": [
+     "habits",
+     "health",
+     "soda",
+     "water",
+     "tenyearclub",
+     "hydration",
+     "mindset",
+     "discipline",
+     "selfimprovement"
+    ],
+    "topic": "Soda every day vs water every day",
+    "kind": "health"
+   },
+   "script_model": "gemini-3.8-flash",
+   "video": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261219180853/video_voice.mp4",
+   "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261219180853/video_clean.mp4",
+   "duration": 25.8,
+   "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261219180853_v.mp4",
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261219180853_c.mp4"
   }
  },
  "used_topics": [
@@ -705,7 +773,8 @@
   "comfort-vs-growth",
   "eating-out-every-day-vs-cooking-at-home",
   "saying-later-vs-practicing-20-minutes-a-day",
-  "talent-vs-hard-work"
+  "talent-vs-hard-work",
+  "soda-every-day-vs-water-every-day"
  ],
  "posted": [
   {
@@ -796,7 +865,7 @@
   }
  ],
  "paused": false,
- "turn": 9,
+ "turn": 10,
  "last_post_at": "2026-12-19T11:49:29.814852+00:00",
  "slots_done": [
   "2026-12-18T13",
@@ -805,6 +874,6 @@
  ],
  "tt_rt": "Mb_biYFVBbGY8o3INhI_y2iRcnsmQp7kLnx-MJeQWL9HikTRBFGSqk_rH2vB9Y1YG6YjIk7iT_aRNyUqyXE5j3xYpTdqmcVEdYlPCAT89s91GfBVoJ6AEykJ5xriYB_g7brMyHcFV9GwunU3ZuReNeyTjvTl1vJO",
  "tt_open_id": "-000-4V78CNQxVzWWjNH5Z2oMTFphYAJIUmF",
- "last_tpl": "stairs",
+ "last_tpl": "valley",
  "fb_resched_done": true
 }
