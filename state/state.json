@@ -315,7 +315,7 @@
    "fb_vid": "1149492797915393"
   },
   "20261218131001": {
-   "stage": "preview",
+   "stage": "done",
    "topic": "Sitting all day vs 10 minutes of exercise",
    "kind": "health",
    "template": "split",
@@ -384,7 +384,13 @@
    "duration": 25.6,
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218131001_v.mp4",
    "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218131001_c.mp4",
-   "tg_msg": 22
+   "tg_msg": 22,
+   "posted": {
+    "youtube": "ChiRBn1RtdA",
+    "facebook": "1712878427108768",
+    "tiktok": "v_inbox_file~v2.7720973351841662996"
+   },
+   "fb_vid": "1712878427108768"
   },
   "20261218170917": {
    "stage": "done",
@@ -677,17 +683,27 @@
    "youtube": "ke8JUrnCrpA",
    "facebook": "1149492797915393",
    "tiktok": "v_inbox_file~v2.7720972930535983105"
+  },
+  {
+   "id": "20261218131001",
+   "topic": "Sitting all day vs 10 minutes of exercise",
+   "kind": "health",
+   "title": "Sitting All Day vs 10 Minutes of Exercise for 10 Years",
+   "at": "2026-12-19T11:29:27.539617+00:00",
+   "youtube": "ChiRBn1RtdA",
+   "facebook": "1712878427108768",
+   "tiktok": "v_inbox_file~v2.7720973351841662996"
   }
  ],
  "paused": false,
  "turn": 8,
- "last_post_at": "2026-12-19T11:19:40.117406+00:00",
+ "last_post_at": "2026-12-19T11:29:26.797134+00:00",
  "slots_done": [
   "2026-12-18T13",
   "2026-12-18T17",
   "2026-12-19T00"
  ],
- "tt_rt": "twm9Ehuo_TKs9qTPQfepirnixFIRBjPFNAahi_wGLghE8qjCJPJ0I52DCKQoI_kYI_qzQXaBOZs4pLY6ev6T1Q5yfUppwCXeHG6qtU9t0_s6J8u9QzUnzlek3ifRwh22Mn-CDxDgPq9lCGaiyDvJ7lrvN42c4r3O",
+ "tt_rt": "ZfhLUWxxtqDqi2ZQZv79CMLwWkiKQxE3lJrxifW9X7U2Q6zsu18_yS9Yq9Qu-_WcgY192_d_N0Q27_Nb2zcZse-eB2KZihqoyBW6U0EVDekEo3BwS8VJ-6peJPMcWJWPMK6demCFbViiz8ub5Y1fSZx75KKTYOcc",
  "tt_open_id": "-000-4V78CNQxVzWWjNH5Z2oMTFphYAJIUmF",
  "last_tpl": "valley"
 }
