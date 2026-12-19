@@ -6,6 +6,8 @@ import cairocffi as cairo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import *
 import acts
+import race as racemod
+import valley as valleymod
 
 SR = 44100; LEAD, GAP, TAIL = 0.3, 0.22, 1.4
 COLS = {'gold': GOLD, 'red': RED, 'orange': (0.98, 0.55, 0.3), 'grey': (0.6, 0.61, 0.66), 'blue': (0.4, 0.65, 0.98),
@@ -46,8 +48,12 @@ class Show:
         self.S, self.D, self.T = timeline(ep, vo_dir)
         self.NF = int(self.T * FPS)
         self.tpl = ep.get('template', 'split')
-        if self.tpl == 'split': self._split_init()
+        if self.tpl in ('split', 'race', 'valley'): self._split_init()
         else: self._stairs_init()
+        if self.tpl == 'race': self.race = racemod.Race(self)
+        if self.tpl == 'valley': valleymod.setup(self)
+
+    def rolled_s(self, s, k): return rolled(s, k)
 
     # ================================================================ shared UI
     def header(self, c, t):
@@ -87,7 +93,7 @@ class Show:
                 parts = []
                 for w in b.upper().split():
                     cc = WHITE
-                    sp = self.tpl == 'split'
+                    sp = self.tpl in ('split', 'race', 'valley')
                     if sp and (w.startswith('#1') or w.strip('.,!?:') == self.A['label'].upper()): cc = self.A['col']
                     elif sp and (w.startswith('#2') or w.strip('.,!?:') == self.B['label'].upper()): cc = self.B['col']
                     elif re.search(r'[\d$%]', w): cc = GOLD
@@ -270,6 +276,17 @@ class Show:
     # ================================================================ frame
     def frame(self, c, f):
         t = f / FPS
+        if self.tpl == 'valley':
+            valleymod.setup(self); valleymod.frame(c, t); self.header(c, t)
+            if self.voice: self.captions(c, t)
+            else: self.banners(c, t)
+            valleymod.grain(c, t)
+            return
+        if self.tpl == 'race':
+            self.race.frame(c, t); self.header(c, t)
+            if self.voice: self.captions(c, t)
+            else: self.banners(c, t)
+            return
         background(c)
         if self.tpl == 'split': self.split_frame(c, t)
         else: self.stairs_frame(c, t)
@@ -311,7 +328,28 @@ class Show:
             s0 = int(t0 * SR); m = min(n - s0, int(0.5 * SR))
             if m <= 0: return
             t3 = np.arange(m) / SR; sfx[s0:s0 + m] += np.sin(2 * np.pi * (f - 30 * t3) * t3) * np.exp(-t3 * 7) * v
-        if self.tpl == 'split':
+        if self.tpl == 'race':
+            for te, _ in self.race.events:
+                ting(te + 0.5, 1500, 0.04, 18); ting(te + 0.58, 1900, 0.03, 18)
+            hum = np.convolve(np.random.default_rng(5).standard_normal(n), np.ones(400) / 400, 'same').astype(np.float32) * 0.25
+            hum *= np.array([self.race.speed(x / SR) for x in range(0, n, 441)], np.float32).repeat(441)[:n]
+            sfx += hum
+        if self.tpl == 'valley':
+            vm = valleymod; vm.setup(self); B, CR = vm.BREAK, vm.CRACK
+            a0, a1 = int(max(0, CR - 0.2) * SR), int(B * SR); m = max(1, a1 - a0); q = np.arange(m) / m
+            nz = np.random.default_rng(3).standard_normal(m).astype(np.float32)
+            hp = nz - np.convolve(nz, np.ones(8) / 8, 'same')
+            sfx[a0:a1] += (hp * q ** 2 * 0.12 + np.sin(2 * np.pi * np.cumsum(80 + 400 * q ** 2) / SR) * q ** 2 * 0.05)[:max(0, n - a0)]
+            for k in range(5): thud(CR + 0.15 + k * 0.22, 0.06, 140)
+            thud(B, 0.55, 45); thud(B + 0.02, 0.3, 70); thud(B + 0.85, 0.35, 55)
+            rr = np.random.default_rng(7); cr = np.zeros(n, np.float32)
+            for s0 in rr.integers(0, max(1, n - 3000), int(self.T * 60)):
+                L = int(rr.integers(100, 900)); cr[s0:s0 + L] += (rr.normal(0, 1, L) * np.exp(-np.arange(L) / (L / 4))).astype(np.float32) * rr.uniform(0.2, 1)
+            cr = cr - np.convolve(cr, np.ones(6) / 6, 'same')
+            env = np.array([0.15 + 0.6 * seg(x / SR, B + 0.6, S[5]) + 0.2 * seg(x / SR, S[5], S[5] + 1) for x in range(0, n, 441)], np.float32).repeat(441)[:n]
+            sfx[:len(env)] += cr[:len(env)] * 0.05 * env
+            for j, fq in enumerate([523.3, 659.3, 784.0, 1046.5]): ting(S[5] + 0.5 + j * 0.08, fq * 2, 0.04, 5)
+        if self.tpl in ('split', 'race', 'valley'):
             for k in range(self.N):
                 ts = next((f / FPS for f in range(self.NF) if self.step_at(f / FPS) >= k + 0.12), None)
                 if ts is None: continue

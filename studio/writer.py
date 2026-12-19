@@ -2,6 +2,7 @@
 import json, re
 import gemini
 from acts import ACTS
+from race import CARGO
 
 ACTIVITIES = {
     'spend': 'spends every paycheck on new stuff (gadgets appear, later a DEBT bag grows)',
@@ -78,6 +79,45 @@ BEHAVIOR: """ + '; '.join(f'{k} = {v}' for k, v in BEHAVIORS.items()) + """
 COLOR: """ + ', '.join(COLORS) + """
 Lines: 1 hook question, 2-3 what each figure does, 4 the turning point, 5 what happens next, 6 who reaches the top, 7 "Which one are you?"."""
 
+FORMAT_RACE = """Return ONLY one JSON object (no markdown):
+{
+ "template": "race",
+ "chip": "2-3 words, e.g. MONEY TEST / HABIT TEST / HEALTH TEST",
+ "title": "on-screen title, max 18 chars, e.g. SAME SALARY.",
+ "question": "on-screen question, max 30 chars, e.g. WHO'S RICHER IN 10 YEARS?",
+ "unit": "YEAR" | "MONTH" | "WEEK" | "DAY",
+ "steps": 6-12 (how many units the race runs),
+ "twist_at": the step where the twist happens (about 60% of steps),
+ "a": {"label": "#1's role, 1 word, max 9 chars, e.g. SPENDER", "color": "red", "cargo": CARGO, "stops": ["2-4 fun things #1 stops for, 1 word each, max 8 chars, e.g. PHONE, SHOES, TV, SNACKS"], "drag": "the heavy ball #1 drags after the twist, 1 word, max 8 chars, e.g. DEBT / TIRED / STRESS", "meter": "what we measure, max 14 chars", "result": "final value, max 10 chars, e.g. -$12,000", "wins": false},
+ "b": {"label": "#2's role, 1 word, max 9 chars", "color": "blue", "cargo": CARGO, "boost": "small boost text that floats up after the twist, max 6 chars, e.g. +7% / +XP / +1 LV", "meter": "max 14 chars", "result": "max 10 chars", "wins": true},
+ "lines": [7 strings], "banners": [7 strings], "note": "assumption for the numbers or \\"\\"",
+ "yt_title": "YouTube title, max 70 chars, a question or contrast, no hashtags",
+ "description": "2 short sentences + the assumption",
+ "tags": ["8-12 lowercase tags"]
+}
+The video: two cars race on one road, seen from behind, a stick figure driving each. #1 (wins false) leads early and stops at shops for fun things (its "stops"); after the twist it drags a heavy "drag" ball and falls back. #2 keeps loading its "cargo" every step, gets "boost" after the twist and overtakes.
+CARGO (what piles up in the car) must be one of: """ + ', '.join(CARGO) + """ (coins for money, books for learning, weights for fitness, hearts for health/relationships, stars for skill, bricks for building, apples for food, clocks for time).
+Lines 2 and 3 should describe what each driver does, as if they were driving the race."""
+
+FORMAT_VALLEY = """Return ONLY one JSON object (no markdown):
+{
+ "template": "valley",
+ "chip": "2-3 words, e.g. MINDSET TEST / HABIT TEST",
+ "title": "on-screen title, max 18 chars, e.g. TWO KINDS OF PAIN",
+ "question": "max 30 chars, e.g. WHICH ONE WILL YOU CHOOSE?",
+ "unit": "YEAR" | "MONTH" | "WEEK" | "DAY",
+ "steps": 6-12, "twist_at": about 60% of steps,
+ "a": {"label": "#1's choice, 1 word, max 12 chars, e.g. COMFORT", "pit": "the big fire valley #1 falls into after the twist, 2-4 words, max 20 chars, e.g. PAIN OF REGRET", "result": "1-3 words, max 14 chars, e.g. STUCK", "wins": false},
+ "b": {"label": "#2's choice, 1 word, max 12 chars, e.g. DISCIPLINE", "pit": "the small fire pit #2 walks through first, 2-4 words, max 20 chars, e.g. PAIN OF DISCIPLINE", "result": "1-3 words, max 14 chars, e.g. AT THE TOP", "wins": true},
+ "lines": [7 strings], "banners": [7 strings], "note": "",
+ "yt_title": "YouTube title, max 70 chars, a question or contrast, no hashtags",
+ "description": "2 short sentences",
+ "tags": ["8-12 lowercase tags"]
+}
+The video: two glowing stick figures on black. #1 walks an easy flat road and looks happy; at the twist the road cracks and breaks and #1 falls into a deep valley of fire ("a.pit"). #2 first walks through a small fire pit ("b.pit": the hard part paid early) that gets smaller every year, then climbs a hill to the top.
+Pick topics where paying a small pain early beats an easy start (discipline vs comfort, learning vs scrolling, saving vs spending, training vs skipping, facing fear vs avoiding it).
+Lines: 1 hook question, 2 what #1 does (easy), 3 what #2 does (hard, the small pain), 4 the twist ("But in year 6, something flips."), 5 what happens after, 6 the reveal, 7 "Which one are you? Comment one, or two." """
+
 def _words(s): return len(re.findall(r"[\w'$%]+", s or ''))
 
 def problems(ep, tpl):
@@ -93,7 +133,29 @@ def problems(ep, tpl):
             if len(b) > 34: p.append(f'banner too long: {b}')
         for k, n in (('title', 22), ('question', 32), ('yt_title', 72)):
             if not ep.get(k) or len(ep[k]) > n: p.append(f'"{k}" missing or longer than {n}')
-        if tpl == 'split':
+        if tpl == 'valley':
+            for side, n in (('a', 12), ('b', 12)):
+                s = ep.get(side) or {}
+                if not s.get('label') or len(s['label']) > n + 1: p.append(f'{side}.label missing or longer than {n}')
+                if not s.get('pit') or len(s['pit']) > 22: p.append(f'{side}.pit missing or longer than 20')
+                if not s.get('result') or len(s['result']) > 16: p.append(f'{side}.result missing or longer than 14')
+            if (ep.get('a') or {}).get('wins') is not False or (ep.get('b') or {}).get('wins') is not True: p.append('a.wins must be false and b.wins true')
+            st = int(ep.get('steps', 0)); tw = int(ep.get('twist_at', 0))
+            if not 4 <= st <= 14: p.append('steps must be 6-12')
+            if not 2 <= tw < st: p.append('twist_at must be between 2 and steps-1')
+        elif tpl == 'race':
+            for side in ('a', 'b'):
+                s = ep.get(side) or {}
+                if s.get('cargo') not in CARGO: p.append(f'{side}.cargo must be one of {list(CARGO)}')
+                if not s.get('label') or len(s['label']) > 10: p.append(f'{side}.label missing or longer than 9')
+                if not s.get('result') or len(s['result']) > 11: p.append(f'{side}.result missing or longer than 10')
+            if not (ep.get('a') or {}).get('stops'): p.append('a.stops missing')
+            if not (ep.get('a') or {}).get('drag') or len(ep['a']['drag']) > 8: p.append('a.drag missing or longer than 8')
+            if (ep.get('a') or {}).get('wins') is not False or (ep.get('b') or {}).get('wins') is not True: p.append('a.wins must be false and b.wins true')
+            st = int(ep.get('steps', 0)); tw = int(ep.get('twist_at', 0))
+            if not 4 <= st <= 14: p.append('steps must be 6-12')
+            if not 2 <= tw < st: p.append('twist_at must be between 2 and steps-1')
+        elif tpl == 'split':
             for side in ('a', 'b'):
                 s = ep.get(side) or {}
                 if s.get('activity') not in ACTS: p.append(f'{side}.activity must be one of {list(ACTS)}')
@@ -117,7 +179,7 @@ def problems(ep, tpl):
 def write(topic, kind, template, notes=None, previous=None):
     nt = ''
     if notes: nt = f"Owner's change request (follow it): {notes}\nPrevious version: {json.dumps(previous, ensure_ascii=False)[:2500] if previous else ''}\n"
-    base = RULES.format(topic=topic, kind=kind, notes=nt) + '\n' + (FORMAT_SPLIT if template == 'split' else FORMAT_STAIRS)
+    base = RULES.format(topic=topic, kind=kind, notes=nt) + '\n' + {'split': FORMAT_SPLIT, 'race': FORMAT_RACE, 'valley': FORMAT_VALLEY}.get(template, FORMAT_STAIRS)
     fix = []
     for attempt in range(3):
         prompt = base + ("\n\nYour last answer had these problems, fix them all:\n- " + '\n- '.join(fix) if fix else '')
@@ -142,7 +204,15 @@ def topic_ideas(kind, avoid, n=6):
 
 def as_text(ep):
     out = [ep.get('yt_title', ''), '']
-    if ep.get('template') == 'split':
+    if ep.get('template') == 'valley':
+        a, b = ep['a'], ep['b']
+        out.append(f"#1 {a['label']} -> falls into {a.get('pit')} ({a.get('result')})   |   #2 {b['label']} -> walks through {b.get('pit')} ({b.get('result')})")
+        out.append(f"{ep.get('steps')} {ep.get('unit', 'YEAR').lower()}s, twist at {ep.get('twist_at')}")
+    elif ep.get('template') == 'race':
+        a, b = ep['a'], ep['b']
+        out.append(f"#1 {a['label']} ({a.get('cargo')}, stops: {', '.join(a.get('stops') or [])}, drags {a.get('drag')}) -> {a['result']}   |   #2 {b['label']} ({b.get('cargo')}, {b.get('boost')}) -> {b['result']}")
+        out.append(f"{ep.get('steps')} {ep.get('unit', 'YEAR').lower()}s, twist at {ep.get('twist_at')}" + (f" · {ep['note']}" if ep.get('note') else ''))
+    elif ep.get('template') == 'split':
         out.append(f"#1 {ep['a']['label']} ({ep['a']['activity']}) -> {ep['a']['result']}   |   #2 {ep['b']['label']} ({ep['b']['activity']}) -> {ep['b']['result']}")
         out.append(f"{ep.get('steps')} {ep.get('unit', 'YEAR').lower()}s, twist at {ep.get('twist_at')}" + (f" · {ep['note']}" if ep.get('note') else ''))
     else:

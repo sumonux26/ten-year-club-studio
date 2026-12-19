@@ -71,6 +71,11 @@ def pick_topic(st, user_topic=None):
             ideas = [i for i in ideas if i not in done]
             if not ideas: return
             topic = ideas[0]; tid = 'g-' + re.sub(r'\W+', '-', topic.lower())[:40]; tpl = 'stairs' if kind == 'mindset' else 'split'
+    styles = CFG.get('styles', {'money': ['race'], 'habit': ['race', 'valley'], 'health': ['race', 'valley'], 'mindset': ['stairs', 'valley']})
+    pool = styles.get(kind) or [tpl]
+    if user_topic is None or tpl in ('split', 'stairs'):
+        last = st.get('last_tpl'); opts = [p for p in pool if p != last] or pool
+        tpl = random.choice(opts); st['last_tpl'] = tpl
     iid = now().strftime('%Y%m%d%H%M%S')
     st['items'][iid] = {'stage': 'need_script', 'topic': topic, 'kind': kind, 'template': tpl, 'created': now().isoformat()}
     st['used_topics'].append(tid)
