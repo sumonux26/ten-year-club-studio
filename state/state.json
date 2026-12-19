@@ -623,7 +623,7 @@
    "fb_vid": "1927589675077353"
   },
   "20261219113937": {
-   "stage": "approved",
+   "stage": "done",
    "topic": "Talent vs hard work",
    "kind": "mindset",
    "template": "stairs",
@@ -687,7 +687,13 @@
    "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261219113937/video_clean.mp4",
    "duration": 23.5,
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261219113937_v.mp4",
-   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261219113937_c.mp4"
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261219113937_c.mp4",
+   "posted": {
+    "youtube": "dqzmLzLqNeE",
+    "facebook": "1672259244649632",
+    "tiktok": "v_inbox_file~v2.7720980664148854836"
+   },
+   "fb_vid": "1672259244649632"
   }
  },
  "used_topics": [
@@ -777,17 +783,27 @@
    "youtube": "gRbBtTyBnE4",
    "facebook": "1927589675077353",
    "tiktok": "v_inbox_file~v2.7720978044185298951"
+  },
+  {
+   "id": "20261219113937",
+   "topic": "Talent vs hard work",
+   "kind": "mindset",
+   "title": "Talent vs Hard Work: Who Wins in 10 Years?",
+   "at": "2026-12-19T11:49:29.814866+00:00",
+   "youtube": "dqzmLzLqNeE",
+   "facebook": "1672259244649632",
+   "tiktok": "v_inbox_file~v2.7720980664148854836"
   }
  ],
  "paused": false,
  "turn": 9,
- "last_post_at": "2026-12-19T11:39:35.490559+00:00",
+ "last_post_at": "2026-12-19T11:49:29.814852+00:00",
  "slots_done": [
   "2026-12-18T13",
   "2026-12-18T17",
   "2026-12-19T00"
  ],
- "tt_rt": "Zsb0ZjxKjJw-SYo4ZNVPaAMj4Ilyb7Gh5Yz9dCmWC070OB0YCdpj1-lynKigv6PgZXT17CaQh030lbBI3k0WGdsBajB3VF3X8f0FxpaU0kRvpHpgEKj9d5fmYDyvC6mCEvAit473ZvaZ22q5M_bqsOj1ZVTYjyY4",
+ "tt_rt": "Mb_biYFVBbGY8o3INhI_y2iRcnsmQp7kLnx-MJeQWL9HikTRBFGSqk_rH2vB9Y1YG6YjIk7iT_aRNyUqyXE5j3xYpTdqmcVEdYlPCAT89s91GfBVoJ6AEykJ5xriYB_g7brMyHcFV9GwunU3ZuReNeyTjvTl1vJO",
  "tt_open_id": "-000-4V78CNQxVzWWjNH5Z2oMTFphYAJIUmF",
  "last_tpl": "stairs"
 }
