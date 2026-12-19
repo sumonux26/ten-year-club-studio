@@ -1,6 +1,6 @@
 {
  "tg_chat": 1627057008,
- "tg_offset": 263972680,
+ "tg_offset": 263972681,
  "items": {
   "20261218090716": {
    "stage": "done",
@@ -481,16 +481,16 @@
      "activity": "invest",
      "color": "gold",
      "meter": "NET WORTH",
-     "result": "+$94,000",
+     "result": "+$92,000",
      "wins": true
     },
     "lines": [
      "Who has more money in ten years?",
-     "Number one eats at restaurants every day, saving time and loving life.",
-     "Number two cooks every meal at home, spending boring nights chopping vegetables.",
+     "Number one eats out every day, enjoying easy meals and zero dishes.",
+     "Number two cooks at home, spending boring evenings chopping and cleaning.",
      "But in year six, something flips.",
-     "Number two invests the grocery savings, and compound growth takes off.",
-     "Number one has empty pockets, while number two built ninety-four thousand dollars.",
+     "Number two invests the grocery savings, letting compound growth take over.",
+     "Number one has nothing saved, while number two has ninety-two thousand dollars.",
      "Which one are you? Comment one, or two."
     ],
     "banners": [
@@ -498,22 +498,22 @@
      "#1 EATS OUT EVERY DAY",
      "#2 COOKS AT HOME EVERY NIGHT",
      "BUT IN YEAR 6, SOMETHING FLIPS",
-     "#2 INVESTS ALL THE FOOD SAVINGS",
-     "#1 HAS $0. #2 HAS $94,000.",
+     "#2 INVESTS THE FOOD SAVINGS",
+     "#1 HAS $0. #2 HAS $92,000.",
      "WHICH ONE ARE YOU? 1 OR 2?"
     ],
     "note": "illustration: $500/month saved and invested at 8%/yr vs dining out",
-    "yt_title": "Eating Out Every Day vs Cooking at Home: 10 Year Wealth Gap",
-    "description": "We compared the ten-year cost of eating out daily versus cooking simple meals at home. See how small daily grocery savings multiply over time. Illustration: $500/month saved and invested at 8%/yr.",
+    "yt_title": "Eating Out vs Cooking at Home: 10 Year Wealth Gap",
+    "description": "We compared eating out daily against cooking simple meals at home for ten years. See how investing grocery savings builds real wealth. Illustration: $500/month saved at 8%/yr.",
     "tags": [
      "personal finance",
      "cooking at home",
      "eating out",
      "saving money",
-     "investing",
      "compound interest",
      "budgeting",
      "wealth building",
+     "investing",
      "ten year club"
     ],
     "topic": "Eating out every day vs cooking at home",
@@ -522,10 +522,10 @@
    "script_model": "gemini-3.8-flash",
    "video": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261219000918/video_voice.mp4",
    "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261219000918/video_clean.mp4",
-   "duration": 26.1,
+   "duration": 26.0,
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261219000918_v.mp4",
    "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261219000918_c.mp4",
-   "tg_msg": 29
+   "tg_msg": 35
   }
  },
  "used_topics": [
