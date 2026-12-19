@@ -156,7 +156,9 @@ def publish_item(st, iid):
         if DRAFT:
             links = [f"YouTube (private): https://studio.youtube.com/video/{res['youtube']}/edit"] if 'youtube' in res else []
             if 'facebook' in res: links.append('Facebook: draft in Meta Business Suite (Content → Drafts)')
-            if 'tiktok' in res: links.append('TikTok: draft in your TikTok inbox')
+            if 'tiktok' in res:
+                tags = ' '.join('#' + re.sub(r'\W+', '', t.lower()) for t in (ep.get('tags') or [])[:5] if re.sub(r'\W+', '', t))
+                links.append('TikTok: draft in your TikTok inbox. Caption to paste:\n\n' + ep.get('yt_title', it['topic']) + ' Comment 1 or 2 👇\n\n#tenyearclub ' + tags + ' #fyp')
         else:
             links = [f"YouTube: https://youtu.be/{res['youtube']}"] if 'youtube' in res else []
             if 'facebook' in res: links.append('Facebook ✅')
