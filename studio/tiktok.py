@@ -12,7 +12,7 @@ REDIRECT = 'https://github.com/sumonux26/ten-year-club-studio'
 CFG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'config.json')))
 
 def client_key(): return CFG.get('tiktok_client_key') or os.environ.get('TT_CLIENT_KEY', '')
-def secret(): return os.environ.get('TT_CLIENT_SECRET', '')
+def secret(): return os.environ.get('TT_CLIENT_SECRET', '').strip()
 def enabled(): return bool(client_key() and secret())
 def connected(st): return enabled() and bool(st.get('tt_rt'))
 
