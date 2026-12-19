@@ -11,6 +11,9 @@ CFG = json.load(open(os.path.join(ROOT, 'config.json')))
 TOPICS = json.load(open(os.path.join(ROOT, 'topics.json')))
 
 def now(): return dt.datetime.now(dt.timezone.utc)
+DRAFT = CFG.get('post_mode', 'draft') == 'draft'   # draft: every finished video goes straight to YouTube (private), Facebook (draft) and TikTok (inbox); the owner publishes by hand
+def bd_day(iso): return (dt.datetime.fromisoformat(iso) + dt.timedelta(hours=6)).date()
+def made_today(st): return sum(1 for v in st['items'].values() if v.get('created') and v['stage'] != 'dropped' and bd_day(v['created']) == (now() + dt.timedelta(hours=6)).date())
 def log(*a): print(now().strftime('%H:%M:%S'), *a, flush=True)
 
 def load():
@@ -51,6 +54,7 @@ def open_items(st, stages=OPEN):
 
 def due_new_item(st):
     if st['paused'] or open_items(st, ACTIVE): return False
+    if DRAFT: return not open_items(st) and made_today(st) < CFG.get('per_day', len(CFG['slots_utc']))
     return len(open_items(st)) < CFG.get('queue', 3)
 
 def pick_topic(st, user_topic=None):
@@ -112,6 +116,7 @@ def make_video(st, iid):
     try:
         it['video_url'] = publish.public_url(res['voice'], f'tl_{iid}_v.mp4'); it['clean_url'] = publish.public_url(res['clean'], f'tl_{iid}_c.mp4')
     except Exception as e: log('could not store video:', str(e)[:200])
+    if DRAFT: it['stage'] = 'approved'; return
     say(st, '📝 Plan (check it):\n\n' + writer.as_text(ep))
     cap = f"🎬 {ep.get('yt_title', it['topic'])}  ({int(res['seconds'])}s · {it['kind']})\nWith voice -> YouTube. Silent version -> Facebook" + (f": {it['clean_url']}" if it.get('clean_url') else '') + "\nPost it? It goes out at the next free slot."
     rows = [[('🚀 Post', f'post:{iid}'), ('✏️ Change', f'fix:{iid}')], [('🗑 Drop', f'drop:{iid}')]]
@@ -135,10 +140,10 @@ def publish_item(st, iid):
     title = ep.get('yt_title', it['topic'])[:88] + ' #shorts'
     desc = ep.get('description', '') + '\n\n#tenyearclub #money #mindset #habits #shorts'
     if publish.yt_enabled() and 'youtube' not in res:
-        try: res['youtube'] = publish.yt_upload(it['video'], title, desc, ep.get('tags', [])); log('youtube', res['youtube'])
+        try: res['youtube'] = publish.yt_upload(it['video'], title, desc, ep.get('tags', []), privacy='private' if DRAFT else 'public'); log('youtube', res['youtube'])
         except Exception as e: log('youtube failed:', str(e)[:300])
     if publish.fb_enabled() and 'facebook' not in res:
-        try: res['facebook'] = publish.fb_reel(it['video_clean'] if ok_c else it['video'], ep.get('yt_title', '') + '\n\n' + desc, memo=it); log('facebook', res['facebook'])
+        try: res['facebook'] = publish.fb_reel(it['video_clean'] if ok_c else it['video'], ep.get('yt_title', '') + '\n\n' + desc, memo=it, draft=DRAFT); log('facebook', res['facebook'])
         except Exception as e: log('facebook failed:', str(e)[:300]); it['last_error'] = 'facebook: ' + str(e)[:300]
     if tiktok.connected(st) and 'tiktok' not in res and it.get('tt_tries', 0) < 2:
         try: res['tiktok'] = tiktok.upload_draft(st, it['video']); log('tiktok draft', res['tiktok'])
@@ -146,13 +151,18 @@ def publish_item(st, iid):
     wanted = [k for k, ok in (('youtube', publish.yt_enabled()), ('facebook', publish.fb_enabled())) if ok]
     if wanted and (all(k in res for k in wanted) or it.get('post_tries', 0) >= 2):
         it['stage'] = 'done'; st['last_post_at'] = now().isoformat()
-        tg.mark(st['tg_chat'], it.get('tg_msg'), '✅ Posted')
+        if it.get('tg_msg'): tg.mark(st['tg_chat'], it.get('tg_msg'), '📥 In drafts' if DRAFT else '✅ Posted')
         st['posted'].append({'id': iid, 'topic': it['topic'], 'kind': it['kind'], 'title': ep.get('yt_title', ''), 'at': now().isoformat(), **res})
-        links = [f"YouTube: https://youtu.be/{res['youtube']}"] if 'youtube' in res else []
-        if 'facebook' in res: links.append('Facebook ✅')
-        if 'tiktok' in res: links.append('TikTok: draft is in your TikTok inbox, open the app and post it 📲')
+        if DRAFT:
+            links = [f"YouTube (private): https://studio.youtube.com/video/{res['youtube']}/edit"] if 'youtube' in res else []
+            if 'facebook' in res: links.append('Facebook: draft in Meta Business Suite (Content → Drafts)')
+            if 'tiktok' in res: links.append('TikTok: draft in your TikTok inbox')
+        else:
+            links = [f"YouTube: https://youtu.be/{res['youtube']}"] if 'youtube' in res else []
+            if 'facebook' in res: links.append('Facebook ✅')
+            if 'tiktok' in res: links.append('TikTok: draft is in your TikTok inbox, open the app and post it 📲')
         miss = [k for k in wanted if k not in res]
-        say(st, f"✅ Posted: {ep.get('yt_title', it['topic'])}\n" + '\n'.join(links) + (f"\n⚠️ Not posted on: {', '.join(miss)}\n{it.get('last_error', '')}" if miss else ''))
+        say(st, (f"📥 Draft ready: {ep.get('yt_title', it['topic'])} ({int(it.get('duration', 0))}s)\n" if DRAFT else f"✅ Posted: {ep.get('yt_title', it['topic'])}\n") + '\n'.join(links) + (f"\n⚠️ Not posted on: {', '.join(miss)}\n{it.get('last_error', '')}" if miss else ''))
         shutil.rmtree(os.path.join(WORK, iid), ignore_errors=True)
     elif not wanted:
         log('no accounts connected yet: video stays approved')
@@ -234,9 +244,11 @@ def main():
     if not st.get('tg_chat'):
         log('waiting for the owner to send /start in Telegram'); save(st); return
     try:
+        if not st['paused'] and DRAFT:
+            for iid in open_items(st, ('preview', 'approved'))[:1]: publish_item(st, iid); save(st)
         if not st['paused']:
             slot = current_slot(); ready = open_items(st, ('approved',))
-            if slot and ready and slot not in st.setdefault('slots_done', []):
+            if not DRAFT and slot and ready and slot not in st.setdefault('slots_done', []):
                 iid = ready[0]; publish_item(st, iid)
                 if st['items'][iid]['stage'] == 'done': st['slots_done'] = (st['slots_done'] + [slot])[-20:]
                 save(st)
