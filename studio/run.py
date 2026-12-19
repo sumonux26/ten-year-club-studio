@@ -2,7 +2,7 @@
 (YouTube gets the voice version, Facebook the silent one). Runs on GitHub Actions; every run moves the work forward, saves state/ and exits."""
 import datetime as dt, json, os, random, re, shutil, sys, traceback
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import gemini, writer, voice, engine, telegram as tg, publish
+import gemini, writer, voice, engine, telegram as tg, publish, tiktok
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 STATE = os.path.join(ROOT, 'state', 'state.json')
@@ -140,6 +140,9 @@ def publish_item(st, iid):
     if publish.fb_enabled() and 'facebook' not in res:
         try: res['facebook'] = publish.fb_reel(it['video_clean'] if ok_c else it['video'], ep.get('yt_title', '') + '\n\n' + desc, memo=it); log('facebook', res['facebook'])
         except Exception as e: log('facebook failed:', str(e)[:300]); it['last_error'] = 'facebook: ' + str(e)[:300]
+    if tiktok.connected(st) and 'tiktok' not in res and it.get('tt_tries', 0) < 2:
+        try: res['tiktok'] = tiktok.upload_draft(st, it['video']); log('tiktok draft', res['tiktok'])
+        except Exception as e: it['tt_tries'] = it.get('tt_tries', 0) + 1; log('tiktok failed:', str(e)[:300]); it['last_error'] = 'tiktok: ' + str(e)[:300]
     wanted = [k for k, ok in (('youtube', publish.yt_enabled()), ('facebook', publish.fb_enabled())) if ok]
     if wanted and (all(k in res for k in wanted) or it.get('post_tries', 0) >= 2):
         it['stage'] = 'done'; st['last_post_at'] = now().isoformat()
@@ -147,6 +150,7 @@ def publish_item(st, iid):
         st['posted'].append({'id': iid, 'topic': it['topic'], 'kind': it['kind'], 'title': ep.get('yt_title', ''), 'at': now().isoformat(), **res})
         links = [f"YouTube: https://youtu.be/{res['youtube']}"] if 'youtube' in res else []
         if 'facebook' in res: links.append('Facebook ✅')
+        if 'tiktok' in res: links.append('TikTok: draft is in your TikTok inbox, open the app and post it 📲')
         miss = [k for k in wanted if k not in res]
         say(st, f"✅ Posted: {ep.get('yt_title', it['topic'])}\n" + '\n'.join(links) + (f"\n⚠️ Not posted on: {', '.join(miss)}\n{it.get('last_error', '')}" if miss else ''))
         shutil.rmtree(os.path.join(WORK, iid), ignore_errors=True)
@@ -156,7 +160,7 @@ def publish_item(st, iid):
         it['post_tries'] = it.get('post_tries', 0) + 1
 
 HELP = ("Commands:\n/status - what is in the queue\n/next - make a new video now\n/topic <idea> - your own idea, e.g. /topic Same salary: car loan vs used car\n"
-        "/postnow - post the next approved video right now\n/pause, /resume\nTo change a video: press ✏️ Change under it, then write what to change.")
+        "/postnow - post the next approved video right now\n/pause, /resume\n/tiktok - connect TikTok (videos go to your TikTok inbox as drafts)\nTo change a video: press ✏️ Change under it, then write what to change.")
 
 def handle(st, ev):
     if st.get('tg_chat') is None:
@@ -201,6 +205,12 @@ def handle(st, ev):
             if t: pick_topic(st, t); say(st, f"✍️ Making your topic: {t}")
             else: say(st, 'Write it like: /topic Same salary: car loan vs used car')
         elif txt.startswith('/help') or txt.startswith('/start'): say(st, HELP)
+        elif txt.startswith('/tiktok') and 'code=' not in txt:
+            if not tiktok.enabled(): say(st, 'TikTok is not set up yet (TT_CLIENT_SECRET secret missing).')
+            else: say(st, "📲 Connect TikTok:\n1) Open this link while logged in to the Ten Year Club TikTok account, press Allow.\n2) You land on a GitHub page. Copy that page's full address and send it here.\n\n" + tiktok.auth_link(st))
+        elif 'code=' in txt and st.get('tt_state') is not None:
+            try: name = tiktok.connect(st, txt); say(st, f"✅ TikTok connected: {name}. Every posted video will also go to your TikTok inbox as a draft.")
+            except Exception as e: say(st, f"⚠️ TikTok connect failed: {str(e)[:200]}\nSend /tiktok to try again.")
         else:
             tgt = [k for k, v in st['items'].items() if v.get('await_notes') and v['stage'] in OPEN] or open_items(st, ('preview',))[-1:]
             if tgt:
