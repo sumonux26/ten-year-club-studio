@@ -857,7 +857,7 @@
    "last_error": "tiktok: tiktok init: spam_risk_too_many_pending_share spam_risk_too_many_pending_share"
   },
   "20261219182912": {
-   "stage": "approved",
+   "stage": "done",
    "topic": "Excuses vs results",
    "kind": "mindset",
    "template": "valley",
@@ -923,7 +923,14 @@
    "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261219182912/video_clean.mp4",
    "duration": 24.9,
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261219182912_v.mp4",
-   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261219182912_c.mp4"
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261219182912_c.mp4",
+   "posted": {
+    "youtube": "4xjniJaprbE",
+    "facebook": "2220209452204581"
+   },
+   "fb_vid": "2220209452204581",
+   "tt_tries": 1,
+   "last_error": "tiktok: tiktok init: spam_risk_too_many_pending_share spam_risk_too_many_pending_share"
   }
  },
  "used_topics": [
@@ -1044,17 +1051,26 @@
    "at": "2026-12-19T18:29:11.286394+00:00",
    "youtube": "XVZiPCAES0Q",
    "facebook": "1614137037153783"
+  },
+  {
+   "id": "20261219182912",
+   "topic": "Excuses vs results",
+   "kind": "mindset",
+   "title": "Excuses or Results: Who Wins in 10 Years?",
+   "at": "2026-12-19T18:39:14.983751+00:00",
+   "youtube": "4xjniJaprbE",
+   "facebook": "2220209452204581"
   }
  ],
  "paused": false,
  "turn": 12,
- "last_post_at": "2026-12-19T18:29:11.286378+00:00",
+ "last_post_at": "2026-12-19T18:39:14.983732+00:00",
  "slots_done": [
   "2026-12-18T13",
   "2026-12-18T17",
   "2026-12-19T00"
  ],
- "tt_rt": "mFK6lO9oaYPYlUAwyO4LB9AWkLEi8SY9RnbCEbZ_XAGWdkspV3ci68bNpCmQHhII9tKWQGPmZCeMP4QCxZkLiVq5TXD7n7jGHkPcvOAAeBPWdS2rBBMhv24s7R2xWETxCrIuv9wa2qjpHVpPO7G5m8V7LQIhjjeM",
+ "tt_rt": "QpX3vytaWoWt5bi8nIyXyCSXZFUQLnHmD0P9hnV8r84RH3829yDGJr6d1Hys2OFbxEbAR_AIHjPk0-bRdG-NrLPp-kRloActJYrAjcdAxvyIwsTUikFqk_Wl_2FQ9wWT42rnAdrAoVkDwx0atZPbaZ2Zd0eHYQgW",
  "tt_open_id": "-000-4V78CNQxVzWWjNH5Z2oMTFphYAJIUmF",
  "last_tpl": "valley",
  "fb_resched_done": true
