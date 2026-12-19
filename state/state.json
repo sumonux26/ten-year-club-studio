@@ -1,6 +1,6 @@
 {
  "tg_chat": 1627057008,
- "tg_offset": 263972684,
+ "tg_offset": 263972686,
  "items": {
   "20261218090716": {
    "stage": "done",
@@ -455,7 +455,7 @@
    "fb_vid": "1724226302381449"
   },
   "20261219000918": {
-   "stage": "preview",
+   "stage": "done",
    "topic": "Eating out every day vs cooking at home",
    "kind": "money",
    "template": "split",
@@ -525,7 +525,84 @@
    "duration": 26.0,
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261219000918_v.mp4",
    "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261219000918_c.mp4",
-   "tg_msg": 35
+   "tg_msg": 35,
+   "approved_at": "2026-12-19T10:45:47.512067+00:00",
+   "posted": {
+    "youtube": "XZFnzWP5PmM",
+    "facebook": "1617174113769377",
+    "tiktok": "v_inbox_file~v2.7720964399913617414"
+   },
+   "fb_vid": "1617174113769377"
+  },
+  "20261219104624": {
+   "stage": "preview",
+   "topic": "Saying 'later' vs practicing 20 minutes a day",
+   "kind": "habit",
+   "template": "valley",
+   "created": "2026-12-19T10:46:24.899399+00:00",
+   "script": {
+    "template": "valley",
+    "chip": "HABIT TEST",
+    "title": "THE 20-MIN TEST",
+    "question": "WHO REALLY MASTERS A SKILL?",
+    "unit": "YEAR",
+    "steps": 10,
+    "twist_at": 6,
+    "a": {
+     "label": "LATER",
+     "pit": "PAIN OF REGRET",
+     "result": "SQUARE ONE",
+     "wins": false
+    },
+    "b": {
+     "label": "PRACTICE",
+     "pit": "DAILY EFFORT",
+     "result": "MASTERY",
+     "wins": true
+    },
+    "lines": [
+     "Who actually masters a skill in ten years?",
+     "Number one says later and enjoys completely free evenings.",
+     "Number two forces twenty minutes of clumsy practice every single day.",
+     "But in year six, something flips.",
+     "Number two feels effortless flow, while number one suddenly feels trapped by lost time.",
+     "Twenty minutes a day built twelve hundred hours of true mastery.",
+     "Which one are you? Comment one, or two."
+    ],
+    "banners": [
+     "WHO MASTERS IT IN 10 YEARS?",
+     "#1 SAYS LATER AND RELAXES",
+     "#2 STRUGGLES FOR 20 MIN A DAY",
+     "BUT IN YEAR 6, SOMETHING FLIPS",
+     "#2 GLIDES WHILE #1 PANICS",
+     "1,200 HOURS CREATES A MASTER",
+     "WHICH ONE ARE YOU? 1 OR 2?"
+    ],
+    "note": "20 mins a day equals over 1,200 hours of deliberate practice across 10 years.",
+    "yt_title": "Saying Later vs 20 Minutes a Day for 10 Years",
+    "description": "Small daily habits compound into massive life differences over a decade. Here is what happens when you practice 20 minutes a day versus waiting for later.",
+    "tags": [
+     "habits",
+     "self improvement",
+     "discipline",
+     "consistency",
+     "mastery",
+     "learning",
+     "growth mindset",
+     "personal growth",
+     "ten year club",
+     "productivity"
+    ],
+    "topic": "Saying 'later' vs practicing 20 minutes a day",
+    "kind": "habit"
+   },
+   "script_model": "gemini-3.8-flash",
+   "video": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261219104624/video_voice.mp4",
+   "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261219104624/video_clean.mp4",
+   "duration": 25.3,
+   "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261219104624_v.mp4",
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261219104624_c.mp4",
+   "tg_msg": 48
   }
  },
  "used_topics": [
@@ -535,7 +612,8 @@
   "tiny-daily-money-leaks-vs-tracking-every-expense",
   "sitting-all-day-vs-10-minutes-of-exercise",
   "comfort-vs-growth",
-  "eating-out-every-day-vs-cooking-at-home"
+  "eating-out-every-day-vs-cooking-at-home",
+  "saying-later-vs-practicing-20-minutes-a-day"
  ],
  "posted": [
   {
@@ -573,16 +651,27 @@
    "at": "2026-12-19T00:09:18.072362+00:00",
    "youtube": "2BQu3e_upAo",
    "facebook": "1724226302381449"
+  },
+  {
+   "id": "20261219000918",
+   "topic": "Eating out every day vs cooking at home",
+   "kind": "money",
+   "title": "Eating Out vs Cooking at Home: 10 Year Wealth Gap",
+   "at": "2026-12-19T10:46:24.323785+00:00",
+   "youtube": "XZFnzWP5PmM",
+   "facebook": "1617174113769377",
+   "tiktok": "v_inbox_file~v2.7720964399913617414"
   }
  ],
  "paused": false,
- "turn": 7,
- "last_post_at": "2026-12-19T00:09:17.607324+00:00",
+ "turn": 8,
+ "last_post_at": "2026-12-19T10:46:23.758483+00:00",
  "slots_done": [
   "2026-12-18T13",
   "2026-12-18T17",
   "2026-12-19T00"
  ],
- "tt_rt": "N3q-uoZYFZCxOGaPPSdyJaiVk-ZTG8yxYcZRXXfohRGH7C6Hv6W5MFtDAQEGNWt66uRvfjP0nQtS75DccfLB-pnR3I0HZlhjSTlHRkSZ0LOXiY6ZJ92IU9SKNBmELjZr1RBWNsB2N5FJ0qWq0ru0xMDoR3HPscUA",
- "tt_open_id": "-000-4V78CNQxVzWWjNH5Z2oMTFphYAJIUmF"
+ "tt_rt": "icX04NYU3GKDQKM4btHOzC0W0T072zbCXptfCQ-8HrNkMrGxt7OE6LBZ9tjUtwniAajLIDJJ4_kMRgsgmgcsRlkKkvQkvyASsbQvGnhiCOIdltfX9Bm0DzP0L1mK4EMLr_Bl0ryZJe2Z7Q6HoL3sassSnMqIdjoa",
+ "tt_open_id": "-000-4V78CNQxVzWWjNH5Z2oMTFphYAJIUmF",
+ "last_tpl": "valley"
 }
