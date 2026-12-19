@@ -381,7 +381,7 @@
    "tg_msg": 22
   },
   "20261218170917": {
-   "stage": "approved",
+   "stage": "done",
    "topic": "Comfort vs growth",
    "kind": "mindset",
    "template": "stairs",
@@ -447,7 +447,85 @@
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218170917_v.mp4",
    "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218170917_c.mp4",
    "tg_msg": 25,
-   "approved_at": "2026-12-18T18:58:58.814971+00:00"
+   "approved_at": "2026-12-18T18:58:58.814971+00:00",
+   "posted": {
+    "youtube": "2BQu3e_upAo",
+    "facebook": "1724226302381449"
+   },
+   "fb_vid": "1724226302381449"
+  },
+  "20261219000918": {
+   "stage": "preview",
+   "topic": "Eating out every day vs cooking at home",
+   "kind": "money",
+   "template": "split",
+   "created": "2026-12-19T00:09:18.568791+00:00",
+   "script": {
+    "template": "split",
+    "chip": "MONEY TEST",
+    "title": "DAILY MEALS.",
+    "question": "WHO'S RICHER IN 10 YEARS?",
+    "unit": "YEAR",
+    "steps": 10,
+    "twist_at": 6,
+    "a": {
+     "label": "TAKEOUT",
+     "activity": "spend",
+     "color": "red",
+     "meter": "NET WORTH",
+     "result": "$0",
+     "wins": false
+    },
+    "b": {
+     "label": "HOME COOK",
+     "activity": "invest",
+     "color": "gold",
+     "meter": "NET WORTH",
+     "result": "+$94,000",
+     "wins": true
+    },
+    "lines": [
+     "Who has more money in ten years?",
+     "Number one eats at restaurants every day, saving time and loving life.",
+     "Number two cooks every meal at home, spending boring nights chopping vegetables.",
+     "But in year six, something flips.",
+     "Number two invests the grocery savings, and compound growth takes off.",
+     "Number one has empty pockets, while number two built ninety-four thousand dollars.",
+     "Which one are you? Comment one, or two."
+    ],
+    "banners": [
+     "WHO HAS MORE IN 10 YEARS?",
+     "#1 EATS OUT EVERY DAY",
+     "#2 COOKS AT HOME EVERY NIGHT",
+     "BUT IN YEAR 6, SOMETHING FLIPS",
+     "#2 INVESTS ALL THE FOOD SAVINGS",
+     "#1 HAS $0. #2 HAS $94,000.",
+     "WHICH ONE ARE YOU? 1 OR 2?"
+    ],
+    "note": "illustration: $500/month saved and invested at 8%/yr vs dining out",
+    "yt_title": "Eating Out Every Day vs Cooking at Home: 10 Year Wealth Gap",
+    "description": "We compared the ten-year cost of eating out daily versus cooking simple meals at home. See how small daily grocery savings multiply over time. Illustration: $500/month saved and invested at 8%/yr.",
+    "tags": [
+     "personal finance",
+     "cooking at home",
+     "eating out",
+     "saving money",
+     "investing",
+     "compound interest",
+     "budgeting",
+     "wealth building",
+     "ten year club"
+    ],
+    "topic": "Eating out every day vs cooking at home",
+    "kind": "money"
+   },
+   "script_model": "gemini-3.8-flash",
+   "video": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261219000918/video_voice.mp4",
+   "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261219000918/video_clean.mp4",
+   "duration": 26.1,
+   "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261219000918_v.mp4",
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261219000918_c.mp4",
+   "tg_msg": 29
   }
  },
  "used_topics": [
@@ -456,7 +534,8 @@
   "the-last-scroll-at-1am-vs-sleeping-early",
   "tiny-daily-money-leaks-vs-tracking-every-expense",
   "sitting-all-day-vs-10-minutes-of-exercise",
-  "comfort-vs-growth"
+  "comfort-vs-growth",
+  "eating-out-every-day-vs-cooking-at-home"
  ],
  "posted": [
   {
@@ -485,13 +564,23 @@
    "at": "2026-12-18T17:09:15.742421+00:00",
    "youtube": "iJrc77iVJYs",
    "facebook": "2245105689378022"
+  },
+  {
+   "id": "20261218170917",
+   "topic": "Comfort vs growth",
+   "kind": "mindset",
+   "title": "Comfort vs Growth: Who Wins in 10 Years?",
+   "at": "2026-12-19T00:09:18.072362+00:00",
+   "youtube": "2BQu3e_upAo",
+   "facebook": "1724226302381449"
   }
  ],
  "paused": false,
- "turn": 6,
- "last_post_at": "2026-12-18T17:09:14.914090+00:00",
+ "turn": 7,
+ "last_post_at": "2026-12-19T00:09:17.607324+00:00",
  "slots_done": [
   "2026-12-18T13",
-  "2026-12-18T17"
+  "2026-12-18T17",
+  "2026-12-19T00"
  ]
 }
