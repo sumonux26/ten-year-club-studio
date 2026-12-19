@@ -547,7 +547,7 @@
    "fb_vid": "1617174113769377"
   },
   "20261219104624": {
-   "stage": "preview",
+   "stage": "done",
    "topic": "Saying 'later' vs practicing 20 minutes a day",
    "kind": "habit",
    "template": "valley",
@@ -614,7 +614,80 @@
    "duration": 25.3,
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261219104624_v.mp4",
    "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261219104624_c.mp4",
-   "tg_msg": 48
+   "tg_msg": 48,
+   "posted": {
+    "youtube": "gRbBtTyBnE4",
+    "facebook": "1927589675077353",
+    "tiktok": "v_inbox_file~v2.7720978044185298951"
+   },
+   "fb_vid": "1927589675077353"
+  },
+  "20261219113937": {
+   "stage": "approved",
+   "topic": "Talent vs hard work",
+   "kind": "mindset",
+   "template": "stairs",
+   "created": "2026-12-19T11:39:37.349207+00:00",
+   "script": {
+    "template": "stairs",
+    "chip": "MINDSET",
+    "title": "TALENT VS EFFORT",
+    "question": "WHO REACHES THE TOP?",
+    "stairs": {
+     "steps": 8,
+     "figures": [
+      {
+       "label": "NATURAL",
+       "behavior": "sprint_stop",
+       "color": "blue"
+      },
+      {
+       "label": "GRINDER",
+       "behavior": "steady",
+       "color": "gold"
+      }
+     ]
+    },
+    "lines": [
+     "Who reaches the top in ten years?",
+     "Number one is gifted, climbing fast without breaking a sweat.",
+     "Number two has zero natural talent and struggles on every single step.",
+     "But in year six, something flips.",
+     "The gifted one hits a wall and quits when it stops being easy.",
+     "The grinder never stopped, passing talent straight to the very peak.",
+     "Which one are you? Comment one, or two."
+    ],
+    "banners": [
+     "WHO REACHES THE TOP?",
+     "#1 RELIES ON PURE TALENT",
+     "#2 STRUGGLES ON EVERY STEP",
+     "YEAR 6: TALENT HITS A WALL",
+     "#1 QUITS WHEN IT GETS HARD",
+     "CONSISTENCY WINS EVERY TIME",
+     "WHICH ONE ARE YOU? 1 OR 2"
+    ],
+    "yt_title": "Talent vs Hard Work: Who Wins in 10 Years?",
+    "description": "Natural ability gives an early lead, but consistency decides the finish line. Raw talent fades fast when relentless effort enters the room.",
+    "tags": [
+     "talent vs hard work",
+     "discipline",
+     "mindset",
+     "success habits",
+     "consistency",
+     "self improvement",
+     "motivation",
+     "personal growth",
+     "ten year club"
+    ],
+    "topic": "Talent vs hard work",
+    "kind": "mindset"
+   },
+   "script_model": "gemini-3.8-flash",
+   "video": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261219113937/video_voice.mp4",
+   "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261219113937/video_clean.mp4",
+   "duration": 23.5,
+   "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261219113937_v.mp4",
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261219113937_c.mp4"
   }
  },
  "used_topics": [
@@ -625,7 +698,8 @@
   "sitting-all-day-vs-10-minutes-of-exercise",
   "comfort-vs-growth",
   "eating-out-every-day-vs-cooking-at-home",
-  "saying-later-vs-practicing-20-minutes-a-day"
+  "saying-later-vs-practicing-20-minutes-a-day",
+  "talent-vs-hard-work"
  ],
  "posted": [
   {
@@ -693,17 +767,27 @@
    "youtube": "ChiRBn1RtdA",
    "facebook": "1712878427108768",
    "tiktok": "v_inbox_file~v2.7720973351841662996"
+  },
+  {
+   "id": "20261219104624",
+   "topic": "Saying 'later' vs practicing 20 minutes a day",
+   "kind": "habit",
+   "title": "Saying Later vs 20 Minutes a Day for 10 Years",
+   "at": "2026-12-19T11:39:36.416173+00:00",
+   "youtube": "gRbBtTyBnE4",
+   "facebook": "1927589675077353",
+   "tiktok": "v_inbox_file~v2.7720978044185298951"
   }
  ],
  "paused": false,
- "turn": 8,
- "last_post_at": "2026-12-19T11:29:26.797134+00:00",
+ "turn": 9,
+ "last_post_at": "2026-12-19T11:39:35.490559+00:00",
  "slots_done": [
   "2026-12-18T13",
   "2026-12-18T17",
   "2026-12-19T00"
  ],
- "tt_rt": "ZfhLUWxxtqDqi2ZQZv79CMLwWkiKQxE3lJrxifW9X7U2Q6zsu18_yS9Yq9Qu-_WcgY192_d_N0Q27_Nb2zcZse-eB2KZihqoyBW6U0EVDekEo3BwS8VJ-6peJPMcWJWPMK6demCFbViiz8ub5Y1fSZx75KKTYOcc",
+ "tt_rt": "Zsb0ZjxKjJw-SYo4ZNVPaAMj4Ilyb7Gh5Yz9dCmWC070OB0YCdpj1-lynKigv6PgZXT17CaQh030lbBI3k0WGdsBajB3VF3X8f0FxpaU0kRvpHpgEKj9d5fmYDyvC6mCEvAit473ZvaZ22q5M_bqsOj1ZVTYjyY4",
  "tt_open_id": "-000-4V78CNQxVzWWjNH5Z2oMTFphYAJIUmF",
- "last_tpl": "valley"
+ "last_tpl": "stairs"
 }
