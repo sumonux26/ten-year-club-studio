@@ -29,6 +29,7 @@ jobs:
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
       FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
       GH_TOKEN: ${{ github.token }}
       FORCE: ${{ inputs.force }}
     steps:
