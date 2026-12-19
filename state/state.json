@@ -696,7 +696,7 @@
    "fb_vid": "1672259244649632"
   },
   "20261219180853": {
-   "stage": "approved",
+   "stage": "done",
    "topic": "Soda every day vs water every day",
    "kind": "health",
    "template": "valley",
@@ -761,7 +761,93 @@
    "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261219180853/video_clean.mp4",
    "duration": 25.8,
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261219180853_v.mp4",
-   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261219180853_c.mp4"
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261219180853_c.mp4",
+   "posted": {
+    "youtube": "BwxWzOs2Q0g",
+    "facebook": "1905830030637666"
+   },
+   "fb_vid": "1905830030637666",
+   "tt_tries": 1,
+   "last_error": "tiktok: tiktok init: spam_risk_too_many_pending_share spam_risk_too_many_pending_share"
+  },
+  "20261219181923": {
+   "stage": "approved",
+   "topic": "Daily coffee out vs investing the coffee money",
+   "kind": "money",
+   "template": "race",
+   "created": "2026-12-19T18:19:23.219605+00:00",
+   "script": {
+    "template": "race",
+    "chip": "MONEY TEST",
+    "title": "DAILY COFFEE",
+    "question": "WHO'S RICHER IN 10 YEARS?",
+    "unit": "YEAR",
+    "steps": 10,
+    "twist_at": 6,
+    "a": {
+     "label": "LATTE",
+     "color": "red",
+     "cargo": "coins",
+     "stops": [
+      "CAFE",
+      "MOCHA",
+      "PASTRY"
+     ],
+     "drag": "EMPTY",
+     "meter": "NET WORTH",
+     "result": "$0",
+     "wins": false
+    },
+    "b": {
+     "label": "BREWER",
+     "color": "blue",
+     "cargo": "coins",
+     "boost": "+7%",
+     "meter": "NET WORTH",
+     "result": "$26,000",
+     "wins": true
+    },
+    "lines": [
+     "Who has more wealth after ten years of coffee?",
+     "Number one speeds ahead every morning, grabbing sweet lattes and fresh pastries.",
+     "Number two drinks plain home brew, quietly stacking coins in the back.",
+     "But in year six, something flips.",
+     "Number one runs on fumes, while compound growth kicks number two into overdrive.",
+     "Number one holds zero dollars, but number two cruises past twenty-six thousand.",
+     "Which one are you? Comment one, or two."
+    ],
+    "banners": [
+     "WHO HAS MORE IN 10 YEARS?",
+     "#1 BUYS DAILY CAFE TREATS",
+     "#2 BREWS AT HOME AND SAVES",
+     "BUT IN YEAR 6, SOMETHING FLIPS",
+     "COMPOUND INTEREST KICKS IN",
+     "#1 HAS $0. #2 HAS $26,000.",
+     "WHICH ONE ARE YOU? 1 OR 2?"
+    ],
+    "note": "illustration: $5/day saved at 7%/yr compound return over 10 years",
+    "yt_title": "Daily Cafe Coffee vs Investing for 10 Years",
+    "description": "Can skipping the daily cafe run actually build real wealth over a decade? Here is how small daily habits compound over ten years. Illustration: $5/day saved at 7%/yr compound return over 10 years.",
+    "tags": [
+     "personal finance",
+     "investing",
+     "money habits",
+     "compound interest",
+     "wealth building",
+     "saving money",
+     "coffee habit",
+     "financial freedom",
+     "ten year club"
+    ],
+    "topic": "Daily coffee out vs investing the coffee money",
+    "kind": "money"
+   },
+   "script_model": "gemini-3.8-flash",
+   "video": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261219181923/video_voice.mp4",
+   "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261219181923/video_clean.mp4",
+   "duration": 27.6,
+   "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261219181923_v.mp4",
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261219181923_c.mp4"
   }
  },
  "used_topics": [
@@ -774,7 +860,8 @@
   "eating-out-every-day-vs-cooking-at-home",
   "saying-later-vs-practicing-20-minutes-a-day",
   "talent-vs-hard-work",
-  "soda-every-day-vs-water-every-day"
+  "soda-every-day-vs-water-every-day",
+  "daily-coffee-out-vs-investing-the-coffee-money"
  ],
  "posted": [
   {
@@ -862,18 +949,27 @@
    "youtube": "dqzmLzLqNeE",
    "facebook": "1672259244649632",
    "tiktok": "v_inbox_file~v2.7720980664148854836"
+  },
+  {
+   "id": "20261219180853",
+   "topic": "Soda every day vs water every day",
+   "kind": "health",
+   "title": "Soda Daily vs Water Daily for 10 Years",
+   "at": "2026-12-19T18:19:16.215363+00:00",
+   "youtube": "BwxWzOs2Q0g",
+   "facebook": "1905830030637666"
   }
  ],
  "paused": false,
- "turn": 10,
- "last_post_at": "2026-12-19T11:49:29.814852+00:00",
+ "turn": 11,
+ "last_post_at": "2026-12-19T18:19:16.215347+00:00",
  "slots_done": [
   "2026-12-18T13",
   "2026-12-18T17",
   "2026-12-19T00"
  ],
- "tt_rt": "Mb_biYFVBbGY8o3INhI_y2iRcnsmQp7kLnx-MJeQWL9HikTRBFGSqk_rH2vB9Y1YG6YjIk7iT_aRNyUqyXE5j3xYpTdqmcVEdYlPCAT89s91GfBVoJ6AEykJ5xriYB_g7brMyHcFV9GwunU3ZuReNeyTjvTl1vJO",
+ "tt_rt": "WKbDY8mD4lzCSK4AQhs3rkgcXfTCJJQ2Qhaji2hgaErwAOxe2lVxzAbsAzOjvhl6QaaFQmJUatCCVS1taBKuq_zuqJDwReCiTSHPnWk4eEbLOd_DuE22ifHMtlgOwO89rZ7v10Y6fjiVzvx9kc59Jkz3bCGoSC82",
  "tt_open_id": "-000-4V78CNQxVzWWjNH5Z2oMTFphYAJIUmF",
- "last_tpl": "valley",
+ "last_tpl": "race",
  "fb_resched_done": true
 }
