@@ -235,7 +235,7 @@
    "fb_vid": "2245105689378022"
   },
   "20261218101346": {
-   "stage": "preview",
+   "stage": "done",
    "topic": "Tiny daily money leaks vs tracking every expense",
    "kind": "money",
    "template": "split",
@@ -306,7 +306,13 @@
    "duration": 25.2,
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218101346_v.mp4",
    "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261218101346_c.mp4",
-   "tg_msg": 19
+   "tg_msg": 19,
+   "posted": {
+    "youtube": "ke8JUrnCrpA",
+    "facebook": "1149492797915393",
+    "tiktok": "v_inbox_file~v2.7720972930535983105"
+   },
+   "fb_vid": "1149492797915393"
   },
   "20261218131001": {
    "stage": "preview",
@@ -661,17 +667,27 @@
    "youtube": "XZFnzWP5PmM",
    "facebook": "1617174113769377",
    "tiktok": "v_inbox_file~v2.7720964399913617414"
+  },
+  {
+   "id": "20261218101346",
+   "topic": "Tiny daily money leaks vs tracking every expense",
+   "kind": "money",
+   "title": "Small Daily Purchases vs Tracking Every Dollar: 10-Year Test",
+   "at": "2026-12-19T11:19:40.942201+00:00",
+   "youtube": "ke8JUrnCrpA",
+   "facebook": "1149492797915393",
+   "tiktok": "v_inbox_file~v2.7720972930535983105"
   }
  ],
  "paused": false,
  "turn": 8,
- "last_post_at": "2026-12-19T10:46:23.758483+00:00",
+ "last_post_at": "2026-12-19T11:19:40.117406+00:00",
  "slots_done": [
   "2026-12-18T13",
   "2026-12-18T17",
   "2026-12-19T00"
  ],
- "tt_rt": "icX04NYU3GKDQKM4btHOzC0W0T072zbCXptfCQ-8HrNkMrGxt7OE6LBZ9tjUtwniAajLIDJJ4_kMRgsgmgcsRlkKkvQkvyASsbQvGnhiCOIdltfX9Bm0DzP0L1mK4EMLr_Bl0ryZJe2Z7Q6HoL3sassSnMqIdjoa",
+ "tt_rt": "twm9Ehuo_TKs9qTPQfepirnixFIRBjPFNAahi_wGLghE8qjCJPJ0I52DCKQoI_kYI_qzQXaBOZs4pLY6ev6T1Q5yfUppwCXeHG6qtU9t0_s6J8u9QzUnzlek3ifRwh22Mn-CDxDgPq9lCGaiyDvJ7lrvN42c4r3O",
  "tt_open_id": "-000-4V78CNQxVzWWjNH5Z2oMTFphYAJIUmF",
  "last_tpl": "valley"
 }
