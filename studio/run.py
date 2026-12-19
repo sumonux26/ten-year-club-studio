@@ -213,7 +213,7 @@ def handle(st, ev):
                 say(st, "⚠️ That address has no TikTok code in it (it should contain '?code=...'). Open the /tiktok link again, press Allow/Continue, then copy the full address of the GitHub page you land on.")
             else:
                 try: name = tiktok.connect(st, txt); say(st, f"✅ TikTok connected: {name}. Every posted video will also go to your TikTok inbox as a draft.")
-                except Exception as e: say(st, f"⚠️ TikTok connect failed: {str(e)[:200]}\nSend /tiktok to try again.")
+                except Exception as e: log('tiktok connect failed:', str(e)[:300]); say(st, f"⚠️ TikTok connect failed: {str(e)[:200]}\nSend /tiktok to try again.")
         else:
             tgt = [k for k, v in st['items'].items() if v.get('await_notes') and v['stage'] in OPEN] or open_items(st, ('preview',))[-1:]
             if tgt:

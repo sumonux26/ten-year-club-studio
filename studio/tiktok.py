@@ -44,7 +44,7 @@ def _token(data):
     r = requests.post(API + '/v2/oauth/token/', data={'client_key': client_key(), 'client_secret': secret(), **data},
                       headers={'Content-Type': 'application/x-www-form-urlencoded'}, timeout=60)
     js = r.json()
-    if r.status_code != 200 or 'access_token' not in js: raise RuntimeError(f"tiktok token: {js.get('error') or r.status_code} {js.get('error_description', '')}"[:300])
+    if r.status_code != 200 or 'access_token' not in js: raise RuntimeError(f"tiktok token: {js.get('error') or r.status_code} {js.get('error_description', '')} log_id={js.get('log_id', '')}"[:300])
     return js
 
 def connect(st, text):
