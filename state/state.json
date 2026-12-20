@@ -933,7 +933,7 @@
    "last_error": "tiktok: tiktok init: spam_risk_too_many_pending_share spam_risk_too_many_pending_share"
   },
   "20261220050902": {
-   "stage": "approved",
+   "stage": "done",
    "topic": "Watching other people succeed vs building your own thing",
    "kind": "habit",
    "template": "hourglass",
@@ -1025,7 +1025,14 @@
    "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261220050902/video_clean.mp4",
    "duration": 26.6,
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261220050902_v.mp4",
-   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261220050902_c.mp4"
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261220050902_c.mp4",
+   "posted": {
+    "youtube": "jYTW5qKU2sk",
+    "facebook": "2408638846552868"
+   },
+   "fb_vid": "2408638846552868",
+   "tt_tries": 1,
+   "last_error": "tiktok: tiktok init: spam_risk_too_many_pending_share spam_risk_too_many_pending_share"
   }
  },
  "used_topics": [
@@ -1156,17 +1163,26 @@
    "at": "2026-12-19T18:39:14.983751+00:00",
    "youtube": "4xjniJaprbE",
    "facebook": "2220209452204581"
+  },
+  {
+   "id": "20261220050902",
+   "topic": "Watching other people succeed vs building your own thing",
+   "kind": "habit",
+   "title": "Watching Others Win vs Building Your Own Thing",
+   "at": "2026-12-20T05:19:06.748375+00:00",
+   "youtube": "jYTW5qKU2sk",
+   "facebook": "2408638846552868"
   }
  ],
  "paused": false,
  "turn": 13,
- "last_post_at": "2026-12-19T18:39:14.983732+00:00",
+ "last_post_at": "2026-12-20T05:19:06.748354+00:00",
  "slots_done": [
   "2026-12-18T13",
   "2026-12-18T17",
   "2026-12-19T00"
  ],
- "tt_rt": "QpX3vytaWoWt5bi8nIyXyCSXZFUQLnHmD0P9hnV8r84RH3829yDGJr6d1Hys2OFbxEbAR_AIHjPk0-bRdG-NrLPp-kRloActJYrAjcdAxvyIwsTUikFqk_Wl_2FQ9wWT42rnAdrAoVkDwx0atZPbaZ2Zd0eHYQgW",
+ "tt_rt": "3XOxr2N5gP1fO1X85TP_cLnoQ12Q5r7EaH2vxVej--kw9vnZwl9gLD00J7pgxtPwidSz_WnuNarg6Sm7iHrbHKnfUfytI-U0LuQ4RrgQDALWDqDqBNiloeulYHarzb6PHzmrF-lbtQljabqObfzc5VjYYX2YdYKm",
  "tt_open_id": "-000-4V78CNQxVzWWjNH5Z2oMTFphYAJIUmF",
  "last_tpl": "valley",
  "fb_resched_done": true,
