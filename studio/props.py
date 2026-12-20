@@ -93,18 +93,110 @@ def ground_line(c, cell, gy, t, over=0.0):
 def side_col(side):
     P = W_(); return P['bad'] if side == 'a' else P['acc']
 
-def person(c, x, y, s, pose, side, face=1, mood=None, rot=0.0, alpha=1.0, glow=0.0):
+TAU = 2 * math.pi
+def act(kind, t, sp=1.0):
+    """activity poses: what the figure is DOING (kit.figure pose dicts; arm 0 is the working arm)"""
+    ph = t * sp
+    if kind == 'hammer':
+        u = (math.sin(ph * TAU * 1.4) + 1) / 2; u = u ** 3
+        return dict(lean=14, ua=(lerp(165, 65, u), 35), la=(lerp(175, 110, u), 85), th=(8, -8), sh=(0, 0))
+    if kind == 'kneel_hammer':
+        u = ((math.sin(ph * TAU * 1.4) + 1) / 2) ** 3
+        return dict(lean=30, ua=(lerp(150, 60, u), 40), la=(lerp(170, 100, u), 90), th=(85, 30), sh=(-90, 0), sit=False)
+    if kind == 'dig':
+        u = (math.sin(ph * TAU * 0.9) + 1) / 2
+        return dict(lean=lerp(10, 38, u), ua=(lerp(110, 40, u), lerp(80, 25, u)), la=(lerp(130, 60, u), lerp(110, 50, u)), th=(14, -10), sh=(0, 0))
+    if kind == 'crank':
+        a = ph * TAU * 1.2
+        return dict(lean=8, ua=(70 + 30 * math.sin(a), 30), la=(100 + 55 * math.cos(a), 70), th=(6, -6), sh=(0, 0))
+    if kind == 'pump':
+        u = (math.sin(ph * TAU * 1.3) + 1) / 2
+        return dict(lean=lerp(4, 26, u), ua=(lerp(120, 55, u), lerp(110, 50, u)), la=(lerp(150, 95, u), lerp(140, 90, u)), th=(10, -6), sh=(0, 0))
+    if kind == 'water':
+        return dict(lean=10, ua=(72, -20), la=(115 + 8 * math.sin(ph * 3), -10), th=(6, -6), sh=(0, 0))
+    if kind == 'carry':
+        return dict(walk_pose(ph * 0.9, 18), ua=(40, 40), la=(110, 110))
+    if kind == 'throw':
+        u = ((math.sin(ph * TAU * 0.8) + 1) / 2) ** 2
+        return dict(lean=6, ua=(lerp(30, 150, u), -25), la=(lerp(60, 160, u), -15), th=(6, -6), sh=(0, 0))
+    if kind == 'dance':
+        a = math.sin(ph * TAU * 1.6)
+        return dict(lean=8 * a, ua=(150 + 25 * a, -150 + 25 * a), la=(170 + 20 * a, -170 + 20 * a), th=(10 + 14 * a, -10 + 14 * a), sh=(-6, -6))
+    if kind == 'selfie':
+        return dict(lean=-4, ua=(150, -30), la=(165, 20 + 25 * math.sin(ph * 4)), th=(6, -6), sh=(0, 0))
+    if kind == 'phone_sit':
+        return dict(lean=18, ua=(35, 30), la=(150, 145), th=(80, 70), sh=(-5, -10), sit=True)
+    if kind == 'reach':
+        u = (math.sin(ph * TAU * 0.7) + 1) / 2
+        return dict(lean=-6, ua=(lerp(140, 170, u), -20), la=(lerp(160, 178, u), -10), th=(6, -6), sh=(0, 0))
+    if kind == 'run':
+        p = walk_pose(ph * 1.7, 40); p['lean'] = 16; return p
+    if kind == 'walk': return walk_pose(ph * 1.1, 24)
+    return kind
+
+def bob_of(kind, t, s):
+    if kind == 'dance': return -abs(math.sin(t * TAU * 1.6)) * 14 * s
+    if kind == 'run': return -abs(math.sin(t * TAU * 1.7)) * 10 * s
+    return 0.0
+
+def tool(c, kind, hand, ang, s, t, col=(0.85, 0.85, 0.88)):
+    """draw what the working hand holds; ang = forearm angle (kit convention: 0 = down, sin->x, cos->y)"""
+    if not kind: return
+    hx, hy = hand; dx, dy = math.sin(math.radians(ang)), math.cos(math.radians(ang))
+    nx, ny = -dy, dx
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    if kind in ('hammer', 'shovel'):
+        L = (46 if kind == 'hammer' else 90) * s; ex, ey = hx + dx * L, hy + dy * L
+        c.move_to(hx - dx * 8 * s, hy - dy * 8 * s); c.line_to(ex, ey); c.set_source_rgb(0.55, 0.38, 0.22); c.set_line_width(7 * s); c.stroke()
+        if kind == 'hammer':
+            c.move_to(ex - nx * 16 * s, ey - ny * 16 * s); c.line_to(ex + nx * 16 * s, ey + ny * 16 * s); c.set_source_rgb(*col); c.set_line_width(13 * s); c.stroke()
+        else:
+            c.new_path(); c.arc(ex + dx * 10 * s, ey + dy * 10 * s, 15 * s, 0, TAU); c.set_source_rgb(*col); c.fill()
+    elif kind == 'phone':
+        c.save(); c.translate(hx, hy); c.rotate(-math.radians(ang) + math.pi)
+        rrect(c, -9 * s, -16 * s, 18 * s, 32 * s, 4 * s); c.set_source_rgb(0.1, 0.1, 0.12); c.fill()
+        rrect(c, -7 * s, -13 * s, 14 * s, 26 * s, 3 * s); c.set_source_rgba(0.45, 0.78, 1, 0.95); c.fill(); c.restore()
+        g = cairo.RadialGradient(hx, hy, 0, hx, hy, 60 * s); g.add_color_stop_rgba(0, 0.45, 0.78, 1, 0.35); g.add_color_stop_rgba(1, 0.45, 0.78, 1, 0)
+        c.set_source(g); c.arc(hx, hy, 60 * s, 0, TAU); c.fill()
+    elif kind == 'can':
+        c.save(); c.translate(hx, hy); c.rotate(0.5)
+        rrect(c, -18 * s, -14 * s, 36 * s, 30 * s, 6 * s); c.set_source_rgb(0.3, 0.65, 0.85); c.fill()
+        c.move_to(16 * s, -6 * s); c.line_to(46 * s, -22 * s); c.set_source_rgb(0.3, 0.65, 0.85); c.set_line_width(6 * s); c.stroke(); c.restore()
+        for j in range(5):
+            u = (t * 2.2 + j / 5) % 1; x0 = hx + 52 * s + 10 * s * u; y0 = hy - 10 * s + 90 * s * u
+            c.new_path(); c.arc(x0, y0, 3.5 * s, 0, TAU); c.set_source_rgba(0.5, 0.8, 1, 1 - u); c.fill()
+    elif kind == 'lighter':
+        c.new_path(); c.move_to(hx - 4 * s, hy); c.curve_to(hx - 6 * s, hy - 14 * s, hx, hy - 22 * s, hx, hy - 26 * s); c.curve_to(hx, hy - 22 * s, hx + 6 * s, hy - 14 * s, hx + 4 * s, hy)
+        c.set_source_rgba(1, 0.75, 0.3, 0.9 * flick(t, 9)); c.fill()
+    elif kind == 'plank':
+        c.move_to(hx - nx * 40 * s, hy - ny * 40 * s); c.line_to(hx + nx * 40 * s, hy + ny * 40 * s); c.set_source_rgb(0.62, 0.42, 0.24); c.set_line_width(12 * s); c.stroke()
+    elif kind == 'bag':
+        rrect(c, hx - 12 * s, hy - 6 * s, 24 * s, 30 * s, 5 * s); c.set_source_rgb(0.7, 0.6, 0.4); c.fill()
+    elif kind == 'flowers':
+        c.move_to(hx, hy); c.line_to(hx + dx * 30 * s, hy + dy * 30 * s); c.set_source_rgb(0.3, 0.6, 0.3); c.set_line_width(4 * s); c.stroke()
+        for j in range(5):
+            a_ = j * 1.26; c.new_path(); c.arc(hx + dx * 34 * s + math.cos(a_) * 9 * s, hy + dy * 34 * s + math.sin(a_) * 9 * s, 7 * s, 0, TAU); c.set_source_rgb(1, 0.45, 0.6); c.fill()
+
+def person(c, x, y, s, pose, side, face=1, mood=None, rot=0.0, alpha=1.0, glow=0.0, t=0.0, hold=None):
+    """pose may be an activity name (see act); hold = tool in the working hand"""
     look = LK['fig']; col = side_col(side)
     if LK['world'] in ('dusk', 'dawn') and look != 'glow': body = (0.08, 0.06, 0.08) if LK['world'] == 'dusk' else (0.12, 0.13, 0.16)
     else: body = WHITE if look == 'solid' else col
+    bob = 0.0
+    if isinstance(pose, str) and pose not in POSES:
+        bob = bob_of(pose, t, s); pose = act(pose, t)
     c.save()
     if rot: c.translate(x, y - 90 * s); c.rotate(rot); c.translate(-x, -(y - 90 * s))
     if look == 'glow':
-        figure(c, x, y, s * 1.04, pose, face=face, mood=None, col=col, alpha=0.25 * alpha)
-    figure(c, x, y, s, pose, face=face, mood=mood, col=body, alpha=alpha, glow=glow)
+        figure(c, x, y, s * 1.04, pose, face=face, mood=None, col=col, alpha=0.25 * alpha, bob=bob)
+    f = figure(c, x, y, s, pose, face=face, mood=mood, col=body, alpha=alpha, glow=glow, bob=bob)
+    if hold and alpha > 0.5:
+        P_ = POSES[pose] if isinstance(pose, str) else pose
+        tool(c, hold, f['hand'], P_['la'][0] * (1 if face >= 0 else -1), s * 1.6, t)
     if look == 'outline':
         c.new_path(); c.arc(x + 0, y - 330 * s, 6 * s, 0, 2 * math.pi); c.set_source_rgba(*col, alpha); c.fill()
     c.restore()
+    return f
 
 def chip(c, n, s, x, y, col, a, size=26):
     if a <= 0: return
@@ -164,9 +256,17 @@ def p_candle(c, side, t):
             cx = [90, 400, 150, 345, 40][j]; hh = 80 + 20 * (j % 2)
             c.rectangle(cx - 16, GY - hh, 32, hh); c.set_source_rgb(0.95, 0.92, 0.82); c.fill(); flame_at(cx, GY - hh - 4, 0.55 * kk)
         note(c, up(EP['b'].get('thing') or 'STEADY LIGHT', 18), 240, GY + 70, P['acc'], seg(t, S[2] + 0.3, S[2] + 0.8))
-    mood = (1.0 if y < TW else -1.0) if side == 'a' else (0.2 if y < TW else 1.0)
-    pose = 'cheer' if side == 'a' and y < TW - 0.5 else ('slump' if side == 'a' and t > BREAK + 0.6 else ('cheer' if side == 'b' and t > S[5] else 'stand'))
-    person(c, 110, GY, 0.62, pose, side, 1, mood)
+    if side == 'a':   # parties next to the big flame, then sits in the dark
+        if t < BREAK: person(c, 150, GY, 0.62, 'dance' if t > S[1] else 'stand', 'a', 1, 1.0, t=t)
+        else: person(c, 150, GY, 0.62, 'slump', 'a', 1, -1.0, t=t)
+    else:             # guards the small flame with both hands, then walks around lighting new candles
+        k = post(t)
+        if k <= 0: person(c, 205, GY, 0.62, 'hold', 'b', 1, 0.3, t=t)
+        elif t < S[5]:
+            stops = [90, 400, 150, 345, 40]; j = min(4, int(k / 0.2)); u = (k - j * 0.2) / 0.2
+            px = lerp(stops[j - 1] if j else 205, stops[j], ease(min(1, u * 1.6))); fc = 1 if stops[j] >= (stops[j - 1] if j else 205) else -1
+            person(c, px - 30 * fc, GY, 0.62, 'walk' if u < 0.6 else 'hold', 'b', fc, 0.8, t=t, hold='lighter')
+        else: person(c, 205, GY, 0.62, 'cheer', 'b', 1, 1.0, t=t)
 
 def p_bridge(c, side, t):
     P = W_(); y = year(t); L0, L1 = 70, 410; NP = 12; pw = (L1 - L0) / NP
@@ -190,15 +290,19 @@ def p_bridge(c, side, t):
     if side == 'a':
         if t < BREAK:
             x = L0 - 30 + (px - L0 + 30) * 1.0 if y > 0.2 else L0 - 30
-            person(c, min(x, L1 - 40), GY, 0.55, walk_pose(t * 1.6, 26) if y > 0.2 else 'stand', 'a', 1, 1.0)
+            hop = -abs(math.sin(t * 6)) * 26 if y > 0.2 else 0
+            person(c, min(x, L1 - 40), GY + hop, 0.55, 'run' if y > 0.2 else 'stand', 'a', 1, 1.0, t=t)
         else:
             fx = L0 + pw * NP * 0.6; fy = GY + 700 * ein(seg(t, BREAK + 0.15, BREAK + 1.1))
             if fy < GY + 600: person(c, fx, fy, 0.55, 'cheer', 'a', 1, -1.0, rot=2.5 * seg(t, BREAK, BREAK + 1.1))
             note(c, up(EP['a'].get('thing') or 'SHORTCUTS', 18), 240, GY - 170, P['bad'], seg(t, BREAK + 0.4, BREAK + 0.8))
     else:
         x = max(L0 - 30, px - 10) if y < N - 0.01 else L1 - 10
-        pose = 'hold' if y < N - 0.01 else ('cheer' if t > S[5] else 'stand')
-        person(c, x, GY, 0.55, pose, 'b', 1, 0.5 if y < N else 1.0)
+        if y < N - 0.01 and t > S[1]:   # carries a plank, then hammers it down
+            fr = (y * 2.0) % 1
+            if fr < 0.45: person(c, x - 40 * (1 - fr / 0.45), GY, 0.55, 'carry', 'b', 1, 0.4, t=t, hold='plank')
+            else: person(c, x, GY, 0.55, 'kneel_hammer', 'b', 1, 0.4, t=t, hold='hammer')
+        else: person(c, x, GY, 0.55, 'cheer' if t > S[5] else 'stand', 'b', 1, 1.0 if y >= N - 0.01 else 0.5, t=t)
         if y >= N - 0.01:   # flag on the far side
             c.move_to(L1 + 30, GY); c.line_to(L1 + 30, GY - 150); c.set_source_rgba(*P['line'], 0.9); c.set_line_width(4); c.stroke()
             c.move_to(L1 + 30, GY - 150); c.line_to(L1 + 80, GY - 135); c.line_to(L1 + 30, GY - 120); c.close_path(); c.set_source_rgb(*P['acc']); c.fill()
@@ -247,9 +351,13 @@ def p_tree(c, side, t):
                 fx = 260 + rr.uniform(-140, 140); fy = GY - 250 + rr.uniform(-110, 80)
                 c.new_path(); c.arc(fx, fy, 11 * seg(tk, 0.7, 1.0), 0, 2 * math.pi); c.set_source_rgb(*P['acc']); c.fill()
         note(c, up(EP['b'].get('thing') or 'ROOTS', 18), 330 if LK.get('layout') == 'side' else 400, GY + 60, P['acc'], seg(t, S[2] + 0.3, S[2] + 0.8))
-    mood = (1.0 if t < BREAK else -1.0) if side == 'a' else (0.0 if t < BREAK else 1.0)
-    pose = ('cheer' if t < BREAK - 1 else 'slump') if side == 'a' else ('hold' if y < TW else ('cheer' if t > S[5] else 'stand'))
-    person(c, 80, GY, 0.55, pose, side, 1, mood)
+    if side == 'a':   # selfies with the bouquet, then sits by the dead flowers
+        if t < BREAK - 0.4: person(c, 110, GY, 0.55, 'selfie' if t > S[1] else 'stand', 'a', 1, 1.0, t=t, hold='phone' if t > S[1] else None)
+        else: person(c, 110, GY, 0.55, 'slump', 'a', 1, -1.0, t=t)
+    else:             # waters the seed every day, then picks the fruit
+        if y < TW: person(c, 150, GY, 0.55, 'water' if t > S[2] - 0.5 else 'stand', 'b', 1, 0.3, t=t, hold='can' if t > S[2] - 0.5 else None)
+        elif t < S[5]: person(c, 170, GY, 0.55, 'reach', 'b', 1, 0.8, t=t)
+        else: person(c, 150, GY, 0.55, 'cheer', 'b', 1, 1.0, t=t)
 
 def p_iceberg(c, side, t):
     P = W_(); y = year(t); WL = GY + 10
@@ -265,9 +373,11 @@ def p_iceberg(c, side, t):
     c.new_path(); c.move_to(-140, 0); c.line_to(-110 + 0.2 * base, base * 0.7); c.line_to(-20, base); c.line_to(60, base * 0.8); c.line_to(140, 0); c.close_path()
     c.set_source_rgba(0.6, 0.85, 1, 0.35); c.fill()
     fx, fy = (-30, -top) if side == 'a' else (0, -top * 0.9)
-    pose = 'cheer' if (side == 'a' and t < BREAK) or (side == 'b' and t > S[5]) else 'stand'
-    if not (side == 'a' and t > BREAK + 0.3):
-        person(c, fx, fy, 0.5, pose, side, 1, 1.0 if (side == 'a') == (t < BREAK) else 0.3)
+    if side == 'a' and t < BREAK + 0.3:     # poses for photos on top of the shiny tip
+        person(c, fx, fy, 0.5, 'selfie' if t > S[1] else 'stand', 'a', 1, 1.0, t=t, hold='phone' if t > S[1] else None)
+    elif side == 'b':                         # chips ice and adds it to the hidden base, every month
+        if t < S[5] and t > S[2] - 0.5: person(c, fx, fy, 0.5, 'dig', 'b', 1, 0.3, t=t, hold='shovel')
+        else: person(c, fx, fy, 0.5, 'cheer' if t > S[5] else 'stand', 'b', 1, 1.0 if t > S[5] else 0.3, t=t)
     c.restore()
     for k in range(3):   # waves
         c.new_path()
@@ -323,9 +433,13 @@ def p_house(c, side, t):
                     c.rectangle(250 - 150 + k * 50 + (25 if r % 2 else 0) * 0, GY + 8 + r * 34, 46, 30); c.set_source_rgb(0.55, 0.52, 0.5); c.fill()
         house(250, GY, int(round(post(t) * 3)), (0.85, 0.82, 0.75), lerp(0.3, 1.0, post(t)))
         note(c, up(EP['b'].get('thing') or 'FOUNDATION', 18), 250, GY + 185, P['acc'], seg(t, S[2] + 0.3, S[2] + 0.8))
-    mood = (1.0 if t < BREAK else -1.0) if side == 'a' else (0.0 if t < BREAK else 1.0)
-    pose = ('cheer' if t < BREAK - 1 else 'slump') if side == 'a' else ('hold' if y < N - 0.1 else 'cheer')
-    person(c, 440, GY, 0.5, pose, side, -1, mood)
+    if side == 'a':   # house party, then sits by the rubble
+        if t < BREAK - 0.3: person(c, 430, GY, 0.5, 'dance' if t > S[1] else 'stand', 'a', -1, 1.0, t=t)
+        else: person(c, 430, GY, 0.5, 'slump', 'a', -1, -1.0, t=t)
+    else:             # digs and lays the foundation, then hammers the walls up
+        if t < S[1] or t > S[5]: person(c, 430, GY, 0.5, 'cheer' if t > S[5] else 'stand', 'b', -1, 1.0 if t > S[5] else 0.3, t=t)
+        elif y < TW: person(c, 420, GY, 0.5, 'dig', 'b', -1, 0.2, t=t, hold='shovel')
+        else: person(c, 405, GY, 0.5, 'hammer', 'b', -1, 0.6, t=t, hold='hammer')
 
 def boat_shape(c, x, y, s, col, rot=0.0, fancy=False):
     c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
@@ -344,7 +458,7 @@ def p_boat(c, side, t):
             k = clamp(y / TW)
             c.rectangle(170, WL - 22, 160 * k, 30 * k); c.set_source_rgba(0.3, 0.6, 1, 0.8); c.fill()
             note(c, up(EP['a'].get('thing') or 'SMALL LEAK', 18), 250, WL + 110, P['bad'], seg(t, S[2], S[2] + 0.5))
-        if sink < 0.7: person(c, 220, WL - 24 + 190 * sink, 0.42, 'cheer' if t < BREAK else 'cheer', 'a', 1, 1.0 if t < BREAK else -1.0, rot=tilt)
+        if sink < 0.7: person(c, 220, WL - 24 + 190 * sink, 0.42, ('dance' if t > S[1] else 'stand') if t < BREAK else 'cheer', 'a', 1, 1.0 if t < BREAK else -1.0, rot=tilt, t=t)
         if t > BREAK + 1.2: person(c, 300, WL + 30, 0.42, 'cheer', 'a', 1, -1.0, alpha=0.7)
     else:
         bob = 6 * math.sin(t * 2.2) * (1 + 3 * storm); tilt = 0.05 * math.sin(t * 2.2) * (1 + 3 * storm)
@@ -352,7 +466,8 @@ def p_boat(c, side, t):
         boat_shape(c, x, WL + 6 + bob, 0.9, (0.55, 0.42, 0.3), tilt)
         for k in range(int(clamp(y / TW) * 5)):   # patches
             c.rectangle(x - 80 + k * 32, WL - 4 + bob, 22, 14); c.set_source_rgb(0.75, 0.62, 0.4); c.fill()
-        person(c, x - 40, WL - 22 + bob, 0.42, 'hold' if t < S[5] else 'cheer', 'b', 1, 0.3 if t < BREAK else 1.0, rot=tilt)
+        if S[2] - 0.5 < t < BREAK: person(c, x - 40, WL - 22 + bob, 0.42, 'kneel_hammer', 'b', 1, 0.3, rot=tilt, t=t, hold='hammer')
+        else: person(c, x - 40, WL - 22 + bob, 0.42, 'hold' if t < S[5] else 'cheer', 'b', 1, 0.6 if t < S[5] else 1.0, rot=tilt, t=t)
         note(c, up(EP['b'].get('thing') or 'FIXED EVERY CRACK', 18), 250, WL + 120, P['acc'], seg(t, S[2] + 0.3, S[2] + 0.8))
     for k in range(3):
         c.new_path()
@@ -378,7 +493,7 @@ def p_balloon(c, side, t):
                 c.new_path(); c.arc(250 + math.cos(a_) * r, GY - 240 - hgt + math.sin(a_) * r, 9, 0, 2 * math.pi); c.set_source_rgba(*P['bad'], 1 - seg(t, BREAK, BREAK + 0.6)); c.fill()
         c.move_to(bx - 20, by - 30); c.line_to(bx - 30, by); c.move_to(bx + 20, by - 30); c.line_to(bx + 30, by); c.set_source_rgba(*P['line'], 0.8); c.set_line_width(2); c.stroke()
         c.rectangle(bx - 34, by, 68, 46); c.set_source_rgb(0.55, 0.38, 0.22); c.fill()
-        person(c, bx, by + 10, 0.36, 'cheer', 'a', 1, 1.0 if t < BREAK else -1.0)
+        person(c, bx, by + 10, 0.36, ('selfie' if t > S[1] else 'stand') if t < BREAK else 'cheer', 'a', 1, 1.0 if t < BREAK else -1.0, t=t, hold='phone' if S[1] < t < BREAK else None)
         note(c, up(EP['a'].get('thing') or 'HOT AIR', 18), 250, GY + 60, P['bad'], seg(t, BREAK + 0.3, BREAK + 0.7))
     else:
         hgt = (lerp(0, 120, clamp(y / TW)) + lerp(0, 330, ease(post(t)))) * (tall() + 0.15)
@@ -395,7 +510,8 @@ def p_balloon(c, side, t):
         if y > 0.5 and t < S[5]:
             u = (t * 0.8) % 1
             c.rectangle(bx + 40, by + 46 + u * 300, 12, 18); c.set_source_rgba(0.7, 0.6, 0.4, 1 - u); c.fill()
-        person(c, bx, by + 10, 0.36, 'cheer' if t > S[5] else 'stand', 'b', 1, 0.3 if t < BREAK else 1.0)
+        if S[2] - 0.5 < t < S[5]: person(c, bx, by + 10, 0.36, 'throw', 'b', 1, 0.4, t=t, hold='bag' if ((t * 0.8) % 1) < 0.45 else None)
+        else: person(c, bx, by + 10, 0.36, 'cheer' if t > S[5] else 'stand', 'b', 1, 1.0 if t > S[5] else 0.3, t=t)
         note(c, up(EP['b'].get('thing') or 'DROPPED THE WEIGHT', 18), 250, GY + 60, P['acc'], seg(t, S[2] + 0.3, S[2] + 0.8))
 
 def p_battery(c, side, t):
@@ -422,9 +538,17 @@ def p_battery(c, side, t):
         k = seg(t, BREAK, BREAK + 0.3) * (0.5 + 0.5 * (math.sin(t * 10) > 0))
         note(c, up(EP['a'].get('thing') or 'LOW BATTERY', 18), 250, GY + 120, P['bad'], k)
     if side == 'b': note(c, up(EP['b'].get('thing') or 'RECHARGED DAILY', 18), 250, GY + 120, P['acc'], seg(t, S[2] + 0.3, S[2] + 0.8))
-    mood = (1.0 if t < BREAK else -1.0) if side == 'a' else (0.0 if t < BREAK else 1.0)
-    pose = ('cheer' if t < BREAK - 1 else 'slump') if side == 'a' else ('stand' if t < S[5] else 'cheer')
-    person(c, 70, GY, 0.5, pose, side, 1, mood)
+    if side == 'a':   # scrolls on the couch the whole time, the battery drains
+        c.rectangle(25, GY - 40, 110, 40); c.set_source_rgb(0.32, 0.26, 0.22); c.fill(); c.rectangle(20, GY - 75, 18, 75); c.fill()
+        if t < BREAK: person(c, 80, GY - 30, 0.5, 'phone_sit' if t > S[1] else 'slump', 'a', 1, 1.0, t=t, hold='phone' if t > S[1] else None)
+        else: person(c, 80, GY - 30, 0.5, 'slump', 'a', 1, -1.0, t=t)
+    else:             # turns a hand crank every day: charge goes up
+        cx_, cy_ = 120, GY - 70
+        c.rectangle(cx_ - 26, cy_, 52, 70); c.set_source_rgb(0.4, 0.42, 0.46); c.fill()
+        a_ = t * TAU * 1.2; c.move_to(cx_, cy_ + 20); c.line_to(cx_ + 22 * math.cos(a_), cy_ + 20 + 22 * math.sin(a_)); c.set_source_rgb(0.9, 0.9, 0.92); c.set_line_width(5); c.stroke()
+        c.move_to(cx_ + 26, cy_ + 50); c.curve_to(150, cy_ + 50, 150, GY - 30, x0, GY - 30); c.set_source_rgba(*P['line'], 0.6); c.set_line_width(4); c.stroke()
+        if S[1] < t < S[5]: person(c, 70, GY, 0.5, 'crank', 'b', 1, 0.3, t=t)
+        else: person(c, 70, GY, 0.5, 'cheer' if t > S[5] else 'stand', 'b', 1, 1.0 if t > S[5] else 0.2, t=t)
 
 def p_hourglass(c, side, t):
     P = W_(); y = year(t); cx, cy = 250, GY - 190
@@ -454,9 +578,13 @@ def p_hourglass(c, side, t):
         note(c, up(EP['b'].get('thing') or 'TIME INVESTED', 18), 250, GY + 70, P['acc'], seg(t, S[2] + 0.3, S[2] + 0.8))
     else:
         note(c, up(EP['a'].get('thing') or 'TIME WASTED', 18), 250, GY + 70, P['bad'], seg(t, BREAK, BREAK + 0.5))
-    mood = (1.0 if t < BREAK else -1.0) if side == 'a' else (0.0 if t < BREAK else 1.0)
-    pose = ('stand' if t < BREAK else 'slump') if side == 'a' else ('hold' if t < S[5] else 'cheer')
-    person(c, 60, GY, 0.5, pose, side, 1, mood)
+    if side == 'a':   # watches other people on the phone while the sand runs out
+        c.rectangle(25, GY - 34, 80, 34); c.set_source_rgb(0.32, 0.26, 0.22); c.fill()
+        if t < BREAK: person(c, 65, GY - 26, 0.5, 'phone_sit' if t > S[1] else 'slump', 'a', 1, 0.8, t=t, hold='phone' if t > S[1] else None)
+        else: person(c, 65, GY - 26, 0.5, 'slump', 'a', 1, -1.0, t=t)
+    else:             # shovels every bit of time into gold blocks
+        if S[1] < t < S[5]: person(c, 60, GY, 0.5, 'dig', 'b', 1, 0.3, t=t, hold='shovel')
+        else: person(c, 60, GY, 0.5, 'cheer' if t > S[5] else 'stand', 'b', 1, 1.0 if t > S[5] else 0.3, t=t)
 
 def p_rocket(c, side, t):
     P = W_(); y = year(t)
@@ -488,9 +616,14 @@ def p_rocket(c, side, t):
             c.new_path(); c.move_to(sgn * 34, -10); c.line_to(sgn * 64, 10); c.line_to(sgn * 34, -60); c.close_path(); c.set_source_rgb(*(P['bad'] if side == 'a' else P['acc'])); c.fill()
         c.restore()
         if side == 'b': note(c, up(EP['b'].get('thing') or 'FUEL FIRST', 18), 250, GY + 80, P['acc'], seg(t, S[2] + 0.3, S[2] + 0.8))
-    mood = (1.0 if t < BREAK else -1.0) if side == 'a' else (0.0 if t < BREAK else 1.0)
-    pose = ('cheer' if t < BREAK else 'slump') if side == 'a' else ('hold' if t < BREAK else 'cheer')
-    person(c, 80, GY, 0.5, pose, side, 1, mood)
+    if side == 'a':   # celebrates the early launch, then sits by the wreck
+        if t < BREAK: person(c, 80, GY, 0.5, 'dance' if t > S[1] else 'stand', 'a', 1, 1.0, t=t)
+        else: person(c, 80, GY, 0.5, 'slump', 'a', 1, -1.0, t=t)
+    else:             # pumps fuel by hand every month, then watches it fly
+        c.rectangle(345, GY - 90, 40, 90); c.set_source_rgb(0.45, 0.45, 0.5); c.fill()
+        c.move_to(385, GY - 40); c.line_to(gx, GY - 40); c.set_source_rgba(*P['line'], 0.6); c.set_line_width(4); c.stroke()
+        if S[1] < t < BREAK: person(c, 310, GY, 0.5, 'pump', 'b', 1, 0.3, t=t)
+        else: person(c, 300, GY, 0.5, 'cheer' if t > BREAK + 0.5 else 'stand', 'b', -1, 1.0 if t > BREAK else 0.3, t=t)
 
 DRAW = dict(candle=p_candle, bridge=p_bridge, tree=p_tree, iceberg=p_iceberg, house=p_house, boat=p_boat, balloon=p_balloon,
             battery=p_battery, hourglass=p_hourglass, rocket=p_rocket)
