@@ -198,6 +198,9 @@ def make_scene(st, iid):
         if it['render_fail'] >= 3: it['stage'] = 'dropped'; say(st, f"⚠️ Scene {it['scene']} would not render. Skipped it.")
         return
     it.update(stage='preview', video=res['voice'], video_clean=res['clean'], thumb=res.get('thumb'), duration=round(res['seconds'], 1))
+    recent = [v.get('thumb_look') for _, v in sorted(st['items'].items()) if v.get('thumb_look') and v is not it][-2:]
+    try: th = os.path.join(d, 'cover.png'); it['thumb_look'] = sk.thumbnail(it['scene'], th, recent); it['thumb'] = th   # a different look from the last two covers
+    except Exception as e: log('cover failed, plain frame instead:', str(e)[:200])
     try: it['video_url'] = publish.public_url(res['voice'], f'tl_{iid}_v.mp4'); it['clean_url'] = it['video_url']
     except Exception as e: log('could not store video:', str(e)[:200])
     if DRAFT: it['stage'] = 'approved'; return
