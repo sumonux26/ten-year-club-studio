@@ -618,3 +618,63 @@ if __name__ == '__main__':
     if sys.argv[1] == 'part': part(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5])
     elif sys.argv[1] == 'still': stills(sys.argv[2], sys.argv[4:], sys.argv[3])
     elif sys.argv[1] == 'render': print(render(sys.argv[2], sys.argv[3]))
+
+# ------------------------------------------------------------------ YouTube covers: three looks, never one of the last two
+def _frame(S, t):
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(surf); c.save(); S.frame(c, float(t)); c.restore(); return surf
+def _title(S):
+    s = S.META.get('yt_title', '')
+    for sep in (':', '?', '!'):
+        if sep in s: s = s.split(sep)[0] + (sep if sep != ':' else ''); break
+    return ''.join(ch for ch in s if ord(ch) < 0x2000).strip().upper()
+def _wrap(c, s, size, maxw):
+    words, lines, cur = s.split(), [], ''
+    for w in words:
+        nxt = (cur + ' ' + w).strip(); font(c, 'Anton', size)
+        if c.text_extents(nxt)[4] > maxw and cur: lines.append(cur); cur = w
+        else: cur = nxt
+    return lines + [cur] if cur else lines
+def _outlined(c, s, x, y, size, col, lw=None):
+    font(c, 'Anton', size); e = c.text_extents(s); c.new_path(); c.move_to(x - e[4] / 2 - e[0], y); c.text_path(s)
+    c.set_source_rgb(0, 0, 0); c.set_line_width(lw or size * 0.16); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke_preserve(); c.set_source_rgb(*col); c.fill()
+def _tag(c, s, x, y, size, bg, fg=(0, 0, 0), rot=0.0):
+    font(c, 'Anton', size); w = c.text_extents(s)[4] + size * 0.9; c.save(); c.translate(x, y); c.rotate(rot)
+    rbox(c, -w / 2, -size * 0.85, w, size * 1.5, size * 0.3); c.set_source_rgb(*bg); c.fill()
+    e = c.text_extents(s); c.move_to(-e[4] / 2 - e[0], size * 0.32); c.set_source_rgb(*fg); c.show_text(s); c.restore()
+
+def cover_frame(S, out):
+    _frame(S, getattr(S, 'THUMB_T', 4.0)).write_to_png(out)
+
+def cover_split(S, out):
+    """day 1 on top, day 365 below: the same scene a year apart"""
+    T = S.T; tt = getattr(S, 'THUMB_T', T * 0.6); t1 = (S.SH[1] + 1.0) if hasattr(S, 'SH') and len(S.SH) > 1 else T * 0.2
+    t2 = tt if tt > T * 0.45 else T * 0.75
+    A, B = _frame(S, t1), _frame(S, t2)
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(surf); c.set_source_rgb(0.04, 0.04, 0.06); c.paint()
+    for img, y0 in ((A, 0), (B, H / 2)):
+        c.save(); c.rectangle(0, y0, W, H / 2); c.clip(); c.translate(0, y0 - 380); c.set_source_surface(img, 0, 0); c.paint(); c.restore()
+    c.rectangle(0, H / 2 - 70, W, 140); c.set_source_rgb(0.04, 0.04, 0.06); c.fill()
+    _outlined(c, '1 YEAR LATER', W / 2, H / 2 + 34, 96, (1.0, 0.85, 0.2))
+    _tag(c, 'DAY 1', 150, 120, 70, (1, 1, 1)); _tag(c, 'DAY 365', 190, H / 2 + 160, 70, (1.0, 0.85, 0.2))
+    surf.write_to_png(out)
+
+def cover_zoom(S, out):
+    """the key moment, close up, with the question on top"""
+    F = _frame(S, getattr(S, 'THUMB_T', 4.0))
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(surf)
+    c.save(); c.translate(W / 2, 1150); c.scale(1.4, 1.4); c.translate(-W / 2, -1050); c.set_source_surface(F, 0, 0); c.paint(); c.restore()
+    g = cairo.LinearGradient(0, 0, 0, 860); g.add_color_stop_rgba(0, 0.03, 0.03, 0.05, 1); g.add_color_stop_rgba(0.68, 0.03, 0.03, 0.05, 1); g.add_color_stop_rgba(1, 0.03, 0.03, 0.05, 0)
+    c.rectangle(0, 0, W, 860); c.set_source(g); c.fill()
+    g = cairo.LinearGradient(0, H - 420, 0, H); g.add_color_stop_rgba(0, 0.03, 0.03, 0.05, 0); g.add_color_stop_rgba(0.5, 0.03, 0.03, 0.05, 1); c.rectangle(0, H - 420, W, 420); c.set_source(g); c.fill()
+    lines = _wrap(c, _title(S), 140, 960)[:3]; size = 140 if len(lines) <= 2 else 110
+    for i, ln in enumerate(lines): _outlined(c, ln, W / 2, 230 + i * size * 1.1, size, (1, 1, 1) if i < len(lines) - 1 else (1.0, 0.85, 0.2))
+    _tag(c, '365 DAYS', W / 2, H - 170, 70, (0.95, 0.25, 0.25), (1, 1, 1), rot=-0.04)
+    surf.write_to_png(out)
+
+COVERS = {'frame': cover_frame, 'split': cover_split, 'zoom': cover_zoom}
+def thumbnail(name, out, recent=()):
+    """-> the look used for this scene's YouTube cover (never one of the last two covers' looks)"""
+    import hashlib
+    S = load(name); free = [k for k in COVERS if k not in [r for r in recent if r][-2:]] or list(COVERS)
+    look = free[int(hashlib.md5(name.encode()).hexdigest(), 16) % len(free)]
+    COVERS[look](S, out); return look
