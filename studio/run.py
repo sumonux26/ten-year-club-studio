@@ -2,7 +2,7 @@
 (YouTube gets the voice version, Facebook the silent one). Runs on GitHub Actions; every run moves the work forward, saves state/ and exits."""
 import datetime as dt, json, os, random, re, shutil, sys, traceback
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import gemini, writer, voice, engine, telegram as tg, publish, tiktok
+import gemini, writer, voice, engine, telegram as tg, publish, tiktok, props
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 STATE = os.path.join(ROOT, 'state', 'state.json')
@@ -70,6 +70,29 @@ def due_new_item(st):
     if DRAFT: return not open_items(st) and made_today(st) < CFG.get('per_day', len(CFG['slots_utc']))
     return len(open_items(st)) < CFG.get('queue', 3)
 
+# ------------------------------------------------------------------ patterns: one object scene per video, never the same pattern twice
+ACCENTS = [(0.35, 0.9, 1.0), (0.93, 0.7, 0.29), (0.45, 1.0, 0.55), (1.0, 0.45, 0.65), (1.0, 0.6, 0.25), (0.7, 0.6, 1.0)]
+def pick_pattern(st):
+    """-> ('prop|layout|world', look) never used before; the same object only comes back after all others were shown"""
+    used = st.setdefault('patterns_used', [])
+    for old in ('split', 'stairs', 'race', 'valley'):          # the first four patterns are spent
+        if old not in used: used.insert(0, old)
+    done = set(used)
+    cands = [f'{p}|{l}|{w}' for p in props.PROPS for l in props.LAYOUTS for w in props.WORLDS if f'{p}|{l}|{w}' not in done]
+    if not cands: return None, {}
+    shown = [u.split('|')[0] for u in used if '|' in u]
+    recent = shown[-(len(props.PROPS) - 3):]
+    pool = [x for x in cands if x.split('|')[0] not in recent] or cands
+    left = {}
+    for x in pool: left.setdefault(x.split('|')[0], []).append(x)
+    pat = random.choice(left[random.choice(sorted(left))])
+    last = st.get('last_look') or {}
+    def fresh(key, opts): return random.choice([o for o in opts if o != last.get(key)] or list(opts))
+    look = dict(layout=pat.split('|')[1], world=pat.split('|')[2], fig=fresh('fig', props.LOOKS), header=fresh('header', ('classic', 'left', 'box', 'stack')),
+                ticker=fresh('ticker', ('bar', 'dots', 'big')), accent=fresh('accent', ACCENTS), music=fresh('music', (0, 1, 2, 3)))
+    st['last_look'] = look
+    return pat, look
+
 def pick_topic(st, user_topic=None):
     if user_topic:
         low = user_topic.lower()
@@ -88,15 +111,16 @@ def pick_topic(st, user_topic=None):
             ideas = [i for i in ideas if i not in done]
             if not ideas: return
             topic = ideas[0]; tid = 'g-' + re.sub(r'\W+', '-', topic.lower())[:40]; tpl = 'stairs' if kind == 'mindset' else 'split'
-    styles = CFG.get('styles', {'money': ['race'], 'habit': ['race', 'valley'], 'health': ['race', 'valley'], 'mindset': ['stairs', 'valley']})
-    pool = styles.get(kind) or [tpl]
-    if user_topic is None or tpl in ('split', 'stairs'):
-        last = st.get('last_tpl'); opts = [p for p in pool if p != last] or pool
-        tpl = random.choice(opts); st['last_tpl'] = tpl
+    pat, look = pick_pattern(st)
+    if pat: tpl = pat.split('|')[0]
+    else:
+        look = {}
+        if not st.get('patterns_out_warned'): st['patterns_out_warned'] = True; say(st, '⚠️ All patterns are used up. New ones are needed, or old ones will repeat.')
     iid = now().strftime('%Y%m%d%H%M%S')
-    st['items'][iid] = {'stage': 'need_script', 'topic': topic, 'kind': kind, 'template': tpl, 'created': now().isoformat()}
+    st['items'][iid] = {'stage': 'need_script', 'topic': topic, 'kind': kind, 'template': tpl, 'created': now().isoformat(), 'pattern': pat, 'look': look}
+    if pat: st['patterns_used'].append(pat)
     st['used_topics'].append(tid)
-    log('new topic:', kind, tpl, '|', topic)
+    log('new topic:', kind, pat or tpl, '|', topic)
     return iid
 
 def make_script(st, iid, notes=None):
@@ -107,6 +131,7 @@ def make_script(st, iid, notes=None):
         log('script failed:', str(e)[:300]); it['script_fail'] = it.get('script_fail', 0) + 1
         if it['script_fail'] >= 3: it['stage'] = 'dropped'; say(st, f"⚠️ Couldn't write a good plan for \"{it['topic']}\". Skipped it.")
         return
+    if it.get('look'): ep['look'] = it['look']
     it.update(script=ep, stage='make', script_model=model)
     shutil.rmtree(os.path.join(WORK, iid), ignore_errors=True)
 

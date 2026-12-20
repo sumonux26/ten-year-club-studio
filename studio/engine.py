@@ -8,12 +8,14 @@ from kit import *
 import acts
 import race as racemod
 import valley as valleymod
+import props as propmod
 
 SR = 44100; LEAD, GAP, TAIL = 0.3, 0.22, 1.4
 COLS = {'gold': GOLD, 'red': RED, 'orange': (0.98, 0.55, 0.3), 'grey': (0.6, 0.61, 0.66), 'blue': (0.4, 0.65, 0.98),
         'green': (0.4, 0.8, 0.5), 'white': WHITE}
 
 def col(name, default=WHITE): return COLS.get(str(name).lower(), default)
+def eout_(u): u = clamp(u); return 1 - (1 - u) ** 3
 
 def lines_of(ep): return [l for l in ep['lines']]
 
@@ -48,23 +50,52 @@ class Show:
         self.S, self.D, self.T = timeline(ep, vo_dir)
         self.NF = int(self.T * FPS)
         self.tpl = ep.get('template', 'split')
-        if self.tpl in ('split', 'race', 'valley'): self._split_init()
+        if self.tpl in ('split', 'race', 'valley') or self.tpl in propmod.PROPS: self._split_init()
         else: self._stairs_init()
         if self.tpl == 'race': self.race = racemod.Race(self)
         if self.tpl == 'valley': valleymod.setup(self)
+        if self.tpl in propmod.PROPS: propmod.setup(self)
+        self.look = dict(ep.get('look') or {})
 
     def rolled_s(self, s, k): return rolled(s, k)
 
     # ================================================================ shared UI
     def header(self, c, t):
-        ep = self.ep; a1 = ease(seg(t, 0.05, 0.4)); a2 = ease(seg(t, 0.45, 0.85))
+        ep = self.ep; lk = getattr(self, 'look', {}) or {}; style = lk.get('header', 'classic')
+        acc = tuple(lk.get('accent') or GOLD)
+        a1 = ease(seg(t, 0.05, 0.4)); a2 = ease(seg(t, 0.45, 0.85))
+        title = ep['title'].upper(); q = ep.get('question', '').upper().split()
+        if style == 'left':
+            if ep.get('chip'): text(c, ep['chip'].upper(), 70, 70, 22, acc, 'Inter', anchor='l', alpha=ease(seg(t, 0, 0.3)), bold=True, track=5)
+            c.rectangle(70, 88, 90 * a1, 5); c.set_source_rgba(*acc, a1); c.fill()
+            size = 96 if len(title) <= 16 else 76
+            text(c, title, 70 + 40 * (1 - a1), 190, size, WHITE, anchor='l', alpha=a1)
+            text(c, ' '.join(q), 72 + 40 * (1 - a2), 262, 46, acc, anchor='l', alpha=a2)
+            return
+        if style == 'box':
+            font(c, 'Anton', 92); size = 92 if c.text_extents(title)[4] < 860 else 70
+            font(c, 'Anton', size); w = c.text_extents(title)[4]
+            k = back(seg(t, 0.05, 0.45))
+            c.save(); c.translate(W / 2, 150); c.scale(max(1e-3, k), 1)
+            rrect(c, -w / 2 - 40, -size * 0.85, w + 80, size * 1.3, 18); c.set_source_rgba(*acc, 0.95 * a1); c.fill(); c.restore()
+            text(c, title, W / 2, 150 + size * 0.3, size, (0.06, 0.06, 0.07), alpha=a1)
+            text(c, ' '.join(q), W / 2, 285, 34, WHITE, 'Inter', alpha=a2, bold=True, track=4)
+            if ep.get('chip'): text(c, ep['chip'].upper(), W / 2, 40, 20, (0.6, 0.62, 0.68), 'Inter', alpha=a1, bold=True, track=6)
+            return
+        if style == 'stack':
+            if q:
+                font(c, 'Anton', 92); size = 92 if c.text_extents(' '.join(q))[4] < 980 else 70
+                c.save(); c.translate(W / 2, 170); s1 = lerp(1.3, 1, eout_(seg(t, 0.05, 0.35))); c.scale(s1, s1)
+                text(c, ' '.join(q), 0, 0, size, acc, alpha=a1); c.restore()
+            text(c, title, W / 2, 262, 50, WHITE, alpha=a2)
+            if ep.get('chip'): chip(c, ep['chip'].upper(), W / 2, 50, 18, acc, (0.05, 0.05, 0.06), ease(seg(t, 0, 0.3)))
+            return
         if ep.get('chip'): chip(c, ep['chip'].upper(), W / 2, 46, 20, GREY, WHITE, ease(seg(t, 0, 0.3)))
         c.save(); s1 = lerp(0.7, 1, back(seg(t, 0.05, 0.4))); c.translate(W / 2, 172); c.scale(s1, s1)
-        title = ep['title'].upper(); size = 104 if len(title) <= 16 else 84
+        size = 104 if len(title) <= 16 else 84
         text(c, title, 0, 0, size, WHITE, alpha=a1); c.restore()
-        q = ep.get('question', '').upper().split()
         if q:
-            k = max(1, len(q) - 2); parts = [(' '.join(q[:k]), WHITE), (' '.join(q[k:]), GOLD)] if len(q) > 2 else [(' '.join(q), GOLD)]
+            k = max(1, len(q) - 2); parts = [(' '.join(q[:k]), WHITE), (' '.join(q[k:]), acc)] if len(q) > 2 else [(' '.join(q), acc)]
             c.save(); s2 = lerp(0.7, 1, back(seg(t, 0.45, 0.85))); c.translate(W / 2, 255); c.scale(s2, s2)
             font(c, 'Anton', 60); size = 60 if c.text_extents(' '.join(q))[4] < 980 else 48
             rich(c, parts, 0, 0, size, a2, gap=14); c.restore()
@@ -93,7 +124,7 @@ class Show:
                 parts = []
                 for w in b.upper().split():
                     cc = WHITE
-                    sp = self.tpl in ('split', 'race', 'valley')
+                    sp = self.tpl in ('split', 'race', 'valley') or self.tpl in propmod.PROPS
                     if sp and (w.startswith('#1') or w.strip('.,!?:') == self.A['label'].upper()): cc = self.A['col']
                     elif sp and (w.startswith('#2') or w.strip('.,!?:') == self.B['label'].upper()): cc = self.B['col']
                     elif re.search(r'[\d$%]', w): cc = GOLD
@@ -282,6 +313,12 @@ class Show:
             else: self.banners(c, t)
             valleymod.grain(c, t)
             return
+        if self.tpl in propmod.PROPS:
+            propmod.setup(self); propmod.frame(c, t); self.header(c, t)
+            if self.voice: self.captions(c, t)
+            else: self.banners(c, t)
+            valleymod.grain(c, t)
+            return
         if self.tpl == 'race':
             self.race.frame(c, t); self.header(c, t)
             if self.voice: self.captions(c, t)
@@ -307,9 +344,17 @@ class Show:
                 if a.ndim > 1: a = a.mean(1)
                 a = np.interp(np.arange(0, len(a), sr / SR), np.arange(len(a)), a).astype(np.float32)
                 s0 = int(S[i] * SR); vo[s0:s0 + len(a)] += a[:max(0, n - s0)]
-        beat = 60 / 84
-        bright = [[220.0, 261.6, 329.6], [174.6, 220.0, 261.6], [196.0, 246.9, 293.7], [164.8, 207.7, 246.9]]
-        dark = [[220.0, 261.6, 311.1], [207.7, 246.9, 311.1], [196.0, 233.1, 293.7], [185.0, 220.0, 277.2]]
+        mv = int((getattr(self, 'look', {}) or {}).get('music', 0)) % 4
+        beat = 60 / (84, 100, 72, 112)[mv]
+        BR = [[[220.0, 261.6, 329.6], [174.6, 220.0, 261.6], [196.0, 246.9, 293.7], [164.8, 207.7, 246.9]],
+              [[261.6, 329.6, 392.0], [196.0, 246.9, 293.7], [220.0, 261.6, 329.6], [174.6, 220.0, 261.6]],
+              [[293.7, 349.2, 440.0], [233.1, 293.7, 349.2], [261.6, 329.6, 392.0], [220.0, 277.2, 329.6]],
+              [[196.0, 246.9, 293.7], [220.0, 261.6, 329.6], [174.6, 220.0, 261.6], [196.0, 233.1, 293.7]]]
+        DK = [[[220.0, 261.6, 311.1], [207.7, 246.9, 311.1], [196.0, 233.1, 293.7], [185.0, 220.0, 277.2]],
+              [[246.9, 293.7, 349.2], [233.1, 277.2, 329.6], [220.0, 261.6, 311.1], [207.7, 246.9, 293.7]],
+              [[293.7, 349.2, 415.3], [277.2, 329.6, 392.0], [261.6, 311.1, 370.0], [246.9, 293.7, 349.2]],
+              [[185.0, 220.0, 261.6], [174.6, 207.7, 246.9], [164.8, 196.0, 233.1], [155.6, 185.0, 220.0]]]
+        bright, dark = BR[mv], DK[mv]
         for b in range(int(self.T / beat) + 1):
             tb = b * beat; ch = (dark if S[3] <= tb < S[5] else bright)[(b // 4) % 4]; s0 = int(tb * SR)
             if b % 4 == 0:
@@ -349,7 +394,14 @@ class Show:
             env = np.array([0.15 + 0.6 * seg(x / SR, B + 0.6, S[5]) + 0.2 * seg(x / SR, S[5], S[5] + 1) for x in range(0, n, 441)], np.float32).repeat(441)[:n]
             sfx[:len(env)] += cr[:len(env)] * 0.05 * env
             for j, fq in enumerate([523.3, 659.3, 784.0, 1046.5]): ting(S[5] + 0.5 + j * 0.08, fq * 2, 0.04, 5)
-        if self.tpl in ('split', 'race', 'valley'):
+        if self.tpl in propmod.PROPS:
+            propmod.setup(self)
+            for k in range(self.N):
+                ts = next((f / FPS for f in range(self.NF) if propmod.year(f / FPS) >= k + 0.12), None)
+                if ts is None: continue
+                for j in range(3): ting(ts + j * 0.05, 1700 + j * 300 + 120 * (k % 3), 0.024)
+            thud(propmod.BREAK, 0.5, 46); thud(propmod.BREAK + 0.03, 0.25, 80)
+        elif self.tpl in ('split', 'race', 'valley'):
             for k in range(self.N):
                 ts = next((f / FPS for f in range(self.NF) if self.step_at(f / FPS) >= k + 0.12), None)
                 if ts is None: continue
