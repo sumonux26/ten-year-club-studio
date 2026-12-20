@@ -27,19 +27,20 @@ BEHAVIORS = {
 }
 COLORS = ('gold', 'red', 'orange', 'grey', 'blue', 'green', 'white')
 
-RULES = """You write one episode of TEN YEAR CLUB: a 20-30 second animated YouTube Short / Facebook Reel with white stick figures in a dark room under spotlights.
-Every episode compares choices over time and ends with a reveal the viewer could not guess at the start. Audience: international, English, phone viewers 16-40.
+RULES = """You write one episode of ONE YEAR CLUB: a 20-30 second animated YouTube Short / Facebook Reel with white stick figures in a dark room under spotlights.
+Every episode compares two choices over ONE YEAR (12 months) and ends with a reveal the viewer could not guess at the start. Audience: international, English, phone viewers 16-40.
 
 Topic: {topic}
 Kind: {kind}
 {notes}
 Rules:
-- Curiosity first: the first line asks one clear question ("Who's richer in 10 years?"). The answer stays hidden until the reveal line.
+- Time span: exactly ONE YEAR. Use "unit": "MONTH", "steps": 12 and "twist_at" 6-8. Never talk about 10 years or decades. Results must be realistic after 12 months.
+- Curiosity first: the first line asks one clear question ("Who's ahead after 1 year?"). The answer stays hidden until the reveal line.
 - A twist: before the twist the LOSER looks happy and winning; after it, the truth shows. Make the viewer think "wait, what?".
 - Honest numbers: results must be realistic and explainable (e.g. money with plain compound interest). If the result is a number, put the assumption in "note" (max 90 chars, e.g. "illustration: $500/month at 7%/yr vs card debt at 22%/yr"). Never promise returns, never name stocks, coins or real companies.
 - Kind and simple: no shaming groups, no stereotypes, no medical claims, no politics, no brands, family-friendly. Simple English a 12-year-old understands.
 - Exactly 7 narration lines in "lines" (said by a calm narrator), together 55-75 words:
-  1 hook question, 2 what #1 does, 3 what #2 does (and why it looks worse), 4 the twist ("But in year 6, something flips."), 5 what happens after the twist, 6 the reveal, 7 the call to comment ("Which one are you? Comment one, or two.").
+  1 hook question, 2 what #1 does, 3 what #2 does (and why it looks worse), 4 the twist ("But in month 7, something flips."), 5 what happens after the twist, 6 the reveal, 7 the call to comment ("Which one are you? Comment one, or two.").
 - "banners": 7 big on-screen texts for the silent version, one per line, max 32 characters each, UPPERCASE. The first may be "".
   Use #1 and #2 for the two people. Numbers and % are highlighted automatically.
 - No emojis anywhere.
@@ -50,10 +51,10 @@ FORMAT_SPLIT = """Return ONLY one JSON object (no markdown):
  "template": "split",
  "chip": "2-3 words, e.g. MONEY TEST / HABIT TEST / HEALTH TEST",
  "title": "on-screen title, max 18 chars, e.g. SAME SALARY.",
- "question": "on-screen question, max 30 chars, e.g. WHO'S RICHER IN 10 YEARS?",
- "unit": "YEAR" | "MONTH" | "WEEK" | "DAY",
- "steps": 6-12 (how many units the story runs),
- "twist_at": the step where the twist happens (about 60% of steps),
+ "question": "on-screen question, max 30 chars, e.g. WHO'S AHEAD IN 1 YEAR?",
+ "unit": "MONTH",
+ "steps": 12,
+ "twist_at": the month where the twist happens (6-8),
  "a": {"label": "#1's role, 1 word, max 11 chars, e.g. SPENDER", "activity": ACTIVITY, "color": "red", "meter": "what we measure, max 14 chars", "result": "final value, max 10 chars, e.g. -$35,525", "wins": false},
  "b": {"label": "#2's role, 1 word, max 11 chars", "activity": ACTIVITY, "color": "gold", "meter": "max 14 chars", "result": "max 10 chars", "wins": true},
  "lines": [7 strings], "banners": [7 strings], "note": "assumption for the numbers or \\"\\"",
@@ -85,10 +86,10 @@ FORMAT_RACE = """Return ONLY one JSON object (no markdown):
  "template": "race",
  "chip": "2-3 words, e.g. MONEY TEST / HABIT TEST / HEALTH TEST",
  "title": "on-screen title, max 18 chars, e.g. SAME SALARY.",
- "question": "on-screen question, max 30 chars, e.g. WHO'S RICHER IN 10 YEARS?",
- "unit": "YEAR" | "MONTH" | "WEEK" | "DAY",
- "steps": 6-12 (how many units the race runs),
- "twist_at": the step where the twist happens (about 60% of steps),
+ "question": "on-screen question, max 30 chars, e.g. WHO'S AHEAD IN 1 YEAR?",
+ "unit": "MONTH",
+ "steps": 12,
+ "twist_at": the month where the twist happens (6-8),
  "a": {"label": "#1's role, 1 word, max 9 chars, e.g. SPENDER", "color": "red", "cargo": CARGO, "stops": ["2-4 fun things #1 stops for, 1 word each, max 8 chars, e.g. PHONE, SHOES, TV, SNACKS"], "drag": "the heavy ball #1 drags after the twist, 1 word, max 8 chars, e.g. DEBT / TIRED / STRESS", "meter": "what we measure, max 14 chars", "result": "final value, max 10 chars, e.g. -$12,000", "wins": false},
  "b": {"label": "#2's role, 1 word, max 9 chars", "color": "blue", "cargo": CARGO, "boost": "small boost text that floats up after the twist, max 6 chars, e.g. +7% / +XP / +1 LV", "meter": "max 14 chars", "result": "max 10 chars", "wins": true},
  "lines": [7 strings], "banners": [7 strings], "note": "assumption for the numbers or \\"\\"",
@@ -106,8 +107,8 @@ FORMAT_VALLEY = """Return ONLY one JSON object (no markdown):
  "chip": "2-3 words, e.g. MINDSET TEST / HABIT TEST",
  "title": "on-screen title, max 18 chars, e.g. TWO KINDS OF PAIN",
  "question": "max 30 chars, e.g. WHICH ONE WILL YOU CHOOSE?",
- "unit": "YEAR" | "MONTH" | "WEEK" | "DAY",
- "steps": 6-12, "twist_at": about 60% of steps,
+ "unit": "MONTH",
+ "steps": 12, "twist_at": 6-8,
  "a": {"label": "#1's choice, 1 word, max 12 chars, e.g. COMFORT", "pit": "the big fire valley #1 falls into after the twist, 2-4 words, max 20 chars, e.g. PAIN OF REGRET", "result": "1-3 words, max 14 chars, e.g. STUCK", "wins": false},
  "b": {"label": "#2's choice, 1 word, max 12 chars, e.g. DISCIPLINE", "pit": "the small fire pit #2 walks through first, 2-4 words, max 20 chars, e.g. PAIN OF DISCIPLINE", "result": "1-3 words, max 14 chars, e.g. AT THE TOP", "wins": true},
  "lines": [7 strings], "banners": [7 strings], "note": "",
@@ -117,16 +118,16 @@ FORMAT_VALLEY = """Return ONLY one JSON object (no markdown):
 }
 The video: two glowing stick figures on black. #1 walks an easy flat road and looks happy; at the twist the road cracks and breaks and #1 falls into a deep valley of fire ("a.pit"). #2 first walks through a small fire pit ("b.pit": the hard part paid early) that gets smaller every year, then climbs a hill to the top.
 Pick topics where paying a small pain early beats an easy start (discipline vs comfort, learning vs scrolling, saving vs spending, training vs skipping, facing fear vs avoiding it).
-Lines: 1 hook question, 2 what #1 does (easy), 3 what #2 does (hard, the small pain), 4 the twist ("But in year 6, something flips."), 5 what happens after, 6 the reveal, 7 "Which one are you? Comment one, or two." """
+Lines: 1 hook question, 2 what #1 does (easy), 3 what #2 does (hard, the small pain), 4 the twist ("But in month 7, something flips."), 5 what happens after, 6 the reveal, 7 "Which one are you? Comment one, or two." """
 
 FORMAT_PROP = """Return ONLY one JSON object (no markdown):
 {
  "template": "TPL",
  "chip": "2-3 words, e.g. MONEY TEST / HABIT TEST / MINDSET TEST",
  "title": "on-screen title, max 18 chars, e.g. SAME SALARY.",
- "question": "on-screen question, max 30 chars, e.g. WHO'S RICHER IN 10 YEARS?",
- "unit": "YEAR" | "MONTH" | "WEEK" | "DAY",
- "steps": 6-12, "twist_at": about 60% of steps,
+ "question": "on-screen question, max 30 chars, e.g. WHO'S AHEAD IN 1 YEAR?",
+ "unit": "MONTH",
+ "steps": 12, "twist_at": 6-8,
  "a": {"label": "#1's role, 1 word, max 12 chars, e.g. SPENDER", "thing": "what makes #1 fail in the picture, 1-3 words, max 18 chars", "result": "final value or 1-3 words, max 14 chars, e.g. -$12,400 / BURNED OUT", "wins": false},
  "b": {"label": "#2's role, 1 word, max 12 chars, e.g. SAVER", "thing": "#2's hidden strength in the picture, 1-3 words, max 18 chars", "result": "max 14 chars, e.g. $86,000 / FULL OF LIFE", "wins": true},
  "lines": [7 strings], "banners": [7 strings], "note": "assumption for the numbers or \\"\\"",
@@ -136,7 +137,7 @@ FORMAT_PROP = """Return ONLY one JSON object (no markdown):
 }
 The video is a picture metaphor drawn with two stick figures, one object each: STORY
 Write the lines so they fit this picture: line 2 tells what #1 does (looks great early), line 3 what #2 does (looks slow or boring),
-line 4 the twist ("But in year 6, something flips."), line 5 what happens in the picture after the twist, line 6 the reveal, line 7 "Which one are you? Comment one, or two."
+line 4 the twist ("But in month 7, something flips."), line 5 what happens in the picture after the twist, line 6 the reveal, line 7 "Which one are you? Comment one, or two."
 "thing" labels appear inside the picture, so they must match the object (e.g. for a candle: BURNED OUT / STEADY LIGHT)."""
 
 def _words(s): return len(re.findall(r"[\w'$%]+", s or ''))
@@ -152,6 +153,8 @@ def problems(ep, tpl):
         if len(ep.get('banners') or []) != 7: p.append('"banners" must have exactly 7 strings')
         for b in ep.get('banners') or []:
             if len(b) > 34: p.append(f'banner too long: {b}')
+        if tpl != 'stairs' and (str(ep.get('unit', '')).upper() != 'MONTH' or int(ep.get('steps', 0)) != 12): p.append('one year only: "unit" must be "MONTH" and "steps" 12')
+        if re.search(r'\b(10|ten)\s+years?\b|decade', json.dumps(ep).lower()): p.append('never mention 10 years or decades; the story is ONE year')
         for k, n in (('title', 22), ('question', 32), ('yt_title', 72)):
             if not ep.get(k) or len(ep[k]) > n: p.append(f'"{k}" missing or longer than {n}')
         if tpl in propmod.PROPS:
@@ -230,7 +233,7 @@ def write(topic, kind, template, notes=None, previous=None):
 
 def topic_ideas(kind, avoid, n=6):
     txt, _ = gemini.generate(
-        f"Give {n} new episode ideas for TEN YEAR CLUB (stick-figure Shorts comparing two choices over time, with a twist and a reveal). Kind: {kind}.\n"
+        f"Give {n} new episode ideas for ONE YEAR CLUB (stick-figure Shorts comparing two choices over ONE year, with a twist and a reveal; the difference must be clear after 12 months). Kind: {kind}.\n"
         "Each idea is one short line like 'Same salary: spend vs invest'. Family-friendly, no brands, no politics.\n"
         f"Do NOT repeat these: {json.dumps(avoid[-80:])}\nReturn ONLY a JSON array of strings.", json_out=True, temperature=1.0)
     return [str(x) for x in gemini.parse_json(txt)][:n]
@@ -240,18 +243,18 @@ def as_text(ep):
     if ep.get('template') in propmod.PROPS:
         a, b = ep['a'], ep['b']
         out.append(f"{ep['template'].upper()}: #1 {a['label']} ({a.get('thing')}) -> {a.get('result')}   |   #2 {b['label']} ({b.get('thing')}) -> {b.get('result')}")
-        out.append(f"{ep.get('steps')} {ep.get('unit', 'YEAR').lower()}s, twist at {ep.get('twist_at')}" + (f" · {ep['note']}" if ep.get('note') else ''))
+        out.append(f"{ep.get('steps')} {ep.get('unit', 'MONTH').lower()}s, twist at {ep.get('twist_at')}" + (f" · {ep['note']}" if ep.get('note') else ''))
     elif ep.get('template') == 'valley':
         a, b = ep['a'], ep['b']
         out.append(f"#1 {a['label']} -> falls into {a.get('pit')} ({a.get('result')})   |   #2 {b['label']} -> walks through {b.get('pit')} ({b.get('result')})")
-        out.append(f"{ep.get('steps')} {ep.get('unit', 'YEAR').lower()}s, twist at {ep.get('twist_at')}")
+        out.append(f"{ep.get('steps')} {ep.get('unit', 'MONTH').lower()}s, twist at {ep.get('twist_at')}")
     elif ep.get('template') == 'race':
         a, b = ep['a'], ep['b']
         out.append(f"#1 {a['label']} ({a.get('cargo')}, stops: {', '.join(a.get('stops') or [])}, drags {a.get('drag')}) -> {a['result']}   |   #2 {b['label']} ({b.get('cargo')}, {b.get('boost')}) -> {b['result']}")
-        out.append(f"{ep.get('steps')} {ep.get('unit', 'YEAR').lower()}s, twist at {ep.get('twist_at')}" + (f" · {ep['note']}" if ep.get('note') else ''))
+        out.append(f"{ep.get('steps')} {ep.get('unit', 'MONTH').lower()}s, twist at {ep.get('twist_at')}" + (f" · {ep['note']}" if ep.get('note') else ''))
     elif ep.get('template') == 'split':
         out.append(f"#1 {ep['a']['label']} ({ep['a']['activity']}) -> {ep['a']['result']}   |   #2 {ep['b']['label']} ({ep['b']['activity']}) -> {ep['b']['result']}")
-        out.append(f"{ep.get('steps')} {ep.get('unit', 'YEAR').lower()}s, twist at {ep.get('twist_at')}" + (f" · {ep['note']}" if ep.get('note') else ''))
+        out.append(f"{ep.get('steps')} {ep.get('unit', 'MONTH').lower()}s, twist at {ep.get('twist_at')}" + (f" · {ep['note']}" if ep.get('note') else ''))
     else:
         out.append(' · '.join(f"{f['label']} ({f['behavior']})" for f in ep['stairs']['figures']))
     out.append('')

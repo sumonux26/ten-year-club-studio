@@ -269,7 +269,7 @@ class Race:
             c.set_source_rgba(0, 0, 0, 0.4 * a); c.paint()
             s_ = 1 + 0.5 * (1 - eout(seg(t, TWt, TWt + 0.25)))
             c.save(); c.translate(W / 2, 920); c.scale(s_, s_)
-            otext(c, f"{sh.ep.get('unit', 'YEAR').upper()} {sh.TW}", 0, 0, 170, YEL, 18, a); c.restore()
+            otext(c, f"{sh.ep.get('unit', 'MONTH').upper()} {sh.TW}", 0, 0, 170, YEL, 18, a); c.restore()
             otext(c, 'SOMETHING FLIPS', W / 2, 1030, 70, WHITE, 10, a * seg(t, TWt + 0.3, TWt + 0.5))
         # reveal cards
         if t > S[5]:
@@ -289,7 +289,7 @@ class Race:
         # unit counter + progress pips
         ya = ease(seg(t, S[1] - 0.3, S[1])); s = sh.step_at(t); n = sh.N; yi = min(n, int(s + 1e-6))
         if ya > 0:
-            unit = sh.ep.get('unit', 'YEAR').upper()
+            unit = sh.ep.get('unit', 'MONTH').upper()
             otext(c, f'{unit} {max(1, yi)}', W / 2, 330, 46, WHITE, 8, ya)
             pw = min(48, 640 / n)
             for j in range(n):

@@ -23,7 +23,7 @@ def setup(show):
     S, D, T, N, TW, EP = show.S, show.D, show.T, show.N, show.TW, show.ep
     BREAK = S[3] + D[3] * 0.6
     LK = dict(EP.get('look') or {})
-    LK.setdefault('layout', 'stack'); LK.setdefault('world', 'night'); LK.setdefault('fig', 'glow')
+    EP.setdefault('unit', 'MONTH'); LK.setdefault('layout', 'stack'); LK.setdefault('world', 'night'); LK.setdefault('fig', 'glow')
 def year(t):
     keys = [(S[1], 0.0), (S[2], TW * 0.45), (S[3] - 0.1, TW - 1.0), (BREAK, float(TW)), (S[5], float(N))]
     if t <= keys[0][0]: return 0.0
@@ -503,7 +503,7 @@ def cells():
 def ticker(c, t):
     ya = ease(seg(t, S[1] - 0.3, S[1]))
     if ya <= 0: return
-    y = year(t); yi = max(1, min(N, int(y + 1e-6))); unit = up(EP.get('unit', 'YEAR'), 6); P = W_()
+    y = year(t); yi = max(1, min(N, int(y + 1e-6))); unit = up(EP.get('unit', 'MONTH'), 6); P = W_()
     style = LK.get('ticker', 'bar')
     if style == 'big':
         otext(c, f'{unit} {yi}', W / 2, 372, 44, WHITE, ya, 'Anton', lw=8)
@@ -562,12 +562,12 @@ def frame(c, t):
 PROP_STORY = {
     'candle': '#1 is a tall, bright candle that burns fast and goes out at the twist ("a.thing" e.g. BURNED OUT). #2 is a small steady flame that never stops; after the twist more candles light up around it ("b.thing" e.g. STEADY LIGHT).',
     'bridge': 'Both build a bridge over a gap. #1 skips planks to cross fast and is ahead; at the twist a plank breaks and #1 falls ("a.thing" e.g. SHORTCUTS). #2 lays every plank, slower, and reaches the other side ("b.thing" e.g. EVERY PLANK).',
-    'tree': '#1 gets a full bouquet of flowers on day one but it has no roots and wilts after the twist ("a.thing" e.g. NO ROOTS). #2 plants a seed: roots grow underground for years, then a big tree with golden fruit shoots up ("b.thing" e.g. ROOTS).',
+    'tree': '#1 gets a full bouquet of flowers on day one but it has no roots and wilts after the twist ("a.thing" e.g. NO ROOTS). #2 plants a seed: roots grow underground for months, then a big tree with golden fruit shoots up ("b.thing" e.g. ROOTS).',
     'iceberg': '#1 stands on a tall shiny iceberg tip with almost nothing below the water; at the twist it flips and sinks ("a.thing" e.g. NOTHING BELOW). #2 stands on a small tip but builds a huge hidden base underwater that lifts it up ("b.thing" e.g. HIDDEN WORK).',
-    'house': '#1 builds a fancy house fast with no foundation; at the twist it cracks and collapses ("a.thing" e.g. NO FOUNDATION). #2 spends the first years laying a foundation underground, then builds a solid lit house ("b.thing" e.g. FOUNDATION).',
+    'house': '#1 builds a fancy house fast with no foundation; at the twist it cracks and collapses ("a.thing" e.g. NO FOUNDATION). #2 spends the first months laying a foundation underground, then builds a solid lit house ("b.thing" e.g. FOUNDATION).',
     'boat': '#1 sails a fancy boat with a small leak it ignores; in a storm at the twist it sinks ("a.thing" e.g. SMALL LEAK). #2 has a plain boat and patches every crack; it sails through the storm ("b.thing" e.g. FIXED EVERY CRACK).',
-    'balloon': '#1 rises fast on a big balloon full of hot air; at the twist it pops and falls ("a.thing" e.g. HOT AIR). #2 rises slowly, dropping one heavy sandbag every year, and floats highest at the end ("b.thing" e.g. DROPPED THE WEIGHT).',
-    'battery': '#1 starts at 100% and drains a little every year without charging; at the twist: 0%, LOW BATTERY ("a.thing" e.g. DRAINED). #2 starts low but charges a little every day and ends full ("b.thing" e.g. RECHARGED DAILY).',
+    'balloon': '#1 rises fast on a big balloon full of hot air; at the twist it pops and falls ("a.thing" e.g. HOT AIR). #2 rises slowly, dropping one heavy sandbag every month, and floats highest at the end ("b.thing" e.g. DROPPED THE WEIGHT).',
+    'battery': '#1 starts at 100% and drains a little every month without charging; at the twist: 0%, LOW BATTERY ("a.thing" e.g. DRAINED). #2 starts low but charges a little every day and ends full ("b.thing" e.g. RECHARGED DAILY).',
     'hourglass': 'Both have the same hourglass of time. #1\'s sand just falls and turns grey: time gone ("a.thing" e.g. TIME WASTED). #2 turns every bit of time into gold blocks stacked beside it ("b.thing" e.g. TIME INVESTED).',
-    'rocket': '#1 launches early with almost no fuel, flies a bit, then crashes at the twist ("a.thing" e.g. NO FUEL). #2 fills the fuel gauge year after year, launches after the twist and flies the highest ("b.thing" e.g. FUEL FIRST).',
+    'rocket': '#1 launches early with almost no fuel, flies a bit, then crashes at the twist ("a.thing" e.g. NO FUEL). #2 fills the fuel gauge month after month, launches after the twist and flies the highest ("b.thing" e.g. FUEL FIRST).',
 }

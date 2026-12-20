@@ -234,7 +234,7 @@ def tag(c, n, s, x, y, col, a):
 def ticker(c, t):
     ya = ease(seg(t, S[1] - 0.3, S[1]))
     if ya <= 0: return
-    y = year(t); yi = min(N, int(y + 1e-6)); unit = up(EP.get('unit', 'YEAR'), 6)
+    y = year(t); yi = min(N, int(y + 1e-6)); unit = up(EP.get('unit', 'MONTH'), 6)
     otext(c, unit, W / 2 - 46, 338, 26, (0.6, 0.62, 0.68), ya, 'Inter', track=5)
     otext(c, str(max(1, yi)), W / 2 + 40, 345, 46, WHITE, ya)
     bw = min(50, 600 / N)

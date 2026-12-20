@@ -202,7 +202,7 @@ class Show:
         fl = 0.32 * (1 - seg(t, S[3], S[3] + 0.25)) * (t >= S[3])
         if fl > 0: c.set_source_rgba(1, 1, 1, fl); c.paint()
         # unit counter
-        ya = ease(seg(t, S[1] - 0.3, S[1])); unit = self.ep.get('unit', 'YEAR').upper()
+        ya = ease(seg(t, S[1] - 0.3, S[1])); unit = self.ep.get('unit', 'MONTH').upper()
         text(c, f'{unit} {min(self.N, int(s + 1e-6))}', W / 2, 318, 30, (0.75, 0.76, 0.8), 'Inter', bold=True, track=6, alpha=ya)
         if end > 0 and self.ep.get('note'):
             text(c, self.ep['note'][:90], W / 2, 1700, 19, (0.45, 0.46, 0.5), 'Inter', alpha=end)

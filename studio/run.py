@@ -176,7 +176,7 @@ def publish_item(st, iid):
     dur, nf = engine.probe(it['video'])
     if dur < 10: log('stored video looks cut off, re-render'); it['stage'] = 'make'; return
     title = ep.get('yt_title', it['topic'])[:88] + ' #shorts'
-    desc = ep.get('description', '') + '\n\n#tenyearclub #money #mindset #habits #shorts'
+    desc = ep.get('description', '') + '\n\n#oneyearclub #money #mindset #habits #shorts'
     if publish.yt_enabled() and 'youtube' not in res:
         try: res['youtube'] = publish.yt_upload(it['video'], title, desc, ep.get('tags', []), privacy='private' if DRAFT else 'public'); log('youtube', res['youtube'])
         except Exception as e: log('youtube failed:', str(e)[:300])
@@ -196,7 +196,7 @@ def publish_item(st, iid):
             if 'facebook' in res: links.append('Facebook: scheduled ' + (dt.datetime.utcnow() + dt.timedelta(days=publish_hold_days())).strftime('%d %b') + ' (app: Content → Reels → Scheduled → Publish now)')
             if 'tiktok' in res:
                 tags = ' '.join('#' + re.sub(r'\W+', '', t.lower()) for t in (ep.get('tags') or [])[:5] if re.sub(r'\W+', '', t))
-                links.append('TikTok: draft in your TikTok inbox. Caption to paste:\n\n' + ep.get('yt_title', it['topic']) + ' Comment 1 or 2 👇\n\n#tenyearclub ' + tags + ' #fyp')
+                links.append('TikTok: draft in your TikTok inbox. Caption to paste:\n\n' + ep.get('yt_title', it['topic']) + ' Comment 1 or 2 👇\n\n#oneyearclub ' + tags + ' #fyp')
         else:
             links = [f"YouTube: https://youtu.be/{res['youtube']}"] if 'youtube' in res else []
             if 'facebook' in res: links.append('Facebook ✅')
@@ -216,7 +216,7 @@ def handle(st, ev):
     if st.get('tg_chat') is None:
         if ev['kind'] == 'text' and ev['text'].strip().startswith('/start'):
             st['tg_chat'] = ev['chat']; save(st)
-            say(st, "👋 Ten Year Club studio connected. Every finished video comes here for your OK.\n" + HELP)
+            say(st, "👋 One Year Club studio connected. Every finished video comes here for your OK.\n" + HELP)
         return
     if ev['chat'] != st['tg_chat']: return
     if ev['kind'] == 'button':
@@ -257,7 +257,7 @@ def handle(st, ev):
         elif txt.startswith('/help') or txt.startswith('/start'): say(st, HELP)
         elif txt.startswith('/tiktok') and 'code=' not in txt:
             if not tiktok.enabled(): say(st, 'TikTok is not set up yet (TT_CLIENT_SECRET secret missing).')
-            else: say(st, "📲 Connect TikTok:\n1) Open this link while logged in to the Ten Year Club TikTok account, press Allow.\n2) You land on a GitHub page. Copy that page's full address and send it here.\n\n" + tiktok.auth_link(st))
+            else: say(st, "📲 Connect TikTok:\n1) Open this link while logged in to the One Year Club TikTok account, press Allow.\n2) You land on a GitHub page. Copy that page's full address and send it here.\n\n" + tiktok.auth_link(st))
         elif ('code=' in txt or 'ten-year-club-studio' in txt or 'tiktok' in txt.lower()) and st.get('tt_state') is not None:
             if 'code=' not in txt:
                 say(st, "⚠️ That address has no TikTok code in it (it should contain '?code=...'). Open the /tiktok link again, press Allow/Continue, then copy the full address of the GitHub page you land on.")
