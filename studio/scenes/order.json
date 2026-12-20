@@ -1,8 +1,10 @@
 [
  "english",
- "dig",
+ "wire",
  "tree",
+ "exam",
  "rocket",
+ "shops",
  "balloon",
  "house",
  "savings",
@@ -10,5 +12,6 @@
  "books",
  "boat",
  "marathon",
- "bridge"
+ "bridge",
+ "dig"
 ]
