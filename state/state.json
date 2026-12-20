@@ -1033,6 +1033,34 @@
    "fb_vid": "2408638846552868",
    "tt_tries": 1,
    "last_error": "tiktok: tiktok init: spam_risk_too_many_pending_share spam_risk_too_many_pending_share"
+  },
+  "20261220180904": {
+   "stage": "approved",
+   "topic": "Discipline vs Craving: 365 nights at the fridge",
+   "kind": "scene",
+   "template": "scene",
+   "scene": "fridge",
+   "created": "2026-12-20T18:09:04.576219+00:00",
+   "script": {
+    "yt_title": "Discipline vs Craving: 365 Nights at the Fridge 🍕",
+    "description": "Same fridge. Same 2 AM craving. One ate \"just one slice\" every night, one took water. Even Discipline broke on day 150. What he did on day 151 is the whole point. Comment 1 or 2.",
+    "tags": [
+     "one year challenge",
+     "cravings",
+     "healthy habits",
+     "stickman",
+     "animation",
+     "discipline",
+     "motivation"
+    ],
+    "lines": []
+   },
+   "video": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261220180904/video_scene.mp4",
+   "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261220180904/video_scene.mp4",
+   "thumb": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261220180904/thumb.png",
+   "duration": 36.0,
+   "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261220180904_v.mp4",
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261220180904_v.mp4"
   }
  },
  "used_topics": [
@@ -1205,5 +1233,8 @@
    0.25
   ],
   "music": 1
- }
+ },
+ "scenes_used": [
+  "fridge"
+ ]
 }
