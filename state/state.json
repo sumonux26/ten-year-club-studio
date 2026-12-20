@@ -1,6 +1,6 @@
 {
  "tg_chat": 1627057008,
- "tg_offset": 263972686,
+ "tg_offset": 263972687,
  "items": {
   "20261218090716": {
    "stage": "done",
@@ -931,6 +931,101 @@
    "fb_vid": "2220209452204581",
    "tt_tries": 1,
    "last_error": "tiktok: tiktok init: spam_risk_too_many_pending_share spam_risk_too_many_pending_share"
+  },
+  "20261220050902": {
+   "stage": "approved",
+   "topic": "Watching other people succeed vs building your own thing",
+   "kind": "habit",
+   "template": "hourglass",
+   "created": "2026-12-20T05:09:02.240299+00:00",
+   "pattern": "hourglass|stack|room",
+   "look": {
+    "layout": "stack",
+    "world": "room",
+    "fig": "solid",
+    "header": "stack",
+    "ticker": "big",
+    "accent": [
+     1.0,
+     0.6,
+     0.25
+    ],
+    "music": 1
+   },
+   "script": {
+    "template": "hourglass",
+    "chip": "HABIT TEST",
+    "title": "SCROLL VS BUILD",
+    "question": "WHO'S AHEAD IN 1 YEAR?",
+    "unit": "MONTH",
+    "steps": 12,
+    "twist_at": 7,
+    "a": {
+     "label": "WATCHER",
+     "thing": "GREY DUST",
+     "result": "NOTHING BUILT",
+     "wins": false
+    },
+    "b": {
+     "label": "BUILDER",
+     "thing": "SOLID BLOCKS",
+     "result": "A REAL PRODUCT",
+     "wins": true
+    },
+    "lines": [
+     "Who is actually ahead after one year?",
+     "Number one spends two hours every day cheering on successful creators.",
+     "Number two spends that time building quietly, failing over and over.",
+     "But in month seven, something flips.",
+     "Number one's sand runs out leaving empty air, while number two stacks real blocks.",
+     "Number two launches their own business, while number one only watched others win.",
+     "Which one are you? Comment one, or two."
+    ],
+    "banners": [
+     "WHO WINS IN 1 YEAR?",
+     "#1 WATCHES CREATORS 2H DAILY",
+     "#2 BUILDS SLOWLY AND FAILS",
+     "IN MONTH 7, SOMETHING FLIPS",
+     "#2 TURNS TIME INTO REAL BLOCKS",
+     "#2 LAUNCHES THEIR OWN THING",
+     "WHICH ONE ARE YOU? 1 OR 2"
+    ],
+    "note": "illustration: 2 hours daily scrolling vs building a project over 365 days",
+    "yt_title": "Watching Others Win vs Building Your Own Thing",
+    "description": "One spent two hours daily watching others win while the other built quietly. Here is where both stick figures stand after 12 months.",
+    "tags": [
+     "habits",
+     "productivity",
+     "discipline",
+     "mindset",
+     "focus",
+     "self improvement",
+     "building",
+     "consistency",
+     "motivation"
+    ],
+    "topic": "Watching other people succeed vs building your own thing",
+    "kind": "habit",
+    "look": {
+     "layout": "stack",
+     "world": "room",
+     "fig": "solid",
+     "header": "stack",
+     "ticker": "big",
+     "accent": [
+      1.0,
+      0.6,
+      0.25
+     ],
+     "music": 1
+    }
+   },
+   "script_model": "gemini-3.8-flash",
+   "video": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261220050902/video_voice.mp4",
+   "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261220050902/video_clean.mp4",
+   "duration": 26.6,
+   "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261220050902_v.mp4",
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261220050902_c.mp4"
   }
  },
  "used_topics": [
@@ -945,7 +1040,8 @@
   "talent-vs-hard-work",
   "soda-every-day-vs-water-every-day",
   "daily-coffee-out-vs-investing-the-coffee-money",
-  "excuses-vs-results"
+  "excuses-vs-results",
+  "watching-other-people-succeed-vs-building-your-o"
  ],
  "posted": [
   {
@@ -1063,7 +1159,7 @@
   }
  ],
  "paused": false,
- "turn": 12,
+ "turn": 13,
  "last_post_at": "2026-12-19T18:39:14.983732+00:00",
  "slots_done": [
   "2026-12-18T13",
@@ -1073,5 +1169,25 @@
  "tt_rt": "QpX3vytaWoWt5bi8nIyXyCSXZFUQLnHmD0P9hnV8r84RH3829yDGJr6d1Hys2OFbxEbAR_AIHjPk0-bRdG-NrLPp-kRloActJYrAjcdAxvyIwsTUikFqk_Wl_2FQ9wWT42rnAdrAoVkDwx0atZPbaZ2Zd0eHYQgW",
  "tt_open_id": "-000-4V78CNQxVzWWjNH5Z2oMTFphYAJIUmF",
  "last_tpl": "valley",
- "fb_resched_done": true
+ "fb_resched_done": true,
+ "patterns_used": [
+  "valley",
+  "race",
+  "stairs",
+  "split",
+  "hourglass|stack|room"
+ ],
+ "last_look": {
+  "layout": "stack",
+  "world": "room",
+  "fig": "solid",
+  "header": "stack",
+  "ticker": "big",
+  "accent": [
+   1.0,
+   0.6,
+   0.25
+  ],
+  "music": 1
+ }
 }
