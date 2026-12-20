@@ -4,7 +4,7 @@ import math
 import cairocffi as cairo
 from sk import *
 
-META = dict(id='books', topic='Three flats: who reads 52 books in 1 year?', yt_title='Who reads 52 books in 1 year? 📚',
+META = dict(id='books', cta='READ 20 PAGES TODAY.', topic='Three flats: who reads 52 books in 1 year?', yt_title='Who reads 52 books in 1 year? 📚',
             description='Three neighbours, one year. Scroller scrolls, Too Busy has no time (but watches TV), Reader reads a book a week. Who is a different person after 365 days? Comment 1, 2 or 3.',
             tags=['one year challenge', 'reading habit', 'books', 'stickman', 'animation', 'self improvement', 'mindset'])
 T = 28.0; THUMB_T = 20.0
@@ -128,7 +128,7 @@ def frame(c, t):
     header(c, t, d, [('WHO READS 52 BOOKS', (1, 1, 1)), ('IN 1 YEAR?', (1, 0.85, 0.35))], 'THREE NEIGHBOURS. ONE YEAR.', (1, 0.85, 0.35), 'left', seg(t, 0.9, 1.3))
     e = seg(t, tend + 0.9, tend + 1.3) * (1 - seg(t, T - 3.6, T - 3.3))
     if e > 0: pop(c, 'READER READ 52 BOOKS.', W / 2, 560, 76, COL['R'], e)
-    end_card(c, t, T, (1, 0.85, 0.35)); finish(c, t, T, 0.45)
+    end_card(c, t, T, (1, 0.85, 0.35), cta=META['cta']); finish(c, t, T, 0.45)
 
 def audio(path):
     mx = snd.Mixer(T)

@@ -4,7 +4,7 @@ import math
 import cairocffi as cairo
 from sk import *
 
-META = dict(id='boat', topic='Stranded on an island: who escapes in 1 year?', yt_title='Who escapes the island in 1 year? 🏝️',
+META = dict(id='boat', cta='CARRY ONE LOG TODAY.', topic='Stranded on an island: who escapes in 1 year?', yt_title='Who escapes the island in 1 year? 🏝️',
             description='Three castaways, one island, 365 days. Wishing waits to be rescued, Building carries one log a day, Panic panics. Who leaves the island? Comment 1, 2 or 3.',
             tags=['one year challenge', 'stranded', 'discipline', 'stickman', 'animation', 'hard work', 'mindset'])
 T = 29.0; THUMB_T = 15.0
@@ -175,7 +175,7 @@ def frame(c, t):
     header(c, t, d, [('WHO ESCAPES ', (1, 1, 1)), ('IN 1 YEAR?', (1, 0.6, 0.3))], 'THREE CASTAWAYS. ONE SMALL ISLAND.', (1, 0.6, 0.3), 'center', seg(t, 0.9, 1.3))
     e = seg(t, td + 2.2, td + 2.6) * (1 - seg(t, T - 3.6, T - 3.3))
     if e > 0: pop(c, 'BUILDING LEFT THE ISLAND.', W / 2, 520, 70, COL['B'], e)
-    end_card(c, t, T, (1, 0.6, 0.3)); finish(c, t, T, 0.45)
+    end_card(c, t, T, (1, 0.6, 0.3), cta=META['cta']); finish(c, t, T, 0.45)
 
 def audio(path):
     mx = snd.Mixer(T); td = DAYS.t_of(DONE)

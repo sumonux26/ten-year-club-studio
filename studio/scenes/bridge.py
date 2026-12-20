@@ -4,7 +4,7 @@ import math
 import cairocffi as cairo
 from sk import *
 
-META = dict(id='bridge', topic='A canyon in the way: who crosses it in 1 year?', yt_title='Who crosses the canyon in 1 year? 🌉',
+META = dict(id='bridge', cta='ADD ONE PLANK TODAY.', topic='A canyon in the way: who crosses it in 1 year?', yt_title='Who crosses the canyon in 1 year? 🌉',
             description='A canyon between you and the other side. Talent tries to jump it, Practice adds one plank a day, Excuses waits for a better day. Who crosses in 365 days? Comment 1, 2 or 3.',
             tags=['one year challenge', 'talent vs practice', 'discipline', 'stickman', 'animation', 'consistency', 'mindset'])
 T = 28.0; THUMB_T = 13.0
@@ -173,7 +173,7 @@ def frame(c, t):
     header(c, t, d, [('WHO CROSSES', (1, 1, 1)), ('IN 1 YEAR?', (1, 0.85, 0.35))], 'ONE CANYON. THREE WAYS TO TRY.', COL['P'], 'left', seg(t, 0.9, 1.3))
     e = seg(t, T_DONE + 2.4, T_DONE + 2.8) * (1 - seg(t, T - 3.6, T - 3.3))
     if e > 0: pop(c, 'PRACTICE CROSSED.', W / 2, 760, 84, COL['P'], e)
-    end_card(c, t, T, (1, 0.85, 0.35)); finish(c, t, T, 0.45)
+    end_card(c, t, T, (1, 0.85, 0.35), cta=META['cta']); finish(c, t, T, 0.45)
 
 def audio(path):
     mx = snd.Mixer(T); td = DAYS.t_of(DONE)

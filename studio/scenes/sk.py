@@ -317,12 +317,25 @@ def header(c, t, d, parts, sub, accent, style='center', day_on=1.0, top_shade=Tr
             for kx in (x0 + 34, x0 + w0 - 34):
                 c.new_path(); c.arc(kx, y0 - 2, 7, 0, TAU); c.set_source_rgba(0.3, 0.3, 0.33, a); c.fill()
 
-def end_card(c, t, T, col=(0.95, 0.2, 0.18), q=('WHICH ONE', 'ARE YOU?')):
-    e2 = seg(t, T - 3.4, T - 3.0)
-    if e2 <= 0: return
-    c.set_source_rgba(0, 0, 0, 0.6 * e2); c.paint()
-    pop(c, q[0], W / 2, 900, 130, (1, 1, 1), e2); pop(c, q[1], W / 2, 1050, 130, col, seg(t, T - 3.15, T - 2.75))
-    pop(c, 'COMMENT 1, 2 OR 3', W / 2, 1150, 34, (0.85, 0.87, 0.9), seg(t, T - 2.6, T - 2.2), name='Inter', lw=6)
+def end_card(c, t, T, col=(0.95, 0.2, 0.18), q=('WHICH ONE', 'ARE YOU?'), cta=None):
+    """the last 3.4 s: which one are you -> the DAY counter flips back to DAY 1 -> start today + the one small action"""
+    t0 = T - 3.4; e = seg(t, t0, t0 + 0.4)
+    if e <= 0: return
+    c.set_source_rgba(0, 0, 0, 0.72 * e); c.paint()
+    pop(c, 'WHICH ONE ARE YOU?', W / 2, 700, 64, (1, 1, 1), seg(t, t0 + 0.1, t0 + 0.5), lw=10)
+    # the counter spins from 365 back to 1
+    k = seg(t, t0 + 0.6, t0 + 1.5); n = 1 if k >= 1 else max(1, int(365 * (1 - ease(k)) ** 2))
+    a = seg(t, t0 + 0.5, t0 + 0.8)
+    if a > 0:
+        c.save(); c.translate(W / 2, 930); sc = back(min(1, a * 1.2)); c.scale(sc, sc)
+        rbox(c, -230, -150, 460, 250, 36); c.set_source_rgba(0.06, 0.06, 0.08, 0.95); c.fill_preserve(); c.set_source_rgb(*col); c.set_line_width(8); c.stroke()
+        font(c, 'Inter', 40); w = c.text_extents('DAY')[4]; c.move_to(-w / 2, -88); c.set_source_rgb(*col); c.show_text('DAY')
+        font(c, 'Anton', 170); s = str(n); w = c.text_extents(s)[4]; c.move_to(-w / 2, 70); c.set_source_rgb(1, 1, 1); c.show_text(s)
+        c.restore()
+        if k >= 1: glow(c, W / 2, 930, 380, col, 0.35 * math.exp(-(t - t0 - 1.5) * 3))
+    pop(c, 'STARTS TODAY.', W / 2, 1180, 110, col, seg(t, t0 + 1.5, t0 + 1.85))
+    if cta: pop(c, cta, W / 2, 1280, 50, (1, 1, 1), seg(t, t0 + 1.9, t0 + 2.2), name='Inter', lw=8)
+    pop(c, "COMMENT 'DAY 1' IF YOU'RE IN", W / 2, 1370, 34, (0.85, 0.87, 0.9), seg(t, t0 + 2.3, t0 + 2.6), name='Inter', lw=6)
 
 def finish(c, t, T, vig=0.5):
     vg = cairo.RadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.78); vg.add_color_stop_rgba(0, 0, 0, 0, 0); vg.add_color_stop_rgba(1, 0, 0, 0, vig)
@@ -506,7 +519,7 @@ def render(name, out_dir, parts=None):
     if any(p.returncode for p in ps): raise RuntimeError('a render part failed')
     lst = os.path.join(out_dir, f'{name}_list.txt'); open(lst, 'w').write(''.join(f"file '{os.path.abspath(n)}'\n" for n in names))
     out = os.path.join(out_dir, 'video_scene.mp4')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-i', wav, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-i', wav, '-c:v', 'copy', '-af', 'loudnorm=I=-15:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k',
                     '-shortest', '-movflags', '+faststart', out + '.tmp.mp4'], check=True)
     os.replace(out + '.tmp.mp4', out)
     dur, nf = probe(out)

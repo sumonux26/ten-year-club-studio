@@ -4,7 +4,7 @@ import math
 import cairocffi as cairo
 from sk import *
 
-META = dict(id='mountain', topic='One mountain: who reaches the top in 1 year?', yt_title='Who reaches the summit in 1 year? 🏔️',
+META = dict(id='mountain', cta='TAKE ONE STEP TODAY.', topic='One mountain: who reaches the top in 1 year?', yt_title='Who reaches the summit in 1 year? 🏔️',
             description='One mountain, one year, three climbers. Sprinter goes fast, Steady goes every day, Scared stays at base camp. Who stands on the top after 365 days? Comment 1, 2 or 3.',
             tags=['one year challenge', 'slow and steady', 'consistency', 'stickman', 'animation', 'discipline', 'mindset'])
 T = 28.5; THUMB_T = 16.0
@@ -145,7 +145,7 @@ def frame(c, t):
     if bz > 0.1: pop(c, 'BLIZZARD', W / 2, 470, 44, (1, 1, 1), bz, name='Inter', lw=6)
     e = seg(t, td + 1.0, td + 1.4) * (1 - seg(t, T - 3.6, T - 3.3))
     if e > 0: pop(c, 'STEADY REACHED THE TOP.', W / 2, 1500, 74, COL['S'], e)
-    end_card(c, t, T, (0.4, 0.9, 1.0)); finish(c, t, T, 0.4)
+    end_card(c, t, T, (0.4, 0.9, 1.0), cta=META['cta']); finish(c, t, T, 0.4)
 
 def audio(path):
     mx = snd.Mixer(T); td = DAYS.t_of(DONE)

@@ -4,7 +4,7 @@ import math
 import cairocffi as cairo
 from sk import *
 
-META = dict(id='balloon', topic='A balloon made by hand: who flies in 1 year?', yt_title='Who flies in 1 year? 🎈',
+META = dict(id='balloon', cta='SEW ONE PATCH TODAY.', topic='A balloon made by hand: who flies in 1 year?', yt_title='Who flies in 1 year? 🎈',
             description='One meadow, one year. Talker talks about flying, Doer sews one patch a day, Watcher just watches. Who is in the sky after 365 days? Comment 1, 2 or 3.',
             tags=['one year challenge', 'doers vs talkers', 'consistency', 'stickman', 'animation', 'discipline', 'mindset'])
 T = 28.5; THUMB_T = 23.0
@@ -152,7 +152,7 @@ def frame(c, t):
     header(c, t, d, [('WHO FLIES ', (1, 1, 1)), ('IN 1 YEAR?', (0.4, 0.85, 1.0))], 'ONE MEADOW. ONE BALLOON TO SEW.', (0.4, 0.85, 1.0), 'calendar', seg(t, 0.9, 1.3), month0=3)
     e = seg(t, td + 2.6, td + 3.0) * (1 - seg(t, T - 3.6, T - 3.3))
     if e > 0: pop(c, 'DOER IS FLYING.', W / 2, 1500, 86, COL['D'], e)
-    end_card(c, t, T, (0.4, 0.85, 1.0)); finish(c, t, T, 0.35)
+    end_card(c, t, T, (0.4, 0.85, 1.0), cta=META['cta']); finish(c, t, T, 0.35)
 
 def audio(path):
     mx = snd.Mixer(T); td = DAYS.t_of(DONE); ti = DAYS.t_of(SEWN + 4)

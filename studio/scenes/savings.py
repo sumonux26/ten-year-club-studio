@@ -4,7 +4,7 @@ import math
 import cairocffi as cairo
 from sk import *
 
-META = dict(id='savings', topic='Three money tubes: who saves $10,000 in 1 year?', yt_title='Who saves $10,000 in 1 year? 💰',
+META = dict(id='savings', cta='SAVE $27 TODAY.', topic='Three money tubes: who saves $10,000 in 1 year?', yt_title='Who saves $10,000 in 1 year? 💰',
             description='Three giant money tubes, one year. Spender goes big then spends it, Saver adds a little every day, Later starts next month. Whose tube is full after 365 days? Comment 1, 2 or 3.',
             tags=['one year challenge', 'saving money', 'personal finance', 'stickman', 'animation', 'discipline', 'money'])
 T = 28.0; THUMB_T = 21.0
@@ -140,7 +140,7 @@ def frame(c, t):
     header(c, t, d, [('WHO SAVES $10,000 ', (1, 1, 1)), ('IN 1 YEAR?', (0.45, 1.0, 0.55))], 'THREE TUBES. ONE YEAR.', (0.45, 1.0, 0.55), 'ring', seg(t, 0.9, 1.3))
     e = seg(t, tend + 0.9, tend + 1.3) * (1 - seg(t, T - 3.6, T - 3.3))
     if e > 0: pop(c, 'SAVER HAS $10,000.', W / 2, 560, 82, COL['V'], e)
-    end_card(c, t, T, (0.45, 1.0, 0.55)); finish(c, t, T, 0.45)
+    end_card(c, t, T, (0.45, 1.0, 0.55), cta=META['cta']); finish(c, t, T, 0.45)
 
 def audio(path):
     mx = snd.Mixer(T); tend = DAYS.t_of(357)

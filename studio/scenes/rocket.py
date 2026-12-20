@@ -4,7 +4,7 @@ import math
 import cairocffi as cairo
 from sk import *
 
-META = dict(id='rocket', topic='Three launch pads: who reaches space in 1 year?', yt_title='Who reaches space in 1 year? 🚀',
+META = dict(id='rocket', cta='BUILD ONE PART TODAY.', topic='Three launch pads: who reaches space in 1 year?', yt_title='Who reaches space in 1 year? 🚀',
             description='Three people, three launch pads, one year. Genius has the perfect plan, Grinder builds one part at a time, Critic leaves comments. Who reaches space after 365 days? Comment 1, 2 or 3.',
             tags=['one year challenge', 'work ethic', 'consistency', 'stickman', 'animation', 'discipline', 'mindset'])
 T = 29.0; THUMB_T = 18.0
@@ -162,7 +162,7 @@ def frame(c, t):
         c.pop_group_to_source(); c.paint_with_alpha(hd); c.restore()
     e = seg(t, tl + 2.0, tl + 2.4) * (1 - seg(t, T - 3.6, T - 3.3))
     if e > 0: pop(c, 'GRINDER REACHED SPACE.', W / 2, 600, 76, COL['R'], e)
-    end_card(c, t, T, (1, 0.6, 0.25)); finish(c, t, T, 0.5)
+    end_card(c, t, T, (1, 0.6, 0.25), cta=META['cta']); finish(c, t, T, 0.5)
 
 def audio(path):
     mx = snd.Mixer(T); td = DAYS.t_of(DONE); tl = td + 3.2

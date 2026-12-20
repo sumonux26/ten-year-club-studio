@@ -4,7 +4,7 @@ import math
 import cairocffi as cairo
 from sk import *
 
-META = dict(id='house', topic='Three plots of land: who has a home in 1 year?', yt_title='Who has a home in 1 year? 🏠',
+META = dict(id='house', cta='LAY ONE BRICK TODAY.', topic='Three plots of land: who has a home in 1 year?', yt_title='Who has a home in 1 year? 🏠',
             description='Three plots, one year, and a storm coming. Big Talk plans a mansion, Small Steps lays bricks every day, Waiting waits for the right time. Who has a roof after 365 days? Comment 1, 2 or 3.',
             tags=['one year challenge', 'small steps', 'consistency', 'stickman', 'animation', 'discipline', 'mindset'])
 T = 28.5; THUMB_T = 20.0
@@ -178,7 +178,7 @@ def frame(c, t):
     header(c, t, d, [('WHO HAS A HOME ', (1, 1, 1)), ('IN 1 YEAR?', (0.45, 0.85, 1.0))], 'THREE PLOTS. A STORM IS COMING.', (0.45, 0.85, 1.0), 'ring', seg(t, 0.9, 1.3))
     e = seg(t, t_st + 2.0, t_st + 2.4) * (1 - seg(t, T - 3.6, T - 3.3))
     if e > 0: pop(c, 'SMALL STEPS BUILT A HOME.', W / 2, 520, 70, COL['S'], e)
-    end_card(c, t, T, (0.45, 0.85, 1.0)); finish(c, t, T, 0.5)
+    end_card(c, t, T, (0.45, 0.85, 1.0), cta=META['cta']); finish(c, t, T, 0.5)
 
 def audio(path):
     mx = snd.Mixer(T); t_st = DAYS.t_of(STORM)

@@ -4,7 +4,7 @@ import math
 import cairocffi as cairo
 from sk import *
 
-META = dict(id='marathon', topic='Three treadmills: who runs a marathon in 1 year?', yt_title='Who runs a marathon in 1 year? 🏃',
+META = dict(id='marathon', cta='RUN 1 KM TODAY.', topic='Three treadmills: who runs a marathon in 1 year?', yt_title='Who runs a marathon in 1 year? 🏃',
             description='Three treadmills, one year, one race. All-In goes max on day one, Every Day runs a little more each week, Never Started... never starts. Who crosses the finish line? Comment 1, 2 or 3.',
             tags=['one year challenge', 'running', 'fitness', 'stickman', 'animation', 'consistency', 'marathon'])
 T = 28.5; THUMB_T = 15.0
@@ -152,7 +152,7 @@ def frame(c, t):
         if e > 0: pop(c, 'EVERY DAY FINISHED.', W / 2, 420, 84, COL['E'], e)
     if 0 < wipe < 1 or (t >= tr and t < tr + 0.35):   # a white flash between the gym and race day
         k = wipe if t < tr else 1 - seg(t, tr, tr + 0.35); c.set_source_rgba(1, 1, 1, k); c.paint()
-    end_card(c, t, T, (0.45, 1.0, 0.6)); finish(c, t, T, 0.45)
+    end_card(c, t, T, (0.45, 1.0, 0.6), cta=META['cta']); finish(c, t, T, 0.45)
 
 def audio(path):
     mx = snd.Mixer(T); tr = race_t()

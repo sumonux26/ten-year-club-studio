@@ -4,7 +4,7 @@ import math
 import cairocffi as cairo
 from sk import *
 
-META = dict(id='tree', topic='One seed each: who grows a tree in 1 year?', yt_title='Who grows a tree in 1 year? 🌳',
+META = dict(id='tree', cta='WATER YOUR SEED TODAY.', topic='One seed each: who grows a tree in 1 year?', yt_title='Who grows a tree in 1 year? 🌳',
             description='Three people, three seeds, one year. Hype goes all in for a week, Patience waters a little every day, Doubt never plants. Who has a tree after 365 days? Comment 1, 2 or 3.',
             tags=['one year challenge', 'patience', 'consistency', 'stickman', 'animation', 'growth', 'mindset'])
 T = 28.5; THUMB_T = 21.0
@@ -179,7 +179,7 @@ def frame(c, t):
     header(c, t, d, [('WHO GROWS A TREE ', (1, 1, 1)), ('IN 1 YEAR?', (0.55, 1.0, 0.55))], 'ONE SEED EACH. FOUR SEASONS.', (0.3, 0.75, 0.35), 'calendar', seg(t, 0.9, 1.3), month0=2)
     e = seg(t, 24.4, 24.8) * (1 - seg(t, T - 3.6, T - 3.3))
     if e > 0: pop(c, 'PATIENCE GREW A TREE.', W / 2, 470, 78, COL['P'], e)
-    end_card(c, t, T, (0.5, 1.0, 0.55)); finish(c, t, T, 0.4)
+    end_card(c, t, T, (0.5, 1.0, 0.55), cta=META['cta']); finish(c, t, T, 0.4)
 
 def audio(path):
     mx = snd.Mixer(T)

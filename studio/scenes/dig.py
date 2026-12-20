@@ -5,7 +5,7 @@ import numpy as np
 from sk import *
 from sk import TOR, UA, FA, THL, SHL, HR
 
-META = dict(id='dig', topic='Trapped in a mine: who digs out in 1 year?', yt_title='Who digs out of the mine in 1 year? ⛏️',
+META = dict(id='dig', cta='DIG A LITTLE TODAY.', topic='Trapped in a mine: who digs out in 1 year?', yt_title='Who digs out of the mine in 1 year? ⛏️',
             description='Three people are trapped in a collapsed mine. The only way out: dig. Motivation, Discipline or Fear, who gets out in 365 days? Comment 1, 2 or 3.',
             tags=['one year challenge', 'discipline', 'motivation', 'stickman', 'animation', 'mindset', 'self improvement'])
 T = 28.5; THUMB_T = 12.0
@@ -222,7 +222,7 @@ def frame(c, t):
     e = seg(t, T_BREAK + 1.2, T_BREAK + 1.6)
     e *= 1 - seg(t, T - 3.6, T - 3.3)
     if e > 0: pop(c, 'DISCIPLINE GOT OUT.', W / 2, 1310 if zb < 0.5 else 1450, 70, (1, 0.86, 0.45), e)
-    end_card(c, t, T)
+    end_card(c, t, T, cta=META['cta'])
     finish(c, t, T)
 
 
