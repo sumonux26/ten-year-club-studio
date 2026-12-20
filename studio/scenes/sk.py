@@ -229,6 +229,40 @@ def bubble(c, shown, full, x, y, k, col, size=30):
     c.move_to(-w / 2 + 17, -h / 2 + size * 0.36); c.set_source_rgba(1, 1, 1, a); c.show_text(shown)
     c.restore()
 
+def cap(c, text, x, y, k, hl=(1.0, 0.25, 0.25), size=34, col=(1, 1, 1), n=None):
+    """a caption line in caps, no bubble; *words* get the highlight colour; typewriter via n characters"""
+    if k <= 0: return
+    font(c, 'Anton', size); words = text.split(' '); plain = text.replace('*', '')
+    tw = c.text_extents(plain)[4]; m = c.get_matrix(); sc_ = m.xx; dx_, dy_ = c.user_to_device(x, y)
+    dx_ = clamp(dx_, 20 + tw / 2 * sc_, W - 20 - tw / 2 * sc_); x = c.device_to_user(dx_, dy_)[0]
+    c.save(); c.translate(x, y); s_ = lerp(0.8, 1.0, eout(min(1, k * 3))); c.scale(s_, s_)
+    xx = -tw / 2; shown = 0; lim = len(plain) if n is None else n; a = min(1, k * 3)
+    for w in words:
+        h = w.startswith('*') and w.rstrip('.,!?').endswith('*'); ww = w.replace('*', '')
+        part = ww[:max(0, lim - shown)]; shown += len(ww) + 1
+        if part:
+            c.move_to(xx, 0); c.text_path(part); c.set_source_rgba(0, 0, 0, 0.85 * a); c.set_line_width(7); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke_preserve()
+            c.set_source_rgba(*(hl if h else col), a); c.fill()
+        xx += c.text_extents(ww + ' ')[4]
+    c.restore()
+
+def caps(c, lines, d, heads, cols, dy=-70, size=32):
+    """day-based captions above the heads; the highlight colour is the speaker's colour"""
+    for who, ls in lines.items():
+        if heads.get(who) is None: continue
+        for s, d0, d1 in ls:
+            if d0 <= d <= d1:
+                k = seg(d, d0, d0 + 2) * (1 - seg(d, d1 - 2, d1)); n = int(len(s) * clamp((d - d0) / 5)) + 1
+                hx, hy = heads[who]; cap(c, s, hx, hy + dy, k, cols[who], size, n=n)
+
+def caps_t(c, lines, t, heads, cols, dy=-70, size=32):
+    for who, ls in lines.items():
+        if heads.get(who) is None: continue
+        for s, a, b in ls:
+            if a <= t <= b:
+                k = seg(t, a, a + 0.12) * (1 - seg(t, b - 0.12, b)); n = int(len(s) * clamp((t - a) / 0.4)) + 1
+                hx, hy = heads[who]; cap(c, s, hx, hy + dy, k, cols[who], size, n=n)
+
 def says(c, lines, d, heads, cols, dy=-58, dx=30):
     """lines: {who: [(text, d0, d1), ...]} in DAY units; a typewriter reveal over ~6 days"""
     for who, ls in lines.items():
@@ -423,6 +457,8 @@ def music(mx, T, style='trap', key='am', bpm=75, start=1.2, stop=None, lead_gain
     on = lambda tt: start <= tt < stop
     if style == 'pluck':
         mx.groove(0, T - 0.2, bpm=bpm * 1.4, chords=[tuple(f * 2 for f in ch) for ch in chords], level=0.9, drums=True); return
+    if style == 'phonk':
+        return phonk(mx, T, key, bpm, start, stop)
     while t0 < T:
         ch = chords[b % 4]
         mx.put(mx.mus, t0, pad(ch, bar + 0.6, 900 if style == 'epic' else 600), 1.0 if style != 'lofi' else 0.8)
@@ -458,6 +494,44 @@ def music(mx, T, style='trap', key='am', bpm=75, start=1.2, stop=None, lead_gain
         elif style == 'piano':
             if on(t0): mx.put(mx.mus, t0, lpf(kick(46), 1200), 0.5)
             if on(t0 + 2 * q): mx.put(mx.mus, t0 + 2 * q, lpf(clap(), 4000), 0.25)
+        t0 += bar; b += 1
+
+def cowbell(f, d=0.18):
+    n = int(0.5 * SR); x = np.arange(n) / SR
+    s = np.sign(np.sin(TAU * f * x)) * 0.5 + np.sign(np.sin(TAU * f * 1.48 * x)) * 0.5
+    return bpf(s.astype(np.float32), 600, 6000) * env(n, 0.001, d)
+
+def phonk(mx, T, key='am', bpm=130, start=1.2, stop=None):
+    """drift-phonk feel, all synthesized (no samples, no copyright): punchy kick, clap on 3, 16th hats with rolls,
+    a gliding distorted 808 and a cowbell riff"""
+    stop = T - 3.6 if stop is None else stop
+    chords, mel = KEYS[key]; st = 60 / bpm / 4; bar = 16 * st
+    riff = [0, 0, 3, 0, 5, 0, 3, 2, 0, 0, 3, 0, 7, 5, 3, 2]
+    scale = [1, 1.122, 1.189, 1.335, 1.498, 1.587, 1.782, 2.0]
+    t0 = 0.0; b = 0
+    on = lambda tt: start <= tt < stop
+    while t0 < T:
+        root = chords[b % 4][0] / 2
+        mx.put(mx.mus, t0, pad(chords[b % 4], bar + 0.4, 500), 0.6)
+        for k in range(16):
+            tt = t0 + k * st
+            if not on(tt): continue
+            if k in (0, 6, 10) or (k == 14 and b % 2): mx.put(mx.mus, tt, kick(46), 1.0)
+            if k in (4, 12): mx.put(mx.mus, tt, clap(), 0.6)
+            roll = (b % 4 == 3 and k >= 12)
+            mx.put(mx.mus, tt, hat(0.02 if k % 2 else 0.035, k + b), 0.12)
+            if roll: mx.put(mx.mus, tt + st / 2, hat(0.015, k + 77), 0.1)
+            f = root * 4 * scale[riff[k] % 8]
+            if k % 2 == 0 or riff[k] != riff[k - 1]: mx.put(mx.mus, tt, cowbell(f, 0.12), 0.16)
+        # the 808: long notes with a downward glide into the next one
+        for k, dur in ((0, 6), (6, 4), (10, 6)):
+            tt = t0 + k * st
+            if not on(tt): continue
+            n = int(dur * st * SR); x = np.arange(n) / SR
+            f0 = root / 2 * (1.0 if k != 10 else 1.189); f1 = f0 * (0.94 if k == 10 else 1.0)
+            fr = f0 + (f1 - f0) * np.clip(x / (dur * st), 0, 1)
+            s = np.tanh(3 * np.sin(TAU * np.cumsum(fr) / SR)) * np.minimum(1, x / 0.004) * np.clip((dur * st - x) / 0.03, 0, 1)
+            mx.put(mx.mus, tt, (s * 0.5).astype(np.float32), 0.9)
         t0 += bar; b += 1
 
 def master(mx, path, T, room=1.0, ambience=None):
