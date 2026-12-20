@@ -9,6 +9,13 @@ STATE = os.path.join(ROOT, 'state', 'state.json')
 WORK = os.path.join(ROOT, 'work')
 CFG = json.load(open(os.path.join(ROOT, 'config.json')))
 TOPICS = json.load(open(os.path.join(ROOT, 'topics.json')))
+SCENES = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scenes')
+
+def pick_scene(st):
+    """every video is one hand-built scene (studio/scenes/*.py); each scene is used once, never again"""
+    used = set(st.setdefault('scenes_used', []))
+    left = [s for s in json.load(open(os.path.join(SCENES, 'order.json'))) if s not in used]
+    return left[0] if left else None
 
 def publish_hold_days(): return int(os.environ.get('FB_HOLD_DAYS', '10'))
 
@@ -94,6 +101,17 @@ def pick_pattern(st):
     return pat, look
 
 def pick_topic(st, user_topic=None):
+    sc = pick_scene(st)
+    if sc is None:
+        if not st.get('scenes_out_warned'): st['scenes_out_warned'] = True; say(st, '⚠️ All scenes are used. New scenes are needed before the next video.')
+        return None
+    iid = now().strftime('%Y%m%d%H%M%S')
+    st['items'][iid] = {'stage': 'make', 'topic': f'scene: {sc}', 'kind': 'scene', 'template': 'scene', 'scene': sc, 'created': now().isoformat()}
+    st['scenes_used'].append(sc)
+    log('new scene:', sc)
+    return iid
+
+def pick_topic_old(st, user_topic=None):
     if user_topic:
         low = user_topic.lower()
         tpl = 'stairs' if re.search(r'\bvs\b.*\bvs\b|mindset|discipline|talent|ego|fear|comfort', low) and not re.search(r'\$|money|salary|pay', low) else 'split'
@@ -135,8 +153,33 @@ def make_script(st, iid, notes=None):
     it.update(script=ep, stage='make', script_model=model)
     shutil.rmtree(os.path.join(WORK, iid), ignore_errors=True)
 
+def make_scene(st, iid):
+    it = st['items'][iid]; d = os.path.join(WORK, iid); os.makedirs(d, exist_ok=True)
+    if SCENES not in sys.path: sys.path.insert(0, SCENES)
+    import sk
+    meta = sk.load(it['scene']).META
+    it['topic'] = meta['topic']; it['script'] = {'yt_title': meta['yt_title'], 'description': meta['description'], 'tags': meta['tags'], 'lines': []}
+    log('render scene', it['scene']); res = None
+    for attempt in range(2):
+        try: res = sk.render(it['scene'], d); break
+        except Exception as e: log('render failed:', str(e)[:300])
+    if res is None:
+        it['render_fail'] = it.get('render_fail', 0) + 1
+        if it['render_fail'] >= 3: it['stage'] = 'dropped'; say(st, f"⚠️ Scene {it['scene']} would not render. Skipped it.")
+        return
+    it.update(stage='preview', video=res['voice'], video_clean=res['clean'], duration=round(res['seconds'], 1))
+    try: it['video_url'] = publish.public_url(res['voice'], f'tl_{iid}_v.mp4'); it['clean_url'] = it['video_url']
+    except Exception as e: log('could not store video:', str(e)[:200])
+    if DRAFT: it['stage'] = 'approved'; return
+    cap = f"🎬 {meta['yt_title']}  ({int(res['seconds'])}s)\nPost it? It goes out at the next free slot."
+    rows = [[('🚀 Post', f'post:{iid}'), ('🗑 Drop', f'drop:{iid}')]]
+    try: it['tg_msg'] = (tg.send_video(st['tg_chat'], res['voice'], cap, rows) or {}).get('message_id')
+    except Exception as e: log('preview send failed:', str(e)[:200]); say(st, cap, rows)
+
 def make_video(st, iid):
-    it = st['items'][iid]; ep = it['script']
+    it = st['items'][iid]
+    if it.get('scene'): return make_scene(st, iid)
+    ep = it['script']
     d = os.path.join(WORK, iid); os.makedirs(d, exist_ok=True)
     ep_path = os.path.join(d, 'ep.json'); json.dump(ep, open(ep_path, 'w'), indent=1, ensure_ascii=False)
     vo = os.path.join(d, 'vo')
@@ -252,8 +295,8 @@ def handle(st, ev):
             if iid: say(st, f"✍️ Making a new video: {st['items'][iid]['topic']}")
         elif txt.startswith('/topic'):
             t = txt[len('/topic'):].strip()
-            if t: pick_topic(st, t); say(st, f"✍️ Making your topic: {t}")
-            else: say(st, 'Write it like: /topic Same salary: car loan vs used car')
+            iid = pick_topic(st)
+            if iid: say(st, f"✍️ Videos now come from the scene list (each one a new world). Making the next one: {st['items'][iid]['scene']}")
         elif txt.startswith('/help') or txt.startswith('/start'): say(st, HELP)
         elif txt.startswith('/tiktok') and 'code=' not in txt:
             if not tiktok.enabled(): say(st, 'TikTok is not set up yet (TT_CLIENT_SECRET secret missing).')

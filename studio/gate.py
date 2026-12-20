@@ -27,7 +27,9 @@ if not st.get('paused') and st.get('tg_chat'):
         bd = (now + dt.timedelta(hours=6)).date()
         made = sum(1 for v in (st.get('items') or {}).values() if v.get('created') and v.get('stage') != 'dropped'
                    and (dt.datetime.fromisoformat(v['created']) + dt.timedelta(hours=6)).date() == bd)
-        if not any(s in ('need_script', 'make', 'preview', 'approved') for s in stages) and made < cfg.get('per_day', len(cfg['slots_utc'])): work, why = True, 'next video'
+        order = json.load(open(os.path.join(ROOT, 'studio', 'scenes', 'order.json')))
+        scenes_left = any(x not in st.get('scenes_used', []) for x in order)
+        if scenes_left and not any(s in ('need_script', 'make', 'preview', 'approved') for s in stages) and made < cfg.get('per_day', len(cfg['slots_utc'])): work, why = True, 'next video'
     else:
         slot = current_slot()
         if slot and slot not in st.get('slots_done', []) and 'approved' in stages: work, why = True, 'post time'
