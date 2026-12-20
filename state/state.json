@@ -1035,7 +1035,7 @@
    "last_error": "tiktok: tiktok init: spam_risk_too_many_pending_share spam_risk_too_many_pending_share"
   },
   "20261220180904": {
-   "stage": "approved",
+   "stage": "done",
    "topic": "Discipline vs Craving: 365 nights at the fridge",
    "kind": "scene",
    "template": "scene",
@@ -1060,7 +1060,13 @@
    "thumb": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261220180904/thumb.png",
    "duration": 36.0,
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261220180904_v.mp4",
-   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261220180904_v.mp4"
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261220180904_v.mp4",
+   "posted": {
+    "youtube": "uudL87zgSc8",
+    "facebook": "3120165218343281",
+    "tiktok": "v_inbox_file~v2.7721452243156830215"
+   },
+   "fb_vid": "3120165218343281"
   }
  },
  "used_topics": [
@@ -1200,17 +1206,27 @@
    "at": "2026-12-20T05:19:06.748375+00:00",
    "youtube": "jYTW5qKU2sk",
    "facebook": "2408638846552868"
+  },
+  {
+   "id": "20261220180904",
+   "topic": "Discipline vs Craving: 365 nights at the fridge",
+   "kind": "scene",
+   "title": "Discipline vs Craving: 365 Nights at the Fridge 🍕",
+   "at": "2026-12-20T18:19:35.693333+00:00",
+   "youtube": "uudL87zgSc8",
+   "facebook": "3120165218343281",
+   "tiktok": "v_inbox_file~v2.7721452243156830215"
   }
  ],
  "paused": false,
  "turn": 13,
- "last_post_at": "2026-12-20T05:19:06.748354+00:00",
+ "last_post_at": "2026-12-20T18:19:35.693318+00:00",
  "slots_done": [
   "2026-12-18T13",
   "2026-12-18T17",
   "2026-12-19T00"
  ],
- "tt_rt": "3XOxr2N5gP1fO1X85TP_cLnoQ12Q5r7EaH2vxVej--kw9vnZwl9gLD00J7pgxtPwidSz_WnuNarg6Sm7iHrbHKnfUfytI-U0LuQ4RrgQDALWDqDqBNiloeulYHarzb6PHzmrF-lbtQljabqObfzc5VjYYX2YdYKm",
+ "tt_rt": "p4PVtubNJhq8aNQ-dIQzIg_y1HNRVCKTM4TUaElZBjSDZ8u-Vf-S1KnDgVgpYPMxY6WxuJZt3EHHaooVyajdBJ1ubes5EFM187ttUnjpQif-0PU_GKXI3Zvn_I9mGoS4jfHOzdP0wHycxwG3M8kIeAyA_PK2IR9U",
  "tt_open_id": "-000-4V78CNQxVzWWjNH5Z2oMTFphYAJIUmF",
  "last_tpl": "valley",
  "fb_resched_done": true,
