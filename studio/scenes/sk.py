@@ -152,15 +152,16 @@ def stand(x, fy, t, arms='side', s=1.0, face=1, breathe=True):
 def walk(x, fy, t, s=1.0, face=1, speed=1.8, carry=None, lean=0.05):
     ph = t * speed * math.pi; sw = math.cos(ph)
     hip = (x, fy - LEG * 0.95 * s + 4 * abs(math.sin(ph)) * s)
-    feet = [(x - 26 * sw * s, fy - 10 * max(0, math.sin(ph)) * s), (x + 26 * sw * s, fy - 10 * max(0, -math.sin(ph)) * s)]
+    # a lifted foot always swings forward (the way he faces); the planted one slides back under the body
+    feet = [(x - face * 26 * sw * s, fy - 10 * max(0, math.sin(ph)) * s), (x + face * 26 * sw * s, fy - 10 * max(0, -math.sin(ph)) * s)]
     if carry: hands = carry
-    else: hands = [(x + 28 * sw * s, hip[1] - 10 * s), (x - 28 * sw * s, hip[1] - 10 * s)]
+    else: hands = [(x + face * 28 * sw * s, hip[1] - 10 * s), (x - face * 28 * sw * s, hip[1] - 10 * s)]
     return hip, lean * face, hands, feet
 
 def run(x, fy, t, s=1.0, face=1, speed=3.2):
     ph = t * speed * math.pi; sw = math.cos(ph)
     hip = (x, fy - LEG * 0.88 * s + 8 * abs(math.sin(ph)) * s)
-    feet = [(x + face * 40 * sw * s, fy - 26 * max(0, math.sin(ph)) * s), (x - face * 40 * sw * s, fy - 26 * max(0, -math.sin(ph)) * s)]
+    feet = [(x - face * 40 * sw * s, fy - 26 * max(0, math.sin(ph)) * s), (x + face * 40 * sw * s, fy - 26 * max(0, -math.sin(ph)) * s)]
     hands = [(x - face * 40 * sw * s, hip[1] - 40 * s), (x + face * 40 * sw * s, hip[1] - 40 * s)]
     return hip, 0.25 * face, hands, feet
 
