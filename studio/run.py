@@ -183,6 +183,18 @@ def do_thumbs(st):
         left.append(t)
     st['thumb_todo'] = left
 
+def cover_file(it):
+    """the cover made with the video; the runner's disk is new each run, so draw it again (same look) if it is gone"""
+    th = it.get('thumb')
+    if it.get('scene') and (not th or not os.path.exists(th)):
+        try:
+            if SCENES not in sys.path: sys.path.insert(0, SCENES)
+            import sk
+            th = th or os.path.join(WORK, it['scene'] + '_cover.png'); os.makedirs(os.path.dirname(th), exist_ok=True)
+            look = it.get('thumb_look') or 'frame'; sk.COVERS[look](sk.load(it['scene']), th); it['thumb_look'] = look
+        except Exception as e: log('cover redraw failed:', str(e)[:200])
+    return th
+
 def make_scene(st, iid):
     it = st['items'][iid]; d = os.path.join(WORK, iid); os.makedirs(d, exist_ok=True)
     if SCENES not in sys.path: sys.path.insert(0, SCENES)
@@ -254,7 +266,7 @@ def publish_item(st, iid):
     title = ep.get('yt_title', it['topic'])[:88] + ' #shorts'
     desc = ep.get('description', '') + '\n\n#oneyearclub #money #mindset #habits #shorts'
     if publish.yt_enabled() and 'youtube' not in res:
-        try: res['youtube'] = publish.yt_upload(it['video'], title, desc, ep.get('tags', []), privacy='private' if DRAFT else 'public'); log('youtube', res['youtube']); queue_thumb(st, iid, res['youtube'], it.get('thumb'), ep.get('yt_title', ''))
+        try: res['youtube'] = publish.yt_upload(it['video'], title, desc, ep.get('tags', []), privacy='private' if DRAFT else 'public'); log('youtube', res['youtube']); queue_thumb(st, iid, res['youtube'], cover_file(it), ep.get('yt_title', ''))
         except Exception as e: log('youtube failed:', str(e)[:300])
     if publish.fb_enabled() and 'facebook' not in res:
         try: res['facebook'] = publish.fb_reel(it['video_clean'] if ok_c else it['video'], ep.get('yt_title', '') + '\n\n' + desc, memo=it, draft=DRAFT); log('facebook', res['facebook'])
