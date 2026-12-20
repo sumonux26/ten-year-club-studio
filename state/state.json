@@ -1066,7 +1066,8 @@
     "facebook": "3120165218343281",
     "tiktok": "v_inbox_file~v2.7721452243156830215"
    },
-   "fb_vid": "3120165218343281"
+   "fb_vid": "3120165218343281",
+   "thumb_look": "split"
   }
  },
  "used_topics": [
@@ -1252,5 +1253,14 @@
  },
  "scenes_used": [
   "fridge"
+ ],
+ "thumb_todo": [
+  {
+   "vid": "uudL87zgSc8",
+   "url": "https://raw.githubusercontent.com/sumonux26/ten-year-club-studio/main/assets/thumbs/uudL87zgSc8.jpg",
+   "at": "2026-12-20T00:00:00+00:00",
+   "tries": 0,
+   "title": "Discipline vs Craving: 365 Nights at the Fridge 🍕"
+  }
  ]
 }
