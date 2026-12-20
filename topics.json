@@ -30,12 +30,6 @@
   "topic": "Same savings: big wedding party vs house down payment"
  },
  {
-  "id": "same-salary-a-trip-every-year-vs-saving-for-a-ho",
-  "kind": "money",
-  "template": "split",
-  "topic": "Same salary: a trip every year vs saving for a home"
- },
- {
   "id": "daily-coffee-out-vs-investing-the-coffee-money",
   "kind": "money",
   "template": "split",
@@ -52,12 +46,6 @@
   "kind": "money",
   "template": "split",
   "topic": "Emergency fund vs no emergency fund (then a hospital bill)"
- },
- {
-  "id": "new-phone-every-year-vs-every-four-years",
-  "kind": "money",
-  "template": "split",
-  "topic": "New phone every year vs every four years"
  },
  {
   "id": "buy-now-pay-later-vs-waiting-three-months",
