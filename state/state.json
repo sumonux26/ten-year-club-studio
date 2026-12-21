@@ -1070,7 +1070,7 @@
    "thumb_look": "split"
   },
   "20261221180908": {
-   "stage": "approved",
+   "stage": "done",
    "topic": "Motivation vs Ego vs Discipline: one year in the gym",
    "kind": "scene",
    "template": "scene",
@@ -1096,7 +1096,13 @@
    "duration": 38.6,
    "thumb_look": "zoom",
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261221180908_v.mp4",
-   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261221180908_v.mp4"
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261221180908_v.mp4",
+   "posted": {
+    "youtube": "bmujtMQCu-4",
+    "facebook": "997579943148453",
+    "tiktok": "v_inbox_file~v2.7721824216610293767"
+   },
+   "fb_vid": "997579943148453"
   }
  },
  "used_topics": [
@@ -1246,17 +1252,27 @@
    "youtube": "uudL87zgSc8",
    "facebook": "3120165218343281",
    "tiktok": "v_inbox_file~v2.7721452243156830215"
+  },
+  {
+   "id": "20261221180908",
+   "topic": "Motivation vs Ego vs Discipline: one year in the gym",
+   "kind": "scene",
+   "title": "Motivation vs Ego vs Discipline: 1 Year in the Gym 🏋️",
+   "at": "2026-12-21T18:24:34.373928+00:00",
+   "youtube": "bmujtMQCu-4",
+   "facebook": "997579943148453",
+   "tiktok": "v_inbox_file~v2.7721824216610293767"
   }
  ],
  "paused": false,
  "turn": 13,
- "last_post_at": "2026-12-20T18:19:35.693318+00:00",
+ "last_post_at": "2026-12-21T18:24:34.373910+00:00",
  "slots_done": [
   "2026-12-18T13",
   "2026-12-18T17",
   "2026-12-19T00"
  ],
- "tt_rt": "p4PVtubNJhq8aNQ-dIQzIg_y1HNRVCKTM4TUaElZBjSDZ8u-Vf-S1KnDgVgpYPMxY6WxuJZt3EHHaooVyajdBJ1ubes5EFM187ttUnjpQif-0PU_GKXI3Zvn_I9mGoS4jfHOzdP0wHycxwG3M8kIeAyA_PK2IR9U",
+ "tt_rt": "umBiZgn9XAkgQd_RSWahD-QCrSUZSOWwF-yuk41jHiWVa30_1sYcR4WdJ5qaKkgiyU0AmmZhrJ9anRsiThdUvi6nNl8ZhlvJQJ-cGqxsaSgaZU6iFeWA_TQCEHTU0OwDQ24zdm4AZXPF4uPCze5gHWTYBGTfrUjy",
  "tt_open_id": "-000-4V78CNQxVzWWjNH5Z2oMTFphYAJIUmF",
  "last_tpl": "valley",
  "fb_resched_done": true,
@@ -1284,5 +1300,13 @@
   "fridge",
   "gym"
  ],
- "thumb_todo": []
+ "thumb_todo": [
+  {
+   "vid": "bmujtMQCu-4",
+   "url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/th_20261221180908.jpg",
+   "at": "2026-12-21T18:23:51.327661+00:00",
+   "tries": 0,
+   "title": "Motivation vs Ego vs Discipline: 1 Year in the Gym 🏋️"
+  }
+ ]
 }
