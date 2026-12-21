@@ -1068,6 +1068,35 @@
    },
    "fb_vid": "3120165218343281",
    "thumb_look": "split"
+  },
+  "20261221180908": {
+   "stage": "approved",
+   "topic": "Motivation vs Ego vs Discipline: one year in the gym",
+   "kind": "scene",
+   "template": "scene",
+   "scene": "gym",
+   "created": "2026-12-21T18:09:08.661763+00:00",
+   "script": {
+    "yt_title": "Motivation vs Ego vs Discipline: 1 Year in the Gym 🏋️",
+    "description": "Three new members on January 1st. One went all in, one lifted too heavy, one went light and slow every week. Watch who walks in again next January. Comment 1, 2 or 3.",
+    "tags": [
+     "one year challenge",
+     "gym",
+     "motivation",
+     "discipline",
+     "stickman",
+     "animation",
+     "fitness"
+    ],
+    "lines": []
+   },
+   "video": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261221180908/video_scene.mp4",
+   "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261221180908/video_scene.mp4",
+   "thumb": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261221180908/cover.png",
+   "duration": 38.6,
+   "thumb_look": "zoom",
+   "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261221180908_v.mp4",
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261221180908_v.mp4"
   }
  },
  "used_topics": [
@@ -1252,7 +1281,8 @@
   "music": 1
  },
  "scenes_used": [
-  "fridge"
+  "fridge",
+  "gym"
  ],
  "thumb_todo": []
 }
