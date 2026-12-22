@@ -1103,6 +1103,35 @@
     "tiktok": "v_inbox_file~v2.7721824216610293767"
    },
    "fb_vid": "997579943148453"
+  },
+  "20261222180859": {
+   "stage": "approved",
+   "topic": "Scroller vs Reader: 3 hours of reels vs 10 pages a night for 1 year",
+   "kind": "scene",
+   "template": "scene",
+   "scene": "reader",
+   "created": "2026-12-22T18:08:59.781811+00:00",
+   "script": {
+    "yt_title": "Scroller vs Reader: 1 Year of Nights 📱📖",
+    "description": "Same bedtime. One scrolled \"just 5 minutes\" every night, one read 10 pages. After 365 nights: 1,095 hours vs 12 books. Comment 1 or 2.",
+    "tags": [
+     "one year challenge",
+     "screen time",
+     "reading",
+     "habits",
+     "stickman",
+     "animation",
+     "self improvement"
+    ],
+    "lines": []
+   },
+   "video": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261222180859/video_scene.mp4",
+   "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261222180859/video_scene.mp4",
+   "thumb": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261222180859/cover.png",
+   "duration": 35.0,
+   "thumb_look": "frame",
+   "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261222180859_v.mp4",
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261222180859_v.mp4"
   }
  },
  "used_topics": [
@@ -1298,7 +1327,8 @@
  },
  "scenes_used": [
   "fridge",
-  "gym"
+  "gym",
+  "reader"
  ],
  "thumb_todo": []
 }
