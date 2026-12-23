@@ -1138,6 +1138,35 @@
     "tiktok": "v_inbox_file~v2.7722194168814176308"
    },
    "fb_vid": "2461397670933583"
+  },
+  "20261223180853": {
+   "stage": "approved",
+   "topic": "They laughed at day 1: a one year couch-to-5K story",
+   "kind": "scene",
+   "template": "scene",
+   "scene": "laughed",
+   "created": "2026-12-23T18:08:53.490462+00:00",
+   "script": {
+    "yt_title": "They Laughed at Day 1. Then Day 365 Happened 🏃",
+    "description": "Day 1 he could run 40 seconds and his friend laughed. Run 1 minute, walk 2. Knee pain on day 250. Day 365: a 5K, no stops. Watch what the friend asks at the end. Comment DAY 1 if you are starting.",
+    "tags": [
+     "one year challenge",
+     "running",
+     "couch to 5k",
+     "they laughed",
+     "stickman",
+     "animation",
+     "motivation"
+    ],
+    "lines": []
+   },
+   "video": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261223180853/video_scene.mp4",
+   "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261223180853/video_scene.mp4",
+   "thumb": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261223180853/cover.png",
+   "duration": 35.4,
+   "thumb_look": "split",
+   "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261223180853_v.mp4",
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261223180853_v.mp4"
   }
  },
  "used_topics": [
@@ -1344,7 +1373,8 @@
  "scenes_used": [
   "fridge",
   "gym",
-  "reader"
+  "reader",
+  "laughed"
  ],
  "thumb_todo": []
 }
