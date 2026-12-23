@@ -1140,7 +1140,7 @@
    "fb_vid": "2461397670933583"
   },
   "20261223180853": {
-   "stage": "approved",
+   "stage": "done",
    "topic": "They laughed at day 1: a one year couch-to-5K story",
    "kind": "scene",
    "template": "scene",
@@ -1166,7 +1166,13 @@
    "duration": 35.4,
    "thumb_look": "split",
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261223180853_v.mp4",
-   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261223180853_v.mp4"
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261223180853_v.mp4",
+   "posted": {
+    "youtube": "LWWFQyEIcb8",
+    "facebook": "2431760034263963",
+    "tiktok": "v_inbox_file~v2.7722565566803920948"
+   },
+   "fb_vid": "2431760034263963"
   }
  },
  "used_topics": [
@@ -1336,17 +1342,27 @@
    "youtube": "5nBkHMnP02U",
    "facebook": "2461397670933583",
    "tiktok": "v_inbox_file~v2.7722194168814176308"
+  },
+  {
+   "id": "20261223180853",
+   "topic": "They laughed at day 1: a one year couch-to-5K story",
+   "kind": "scene",
+   "title": "They Laughed at Day 1. Then Day 365 Happened 🏃",
+   "at": "2026-12-23T18:20:21.079321+00:00",
+   "youtube": "LWWFQyEIcb8",
+   "facebook": "2431760034263963",
+   "tiktok": "v_inbox_file~v2.7722565566803920948"
   }
  ],
  "paused": false,
  "turn": 13,
- "last_post_at": "2026-12-22T18:19:24.296184+00:00",
+ "last_post_at": "2026-12-23T18:20:21.079304+00:00",
  "slots_done": [
   "2026-12-18T13",
   "2026-12-18T17",
   "2026-12-19T00"
  ],
- "tt_rt": "0DM8nFjAWcNCW1CtSqGmJ1bnDK6bMd5Ot_P81xCLrqAvqIuR0EFpK4G0vsoVoeN7VIYa3q3xL9xWadnLwl2YlP7Wa_jF68BGsJjveh2xOheZjk4u7EfG6ex3lepyN4J0KtgfLwICZnCQfctUn5vHfGfbYXL0mZGu",
+ "tt_rt": "kv5HMXc1phA0XKcRWfB_P-3CTT9VyJBKj5Wjmi3oK6CW1RClEocSywR3aWl4dt7XI63hRi_wJxFZLBp3S63pD6j6wwbNTowMPEItuMf8V_4oAOeJzfX15dlR3ZYFpC-hkM9WHlQUf8nxWLG0A4LEw8FI3x-QCsHg",
  "tt_open_id": "-000-4V78CNQxVzWWjNH5Z2oMTFphYAJIUmF",
  "last_tpl": "valley",
  "fb_resched_done": true,
@@ -1376,5 +1392,13 @@
   "reader",
   "laughed"
  ],
- "thumb_todo": []
+ "thumb_todo": [
+  {
+   "vid": "LWWFQyEIcb8",
+   "url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/th_20261223180853.jpg",
+   "at": "2026-12-23T18:19:44.641228+00:00",
+   "tries": 0,
+   "title": "They Laughed at Day 1. Then Day 365 Happened 🏃"
+  }
+ ]
 }
