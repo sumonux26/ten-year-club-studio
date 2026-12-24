@@ -1173,6 +1173,35 @@
     "tiktok": "v_inbox_file~v2.7722565566803920948"
    },
    "fb_vid": "2431760034263963"
+  },
+  "20261224180900": {
+   "stage": "approved",
+   "topic": "Three learners: who speaks English in 1 year?",
+   "kind": "scene",
+   "template": "scene",
+   "scene": "english",
+   "created": "2026-12-24T18:09:00.859023+00:00",
+   "script": {
+    "yt_title": "Who speaks English in 1 year? 🗣️",
+    "description": "Three people, one language, one year. App Guy keeps a 7-day streak, Daily learns 10 words a day, Shy knows the words but never speaks. Who speaks English after 365 days? Comment 1, 2 or 3.",
+    "tags": [
+     "one year challenge",
+     "learn english",
+     "consistency",
+     "stickman",
+     "animation",
+     "self improvement",
+     "discipline"
+    ],
+    "lines": []
+   },
+   "video": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261224180900/video_scene.mp4",
+   "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261224180900/video_scene.mp4",
+   "thumb": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261224180900/cover.png",
+   "duration": 30.0,
+   "thumb_look": "zoom",
+   "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261224180900_v.mp4",
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261224180900_v.mp4"
   }
  },
  "used_topics": [
@@ -1390,7 +1419,8 @@
   "fridge",
   "gym",
   "reader",
-  "laughed"
+  "laughed",
+  "english"
  ],
  "thumb_todo": []
 }
