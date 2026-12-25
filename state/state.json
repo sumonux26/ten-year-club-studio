@@ -1210,7 +1210,7 @@
    "fb_vid": "2298697241036585"
   },
   "20261225180935": {
-   "stage": "approved",
+   "stage": "done",
    "topic": "Motivation vs Discipline vs Ego: 365 days on the wire",
    "kind": "scene",
    "template": "scene",
@@ -1236,7 +1236,13 @@
    "duration": 30.0,
    "thumb_look": "frame",
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261225180935_v.mp4",
-   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261225180935_v.mp4"
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261225180935_v.mp4",
+   "posted": {
+    "youtube": "F0yfd_hqw2A",
+    "facebook": "4670066326599516",
+    "tiktok": "v_inbox_file~v2.7723305827553150997"
+   },
+   "fb_vid": "4670066326599516"
   }
  },
  "used_topics": [
@@ -1426,17 +1432,27 @@
    "youtube": "LVQPGQYSLxo",
    "facebook": "2298697241036585",
    "tiktok": "v_inbox_file~v2.7722936256971327508"
+  },
+  {
+   "id": "20261225180935",
+   "topic": "Motivation vs Discipline vs Ego: 365 days on the wire",
+   "kind": "scene",
+   "title": "Motivation vs Discipline vs Ego: 365 Days on the Wire 🌃",
+   "at": "2026-12-25T18:19:39.568239+00:00",
+   "youtube": "F0yfd_hqw2A",
+   "facebook": "4670066326599516",
+   "tiktok": "v_inbox_file~v2.7723305827553150997"
   }
  ],
  "paused": false,
  "turn": 13,
- "last_post_at": "2026-12-24T18:19:45.162113+00:00",
+ "last_post_at": "2026-12-25T18:19:39.568223+00:00",
  "slots_done": [
   "2026-12-18T13",
   "2026-12-18T17",
   "2026-12-19T00"
  ],
- "tt_rt": "AmXZt_LQ-cRohrrHcKaOlUop97rz6uZiFREAtfQ7SSbKSu8g9suNZ4hHNtJQ9kvY2DmhdR30023XRAOnEw61965rH5QHFUehR8VTL3jQBt6HGQbLx4ECQPuTfxDt3SwesOzLNtJCW37bo5q6ME2wGfQMDG7mpnbz",
+ "tt_rt": "r5niRBcartL-JPd6lFy3yIbvAlpbU-S-SMAECURGG_9UqPCeuz9IBS5nVR4dTicX2fcmEZjbiImJfqsELGK6eCbsAPtLE9iuUvdpV9TkqTJgXpn6lQQ-9kBF_ygywnjk8uiEoqyiOM7yzmDkjqPkefGGN3c0fiq-",
  "tt_open_id": "-000-4V78CNQxVzWWjNH5Z2oMTFphYAJIUmF",
  "last_tpl": "valley",
  "fb_resched_done": true,
@@ -1468,5 +1484,13 @@
   "english",
   "wire"
  ],
- "thumb_todo": []
+ "thumb_todo": [
+  {
+   "vid": "F0yfd_hqw2A",
+   "url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/th_20261225180935.jpg",
+   "at": "2026-12-25T18:18:59.925289+00:00",
+   "tries": 0,
+   "title": "Motivation vs Discipline vs Ego: 365 Days on the Wire 🌃"
+  }
+ ]
 }
