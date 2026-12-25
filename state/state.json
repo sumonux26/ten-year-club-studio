@@ -1208,6 +1208,35 @@
     "tiktok": "v_inbox_file~v2.7722936256971327508"
    },
    "fb_vid": "2298697241036585"
+  },
+  "20261225180935": {
+   "stage": "approved",
+   "topic": "Motivation vs Discipline vs Ego: 365 days on the wire",
+   "kind": "scene",
+   "template": "scene",
+   "scene": "wire",
+   "created": "2026-12-25T18:09:35.280146+00:00",
+   "script": {
+    "yt_title": "Motivation vs Discipline vs Ego: 365 Days on the Wire 🌃",
+    "description": "Three tightropes, one year. Motivation runs out fast, Discipline takes one small step a day, Ego shows off with no pole. Who crosses, and what happens to the one who falls? Comment 1, 2 or 3.",
+    "tags": [
+     "one year challenge",
+     "motivation vs discipline",
+     "ego",
+     "stickman",
+     "animation",
+     "mindset",
+     "self improvement"
+    ],
+    "lines": []
+   },
+   "video": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261225180935/video_scene.mp4",
+   "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261225180935/video_scene.mp4",
+   "thumb": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261225180935/cover.png",
+   "duration": 30.0,
+   "thumb_look": "frame",
+   "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261225180935_v.mp4",
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261225180935_v.mp4"
   }
  },
  "used_topics": [
@@ -1436,7 +1465,8 @@
   "gym",
   "reader",
   "laughed",
-  "english"
+  "english",
+  "wire"
  ],
  "thumb_todo": []
 }
