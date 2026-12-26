@@ -1245,7 +1245,7 @@
    "fb_vid": "4670066326599516"
   },
   "20261226180904": {
-   "stage": "approved",
+   "stage": "done",
    "topic": "One seed each: who grows a tree in 1 year?",
    "kind": "scene",
    "template": "scene",
@@ -1271,7 +1271,13 @@
    "duration": 28.5,
    "thumb_look": "split",
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261226180904_v.mp4",
-   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261226180904_v.mp4"
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261226180904_v.mp4",
+   "posted": {
+    "youtube": "Q3FEQZ6TBCo",
+    "facebook": "1162797113303811",
+    "tiktok": "v_inbox_file~v2.7723678419439077397"
+   },
+   "fb_vid": "1162797113303811"
   }
  },
  "used_topics": [
@@ -1471,17 +1477,27 @@
    "youtube": "F0yfd_hqw2A",
    "facebook": "4670066326599516",
    "tiktok": "v_inbox_file~v2.7723305827553150997"
+  },
+  {
+   "id": "20261226180904",
+   "topic": "One seed each: who grows a tree in 1 year?",
+   "kind": "scene",
+   "title": "Who grows a tree in 1 year? 🌳",
+   "at": "2026-12-26T18:20:09.443348+00:00",
+   "youtube": "Q3FEQZ6TBCo",
+   "facebook": "1162797113303811",
+   "tiktok": "v_inbox_file~v2.7723678419439077397"
   }
  ],
  "paused": false,
  "turn": 13,
- "last_post_at": "2026-12-25T18:19:39.568223+00:00",
+ "last_post_at": "2026-12-26T18:20:09.443327+00:00",
  "slots_done": [
   "2026-12-18T13",
   "2026-12-18T17",
   "2026-12-19T00"
  ],
- "tt_rt": "r5niRBcartL-JPd6lFy3yIbvAlpbU-S-SMAECURGG_9UqPCeuz9IBS5nVR4dTicX2fcmEZjbiImJfqsELGK6eCbsAPtLE9iuUvdpV9TkqTJgXpn6lQQ-9kBF_ygywnjk8uiEoqyiOM7yzmDkjqPkefGGN3c0fiq-",
+ "tt_rt": "cDGvhbt3187ToLrzVUXv-VeGAcKI7aEtY5ZmIQnyDOiaJl9wZaC_sCaEysPk0DaYbCzvztpLHFOSrM4MLdjswrdXAapWN-x_1aKbqzdy835kzuWwwiPStWtfhBiEegf2sC9l-Q1-mYo07n1fLYCtSzakmx3lWDP6",
  "tt_open_id": "-000-4V78CNQxVzWWjNH5Z2oMTFphYAJIUmF",
  "last_tpl": "valley",
  "fb_resched_done": true,
@@ -1514,5 +1530,13 @@
   "wire",
   "tree"
  ],
- "thumb_todo": []
+ "thumb_todo": [
+  {
+   "vid": "Q3FEQZ6TBCo",
+   "url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/th_20261226180904.jpg",
+   "at": "2026-12-26T18:19:33.125520+00:00",
+   "tries": 0,
+   "title": "Who grows a tree in 1 year? 🌳"
+  }
+ ]
 }
