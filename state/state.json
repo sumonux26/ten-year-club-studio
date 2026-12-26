@@ -1243,6 +1243,35 @@
     "tiktok": "v_inbox_file~v2.7723305827553150997"
    },
    "fb_vid": "4670066326599516"
+  },
+  "20261226180904": {
+   "stage": "approved",
+   "topic": "One seed each: who grows a tree in 1 year?",
+   "kind": "scene",
+   "template": "scene",
+   "scene": "tree",
+   "created": "2026-12-26T18:09:04.549046+00:00",
+   "script": {
+    "yt_title": "Who grows a tree in 1 year? 🌳",
+    "description": "Three people, three seeds, one year. Hype goes all in for a week, Patience waters a little every day, Doubt never plants. Who has a tree after 365 days? Comment 1, 2 or 3.",
+    "tags": [
+     "one year challenge",
+     "patience",
+     "consistency",
+     "stickman",
+     "animation",
+     "growth",
+     "mindset"
+    ],
+    "lines": []
+   },
+   "video": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261226180904/video_scene.mp4",
+   "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261226180904/video_scene.mp4",
+   "thumb": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261226180904/cover.png",
+   "duration": 28.5,
+   "thumb_look": "split",
+   "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261226180904_v.mp4",
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261226180904_v.mp4"
   }
  },
  "used_topics": [
@@ -1482,7 +1511,8 @@
   "reader",
   "laughed",
   "english",
-  "wire"
+  "wire",
+  "tree"
  ],
  "thumb_todo": []
 }
