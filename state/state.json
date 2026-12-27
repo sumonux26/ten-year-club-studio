@@ -1280,7 +1280,7 @@
    "fb_vid": "1162797113303811"
   },
   "20261227180902": {
-   "stage": "approved",
+   "stage": "done",
    "topic": "Genius vs Steady vs Crammer: who tops the final in 1 year?",
    "kind": "scene",
    "template": "scene",
@@ -1306,7 +1306,13 @@
    "duration": 30.0,
    "thumb_look": "zoom",
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261227180902_v.mp4",
-   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261227180902_v.mp4"
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261227180902_v.mp4",
+   "posted": {
+    "youtube": "3nF8OZLv0yA",
+    "facebook": "30961382270116842",
+    "tiktok": "v_inbox_file~v2.7724049728266307591"
+   },
+   "fb_vid": "30961382270116842"
   }
  },
  "used_topics": [
@@ -1516,17 +1522,27 @@
    "youtube": "Q3FEQZ6TBCo",
    "facebook": "1162797113303811",
    "tiktok": "v_inbox_file~v2.7723678419439077397"
+  },
+  {
+   "id": "20261227180902",
+   "topic": "Genius vs Steady vs Crammer: who tops the final in 1 year?",
+   "kind": "scene",
+   "title": "Genius vs Steady vs Crammer: Who Tops the Final? 📚",
+   "at": "2026-12-27T18:19:31.248980+00:00",
+   "youtube": "3nF8OZLv0yA",
+   "facebook": "30961382270116842",
+   "tiktok": "v_inbox_file~v2.7724049728266307591"
   }
  ],
  "paused": false,
  "turn": 13,
- "last_post_at": "2026-12-26T18:20:09.443327+00:00",
+ "last_post_at": "2026-12-27T18:19:31.248965+00:00",
  "slots_done": [
   "2026-12-18T13",
   "2026-12-18T17",
   "2026-12-19T00"
  ],
- "tt_rt": "cDGvhbt3187ToLrzVUXv-VeGAcKI7aEtY5ZmIQnyDOiaJl9wZaC_sCaEysPk0DaYbCzvztpLHFOSrM4MLdjswrdXAapWN-x_1aKbqzdy835kzuWwwiPStWtfhBiEegf2sC9l-Q1-mYo07n1fLYCtSzakmx3lWDP6",
+ "tt_rt": "zw02ynmIAjK-tPv_axcCls99jHZ5rApjnoy4kfz0qCI1T1gjBEqBwPog8O_IW9GbCqryrJU8xvAno4LoHBrZs-4_86EXEsvGpvgX5o8E0waMmgH3xdEOyc5MppdvRcWV3CYnTVOAPxO3MrQ1-ykvg_FxRpLiG0zn",
  "tt_open_id": "-000-4V78CNQxVzWWjNH5Z2oMTFphYAJIUmF",
  "last_tpl": "valley",
  "fb_resched_done": true,
@@ -1560,5 +1576,13 @@
   "tree",
   "exam"
  ],
- "thumb_todo": []
+ "thumb_todo": [
+  {
+   "vid": "3nF8OZLv0yA",
+   "url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/th_20261227180902.jpg",
+   "at": "2026-12-27T18:18:54.940059+00:00",
+   "tries": 0,
+   "title": "Genius vs Steady vs Crammer: Who Tops the Final? 📚"
+  }
+ ]
 }
