@@ -1278,6 +1278,35 @@
     "tiktok": "v_inbox_file~v2.7723678419439077397"
    },
    "fb_vid": "1162797113303811"
+  },
+  "20261227180902": {
+   "stage": "approved",
+   "topic": "Genius vs Steady vs Crammer: who tops the final in 1 year?",
+   "kind": "scene",
+   "template": "scene",
+   "scene": "exam",
+   "created": "2026-12-27T18:09:02.683800+00:00",
+   "script": {
+    "yt_title": "Genius vs Steady vs Crammer: Who Tops the Final? 📚",
+    "description": "One year, one final exam. Genius never studies and leads every mock test, Steady studies one hour a day, Crammer starts the night before. Who tops the final? Comment 1, 2 or 3.",
+    "tags": [
+     "one year challenge",
+     "study habits",
+     "exam",
+     "stickman",
+     "animation",
+     "discipline",
+     "students"
+    ],
+    "lines": []
+   },
+   "video": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261227180902/video_scene.mp4",
+   "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261227180902/video_scene.mp4",
+   "thumb": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261227180902/cover.png",
+   "duration": 30.0,
+   "thumb_look": "zoom",
+   "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261227180902_v.mp4",
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261227180902_v.mp4"
   }
  },
  "used_topics": [
@@ -1528,7 +1557,8 @@
   "laughed",
   "english",
   "wire",
-  "tree"
+  "tree",
+  "exam"
  ],
  "thumb_todo": []
 }
