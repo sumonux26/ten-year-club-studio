@@ -1313,6 +1313,35 @@
     "tiktok": "v_inbox_file~v2.7724049728266307591"
    },
    "fb_vid": "30961382270116842"
+  },
+  "20261228180907": {
+   "stage": "approved",
+   "topic": "Three launch pads: who reaches space in 1 year?",
+   "kind": "scene",
+   "template": "scene",
+   "scene": "rocket",
+   "created": "2026-12-28T18:09:07.221805+00:00",
+   "script": {
+    "yt_title": "Who reaches space in 1 year? 🚀",
+    "description": "Three people, three launch pads, one year. Genius has the perfect plan, Grinder builds one part at a time, Critic leaves comments. Who reaches space after 365 days? Comment 1, 2 or 3.",
+    "tags": [
+     "one year challenge",
+     "work ethic",
+     "consistency",
+     "stickman",
+     "animation",
+     "discipline",
+     "mindset"
+    ],
+    "lines": []
+   },
+   "video": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261228180907/video_scene.mp4",
+   "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261228180907/video_scene.mp4",
+   "thumb": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261228180907/cover.png",
+   "duration": 29.0,
+   "thumb_look": "frame",
+   "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261228180907_v.mp4",
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261228180907_v.mp4"
   }
  },
  "used_topics": [
@@ -1574,7 +1603,8 @@
   "english",
   "wire",
   "tree",
-  "exam"
+  "exam",
+  "rocket"
  ],
  "thumb_todo": []
 }
