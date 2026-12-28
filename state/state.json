@@ -1315,7 +1315,7 @@
    "fb_vid": "30961382270116842"
   },
   "20261228180907": {
-   "stage": "approved",
+   "stage": "done",
    "topic": "Three launch pads: who reaches space in 1 year?",
    "kind": "scene",
    "template": "scene",
@@ -1341,7 +1341,13 @@
    "duration": 29.0,
    "thumb_look": "frame",
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261228180907_v.mp4",
-   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261228180907_v.mp4"
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261228180907_v.mp4",
+   "posted": {
+    "youtube": "Kzj2vo55ou8",
+    "facebook": "1610532017760802",
+    "tiktok": "v_inbox_file~v2.7724420907263035393"
+   },
+   "fb_vid": "1610532017760802"
   }
  },
  "used_topics": [
@@ -1561,17 +1567,27 @@
    "youtube": "3nF8OZLv0yA",
    "facebook": "30961382270116842",
    "tiktok": "v_inbox_file~v2.7724049728266307591"
+  },
+  {
+   "id": "20261228180907",
+   "topic": "Three launch pads: who reaches space in 1 year?",
+   "kind": "scene",
+   "title": "Who reaches space in 1 year? 🚀",
+   "at": "2026-12-28T18:19:44.011871+00:00",
+   "youtube": "Kzj2vo55ou8",
+   "facebook": "1610532017760802",
+   "tiktok": "v_inbox_file~v2.7724420907263035393"
   }
  ],
  "paused": false,
  "turn": 13,
- "last_post_at": "2026-12-27T18:19:31.248965+00:00",
+ "last_post_at": "2026-12-28T18:19:44.011851+00:00",
  "slots_done": [
   "2026-12-18T13",
   "2026-12-18T17",
   "2026-12-19T00"
  ],
- "tt_rt": "zw02ynmIAjK-tPv_axcCls99jHZ5rApjnoy4kfz0qCI1T1gjBEqBwPog8O_IW9GbCqryrJU8xvAno4LoHBrZs-4_86EXEsvGpvgX5o8E0waMmgH3xdEOyc5MppdvRcWV3CYnTVOAPxO3MrQ1-ykvg_FxRpLiG0zn",
+ "tt_rt": "kDPMSI1aKCm3CW32YjlRgCuQWgDH-G-A3t9sYeoRS4sRST-75XXKErc1n_4AA4Y0IUsZa_FxGIgqVou9a_zAFr5nB99_aC-GuEgRBr735UjzEpzgjk4TUPtflrubELhh2Sg6jJHVTCMtZ_17V9_iOYm3wYXn-Wd-",
  "tt_open_id": "-000-4V78CNQxVzWWjNH5Z2oMTFphYAJIUmF",
  "last_tpl": "valley",
  "fb_resched_done": true,
@@ -1606,5 +1622,13 @@
   "exam",
   "rocket"
  ],
- "thumb_todo": []
+ "thumb_todo": [
+  {
+   "vid": "Kzj2vo55ou8",
+   "url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/th_20261228180907.jpg",
+   "at": "2026-12-28T18:19:08.251911+00:00",
+   "tries": 0,
+   "title": "Who reaches space in 1 year? 🚀"
+  }
+ ]
 }
