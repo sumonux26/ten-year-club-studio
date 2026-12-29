@@ -1350,7 +1350,7 @@
    "fb_vid": "1610532017760802"
   },
   "20261229180947": {
-   "stage": "approved",
+   "stage": "done",
    "topic": "Trendy vs Cheap vs Care: who has the busiest shop in 1 year?",
    "kind": "scene",
    "template": "scene",
@@ -1375,7 +1375,14 @@
    "thumb": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261229180947/thumb.png",
    "duration": 30.0,
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261229180947_v.mp4",
-   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261229180947_v.mp4"
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261229180947_v.mp4",
+   "posted": {
+    "youtube": "Owblvmm529Y",
+    "facebook": "2104274856900924",
+    "tiktok": "v_inbox_file~v2.7724791835759970325"
+   },
+   "thumb_look": "frame",
+   "fb_vid": "2104274856900924"
   }
  },
  "used_topics": [
@@ -1605,17 +1612,27 @@
    "youtube": "Kzj2vo55ou8",
    "facebook": "1610532017760802",
    "tiktok": "v_inbox_file~v2.7724420907263035393"
+  },
+  {
+   "id": "20261229180947",
+   "topic": "Trendy vs Cheap vs Care: who has the busiest shop in 1 year?",
+   "kind": "scene",
+   "title": "Trendy vs Cheap vs Care: Who Has the Busiest Shop? 🏪",
+   "at": "2026-12-29T18:19:38.793997+00:00",
+   "youtube": "Owblvmm529Y",
+   "facebook": "2104274856900924",
+   "tiktok": "v_inbox_file~v2.7724791835759970325"
   }
  ],
  "paused": false,
  "turn": 13,
- "last_post_at": "2026-12-28T18:19:44.011851+00:00",
+ "last_post_at": "2026-12-29T18:19:38.793985+00:00",
  "slots_done": [
   "2026-12-18T13",
   "2026-12-18T17",
   "2026-12-19T00"
  ],
- "tt_rt": "kDPMSI1aKCm3CW32YjlRgCuQWgDH-G-A3t9sYeoRS4sRST-75XXKErc1n_4AA4Y0IUsZa_FxGIgqVou9a_zAFr5nB99_aC-GuEgRBr735UjzEpzgjk4TUPtflrubELhh2Sg6jJHVTCMtZ_17V9_iOYm3wYXn-Wd-",
+ "tt_rt": "vTL12k7nnrHi0wbshq5HQBFxfpcMfOy78TsV720XU0EOxuH_5QukpdQDslWCK05DVpRg5HbSDJcSzDHO7EO1-WJ8YCaCL0BnLApVteTne1inzSPE1i_4CCTlD5MesTf_sbqwOmImgVOgC9GYk1-5lYP-Gr5TVS7Y",
  "tt_open_id": "-000-4V78CNQxVzWWjNH5Z2oMTFphYAJIUmF",
  "last_tpl": "valley",
  "fb_resched_done": true,
@@ -1651,5 +1668,13 @@
   "rocket",
   "shops"
  ],
- "thumb_todo": []
+ "thumb_todo": [
+  {
+   "vid": "Owblvmm529Y",
+   "url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/th_20261229180947.jpg",
+   "at": "2026-12-29T18:18:55.054369+00:00",
+   "tries": 0,
+   "title": "Trendy vs Cheap vs Care: Who Has the Busiest Shop? 🏪"
+  }
+ ]
 }
