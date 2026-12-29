@@ -1348,6 +1348,34 @@
     "tiktok": "v_inbox_file~v2.7724420907263035393"
    },
    "fb_vid": "1610532017760802"
+  },
+  "20261229180947": {
+   "stage": "approved",
+   "topic": "Trendy vs Cheap vs Care: who has the busiest shop in 1 year?",
+   "kind": "scene",
+   "template": "scene",
+   "scene": "shops",
+   "created": "2026-12-29T18:09:47.410170+00:00",
+   "script": {
+    "yt_title": "Trendy vs Cheap vs Care: Who Has the Busiest Shop? 🏪",
+    "description": "Three shops on one street, one year. Trendy follows every trend, Cheap keeps cutting prices, Care makes one small thing better every day. Whose queue goes round the block? Comment 1, 2 or 3.",
+    "tags": [
+     "one year challenge",
+     "small business",
+     "customer care",
+     "stickman",
+     "animation",
+     "consistency",
+     "business"
+    ],
+    "lines": []
+   },
+   "video": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261229180947/video_scene.mp4",
+   "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261229180947/video_scene.mp4",
+   "thumb": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261229180947/thumb.png",
+   "duration": 30.0,
+   "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261229180947_v.mp4",
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261229180947_v.mp4"
   }
  },
  "used_topics": [
@@ -1620,7 +1648,8 @@
   "wire",
   "tree",
   "exam",
-  "rocket"
+  "rocket",
+  "shops"
  ],
  "thumb_todo": []
 }
