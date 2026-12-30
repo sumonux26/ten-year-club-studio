@@ -1383,6 +1383,35 @@
    },
    "thumb_look": "frame",
    "fb_vid": "2104274856900924"
+  },
+  "20261230180847": {
+   "stage": "approved",
+   "topic": "Perfectionist vs Dreamer vs Doer: who drives their own car in 1 year?",
+   "kind": "scene",
+   "template": "scene",
+   "scene": "blueprint",
+   "created": "2026-12-30T18:08:47.948254+00:00",
+   "script": {
+    "yt_title": "Perfectionist vs Dreamer vs Doer: Who Drives in 1 Year? 🚗",
+    "description": "One year to build a car. Perfectionist keeps redrawing the plan, Dreamer pins up a poster, Doer builds an ugly one part by part. Who actually drives? Comment 1, 2 or 3.",
+    "tags": [
+     "one year challenge",
+     "perfectionism",
+     "done is better than perfect",
+     "stickman",
+     "animation",
+     "mindset",
+     "action"
+    ],
+    "lines": []
+   },
+   "video": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261230180847/video_scene.mp4",
+   "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261230180847/video_scene.mp4",
+   "thumb": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261230180847/cover.png",
+   "duration": 30.0,
+   "thumb_look": "zoom",
+   "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261230180847_v.mp4",
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261230180847_v.mp4"
   }
  },
  "used_topics": [
@@ -1666,7 +1695,8 @@
   "tree",
   "exam",
   "rocket",
-  "shops"
+  "shops",
+  "blueprint"
  ],
  "thumb_todo": []
 }
