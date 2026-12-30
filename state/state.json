@@ -1385,7 +1385,7 @@
    "fb_vid": "2104274856900924"
   },
   "20261230181015": {
-   "stage": "approved",
+   "stage": "done",
    "topic": "Perfectionist vs Dreamer vs Doer: who drives their own car in 1 year?",
    "kind": "scene",
    "template": "scene",
@@ -1411,7 +1411,13 @@
    "duration": 30.0,
    "thumb_look": "zoom",
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261230181015_v.mp4",
-   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261230181015_v.mp4"
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261230181015_v.mp4",
+   "posted": {
+    "youtube": "rV3NwquG2cY",
+    "facebook": "2451930632213087",
+    "tiktok": "v_inbox_file~v2.7725162804373817351"
+   },
+   "fb_vid": "2451930632213087"
   }
  },
  "used_topics": [
@@ -1651,17 +1657,27 @@
    "youtube": "Owblvmm529Y",
    "facebook": "2104274856900924",
    "tiktok": "v_inbox_file~v2.7724791835759970325"
+  },
+  {
+   "id": "20261230181015",
+   "topic": "Perfectionist vs Dreamer vs Doer: who drives their own car in 1 year?",
+   "kind": "scene",
+   "title": "Perfectionist vs Dreamer vs Doer: Who Drives in 1 Year? 🚗",
+   "at": "2026-12-30T18:19:38.816192+00:00",
+   "youtube": "rV3NwquG2cY",
+   "facebook": "2451930632213087",
+   "tiktok": "v_inbox_file~v2.7725162804373817351"
   }
  ],
  "paused": false,
  "turn": 13,
- "last_post_at": "2026-12-29T18:19:38.793985+00:00",
+ "last_post_at": "2026-12-30T18:19:38.816179+00:00",
  "slots_done": [
   "2026-12-18T13",
   "2026-12-18T17",
   "2026-12-19T00"
  ],
- "tt_rt": "vTL12k7nnrHi0wbshq5HQBFxfpcMfOy78TsV720XU0EOxuH_5QukpdQDslWCK05DVpRg5HbSDJcSzDHO7EO1-WJ8YCaCL0BnLApVteTne1inzSPE1i_4CCTlD5MesTf_sbqwOmImgVOgC9GYk1-5lYP-Gr5TVS7Y",
+ "tt_rt": "_4G6C31SvBTm9ps3IgsPOKcWRHxgMFc_WMI43Xd3XFWLssGEQ-8W5t1_6VaOvECu1BTfxtxpzGOGWlfRjE3N2Q_58m6CbcwkV4PkGs9W2HHpf74tCiYBaQ3hMjW5LzB4udjCxBkTmU9O6rjGMySBSgGBw6WN0els",
  "tt_open_id": "-000-4V78CNQxVzWWjNH5Z2oMTFphYAJIUmF",
  "last_tpl": "valley",
  "fb_resched_done": true,
@@ -1698,5 +1714,13 @@
   "shops",
   "blueprint"
  ],
- "thumb_todo": []
+ "thumb_todo": [
+  {
+   "vid": "rV3NwquG2cY",
+   "url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/th_20261230181015.jpg",
+   "at": "2026-12-30T18:19:03.012201+00:00",
+   "tries": 0,
+   "title": "Perfectionist vs Dreamer vs Doer: Who Drives in 1 Year? 🚗"
+  }
+ ]
 }
