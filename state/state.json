@@ -1418,6 +1418,35 @@
     "tiktok": "v_inbox_file~v2.7725162804373817351"
    },
    "fb_vid": "2451930632213087"
+  },
+  "20261231180924": {
+   "stage": "approved",
+   "topic": "A balloon made by hand: who flies in 1 year?",
+   "kind": "scene",
+   "template": "scene",
+   "scene": "balloon",
+   "created": "2026-12-31T18:09:24.881363+00:00",
+   "script": {
+    "yt_title": "Who flies in 1 year? 🎈",
+    "description": "One meadow, one year. Talker talks about flying, Doer sews one patch a day, Watcher just watches. Who is in the sky after 365 days? Comment 1, 2 or 3.",
+    "tags": [
+     "one year challenge",
+     "doers vs talkers",
+     "consistency",
+     "stickman",
+     "animation",
+     "discipline",
+     "mindset"
+    ],
+    "lines": []
+   },
+   "video": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261231180924/video_scene.mp4",
+   "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261231180924/video_scene.mp4",
+   "thumb": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20261231180924/cover.png",
+   "duration": 28.5,
+   "thumb_look": "split",
+   "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261231180924_v.mp4",
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261231180924_v.mp4"
   }
  },
  "used_topics": [
@@ -1712,7 +1741,8 @@
   "exam",
   "rocket",
   "shops",
-  "blueprint"
+  "blueprint",
+  "balloon"
  ],
  "thumb_todo": []
 }
