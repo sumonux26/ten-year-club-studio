@@ -1420,7 +1420,7 @@
    "fb_vid": "2451930632213087"
   },
   "20261231180924": {
-   "stage": "approved",
+   "stage": "done",
    "topic": "A balloon made by hand: who flies in 1 year?",
    "kind": "scene",
    "template": "scene",
@@ -1446,7 +1446,13 @@
    "duration": 28.5,
    "thumb_look": "split",
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261231180924_v.mp4",
-   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261231180924_v.mp4"
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20261231180924_v.mp4",
+   "posted": {
+    "youtube": "GT8o4USPx8A",
+    "facebook": "1757900365857182",
+    "tiktok": "v_inbox_file~v2.7725534086219925525"
+   },
+   "fb_vid": "1757900365857182"
   }
  },
  "used_topics": [
@@ -1696,17 +1702,27 @@
    "youtube": "rV3NwquG2cY",
    "facebook": "2451930632213087",
    "tiktok": "v_inbox_file~v2.7725162804373817351"
+  },
+  {
+   "id": "20261231180924",
+   "topic": "A balloon made by hand: who flies in 1 year?",
+   "kind": "scene",
+   "title": "Who flies in 1 year? 🎈",
+   "at": "2026-12-31T18:20:16.848464+00:00",
+   "youtube": "GT8o4USPx8A",
+   "facebook": "1757900365857182",
+   "tiktok": "v_inbox_file~v2.7725534086219925525"
   }
  ],
  "paused": false,
  "turn": 13,
- "last_post_at": "2026-12-30T18:19:38.816179+00:00",
+ "last_post_at": "2026-12-31T18:20:16.848450+00:00",
  "slots_done": [
   "2026-12-18T13",
   "2026-12-18T17",
   "2026-12-19T00"
  ],
- "tt_rt": "_4G6C31SvBTm9ps3IgsPOKcWRHxgMFc_WMI43Xd3XFWLssGEQ-8W5t1_6VaOvECu1BTfxtxpzGOGWlfRjE3N2Q_58m6CbcwkV4PkGs9W2HHpf74tCiYBaQ3hMjW5LzB4udjCxBkTmU9O6rjGMySBSgGBw6WN0els",
+ "tt_rt": "6wN364M_nnBFwa2asUI18u-8ppm8W1vOjLqxM4fWs2RP6ndv6LJfvBfyZ9FgiKdkL8Ao3MbObkKYJxubQWmkgwBGI8RrKhDfFZNc3bQf0_TzLMVA2xGlak0jRL5N1U_He9lnTSZQMctfDVwY53fEuic7GW5iTlwy",
  "tt_open_id": "-000-4V78CNQxVzWWjNH5Z2oMTFphYAJIUmF",
  "last_tpl": "valley",
  "fb_resched_done": true,
@@ -1744,5 +1760,13 @@
   "blueprint",
   "balloon"
  ],
- "thumb_todo": []
+ "thumb_todo": [
+  {
+   "vid": "GT8o4USPx8A",
+   "url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/th_20261231180924.jpg",
+   "at": "2026-12-31T18:19:31.946825+00:00",
+   "tries": 0,
+   "title": "Who flies in 1 year? 🎈"
+  }
+ ]
 }
