@@ -1453,6 +1453,35 @@
     "tiktok": "v_inbox_file~v2.7725534086219925525"
    },
    "fb_vid": "1757900365857182"
+  },
+  "20270101180854": {
+   "stage": "approved",
+   "topic": "Floatie vs Rusher vs Daily: who swims across the lake in 1 year?",
+   "kind": "scene",
+   "template": "scene",
+   "scene": "lake",
+   "created": "2027-01-01T18:08:54.684223+00:00",
+   "script": {
+    "yt_title": "Who Swims Across the Lake in 1 Year? 🏊",
+    "description": "One lake, one year. Floatie never lets go of his ring, Rusher dives into the deep end on day one, Daily swims a little further every day. Who makes it across, and who does he bring? Comment 1, 2 or 3.",
+    "tags": [
+     "one year challenge",
+     "learn to swim",
+     "consistency",
+     "stickman",
+     "animation",
+     "courage",
+     "mindset"
+    ],
+    "lines": []
+   },
+   "video": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20270101180854/video_scene.mp4",
+   "video_clean": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20270101180854/video_scene.mp4",
+   "thumb": "/home/runner/work/ten-year-club-studio/ten-year-club-studio/studio/../work/20270101180854/cover.png",
+   "duration": 30.0,
+   "thumb_look": "frame",
+   "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20270101180854_v.mp4",
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20270101180854_v.mp4"
   }
  },
  "used_topics": [
@@ -1758,7 +1787,8 @@
   "rocket",
   "shops",
   "blueprint",
-  "balloon"
+  "balloon",
+  "lake"
  ],
  "thumb_todo": []
 }
