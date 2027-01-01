@@ -1455,7 +1455,7 @@
    "fb_vid": "1757900365857182"
   },
   "20270101180854": {
-   "stage": "approved",
+   "stage": "done",
    "topic": "Floatie vs Rusher vs Daily: who swims across the lake in 1 year?",
    "kind": "scene",
    "template": "scene",
@@ -1481,7 +1481,13 @@
    "duration": 30.0,
    "thumb_look": "frame",
    "video_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20270101180854_v.mp4",
-   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20270101180854_v.mp4"
+   "clean_url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/tl_20270101180854_v.mp4",
+   "posted": {
+    "youtube": "w7xb3vq7L1M",
+    "facebook": "1832168958909566",
+    "tiktok": "v_inbox_file~v2.7725905250888075272"
+   },
+   "fb_vid": "1832168958909566"
   }
  },
  "used_topics": [
@@ -1741,17 +1747,27 @@
    "youtube": "GT8o4USPx8A",
    "facebook": "1757900365857182",
    "tiktok": "v_inbox_file~v2.7725534086219925525"
+  },
+  {
+   "id": "20270101180854",
+   "topic": "Floatie vs Rusher vs Daily: who swims across the lake in 1 year?",
+   "kind": "scene",
+   "title": "Who Swims Across the Lake in 1 Year? 🏊",
+   "at": "2027-01-01T18:19:35.655321+00:00",
+   "youtube": "w7xb3vq7L1M",
+   "facebook": "1832168958909566",
+   "tiktok": "v_inbox_file~v2.7725905250888075272"
   }
  ],
  "paused": false,
  "turn": 13,
- "last_post_at": "2026-12-31T18:20:16.848450+00:00",
+ "last_post_at": "2027-01-01T18:19:35.655300+00:00",
  "slots_done": [
   "2026-12-18T13",
   "2026-12-18T17",
   "2026-12-19T00"
  ],
- "tt_rt": "6wN364M_nnBFwa2asUI18u-8ppm8W1vOjLqxM4fWs2RP6ndv6LJfvBfyZ9FgiKdkL8Ao3MbObkKYJxubQWmkgwBGI8RrKhDfFZNc3bQf0_TzLMVA2xGlak0jRL5N1U_He9lnTSZQMctfDVwY53fEuic7GW5iTlwy",
+ "tt_rt": "RI6MljqpFZZlzaLMxWL11mar_dsgvn6Zt15_2RKRVs5NUtyj_6vY_j8Lp-OZfo5qkby2PbsdEBRai3CB4vr4afgHUA_0QeUrMQM3VSAp1obfTlXnS0q3LSRchsbimhkpFuUpbXxAbyjG9bYGiIw-4iusXfnmWuRL",
  "tt_open_id": "-000-4V78CNQxVzWWjNH5Z2oMTFphYAJIUmF",
  "last_tpl": "valley",
  "fb_resched_done": true,
@@ -1790,5 +1806,13 @@
   "balloon",
   "lake"
  ],
- "thumb_todo": []
+ "thumb_todo": [
+  {
+   "vid": "w7xb3vq7L1M",
+   "url": "https://github.com/sumonux26/ten-year-club-studio/releases/download/media/th_20270101180854.jpg",
+   "at": "2027-01-01T18:18:59.073734+00:00",
+   "tries": 0,
+   "title": "Who Swims Across the Lake in 1 Year? 🏊"
+  }
+ ]
 }
